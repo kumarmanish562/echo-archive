@@ -1,0 +1,61 @@
+package com.echoarchive.shared.config;
+
+import org.springframework.core.convert.converter.Converter;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtClaimNames;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * Converter to transform JWT claims into Spring Security authentication token
+ */
+public class JwtAuthenticationConverter implements Converter<Jwt, JwtAuthenticationToken> {
+
+    @Override
+    public JwtAuthenticationToken convert(Jwt jwt) {
+        // Extract claims
+        String subject = jwt.getClaimAsString(JwtClaimNames.SUB);
+        String email = jwt.getClaimAsString("email");
+        String displayName = jwt.getClaimAsString("preferred_username");
+        
+        // Extract scopes/roles
+        List<String> scopes = jwt.getClaimAsStringList("scope");
+        List<String> realmAccessRoles = jwt.getClaim("realm_access", Map.class)
+            .map(realmAccess -> (List<String>) realmAccess.get("roles"))
+            .orElse(Collections.emptyList());
+        
+        // Combine all roles
+        Set<String> allRoles = new HashSet<>();
+        if (scopes != null) {
+            allRoles.addAll(scopes.stream()
+                .map(scope -> "SCOPE_" + scope)
+                .collect(Collectors.toSet()));
+        }
+        allRoles.addAll(realmAccessRoles);
+        
+        // Create authorities
+        Collection<SimpleGrantedAuthority> authorities = allRoles.stream()
+            .map(SimpleGrantedAuthority::new)
+            .collect(Collectors.toSet());
+        
+        // Create authentication token
+        return new JwtAuthenticationToken(
+            jwt,
+            authorities,
+            createPrincipalDetails(jwt)
+        );
+    }
+
+    private Map<String, Object> createPrincipalDetails(Jwt jwt) {
+        Map<String, Object> details = new HashMap<>();
+        details.put(JwtClaimNames.SUB, jwt.getClaimAsString(JwtClaimNames.SUB));
+        details.put("email", jwt.getClaimAsString("email"));
+        details.put("preferred_username", jwt.getClaimAsString("preferred_username"));
+        details.put("given_name", jwt.getClaimAsString("given_name"));
+        details.put("family_name", jwt.getClaimAsString("family_name"));
+        return details;
+    }
+}
