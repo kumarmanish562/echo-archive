@@ -1,0 +1,20 @@
+# Media configuration
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: echoarchive-media
+  use-ssl: false
+
+# Upload configuration
+media:
+  upload:
+    max-file-size: 10737418240  # 10GB
+    max-concurrent-uploads: 10
+    session-expiration-hours: 24
+    verification-enabled: true
+
+# Presigned URL configuration
+presigned-url:
+  upload-expiration-minutes: 60
+  download-expiration-minutes: 15
