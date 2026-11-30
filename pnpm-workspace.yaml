@@ -1,0 +1,7 @@
+packages:
+  - "apps/web/*"
+  - "apps/mobile/*"
+
+# Store all packages in a single node_modules at root
+shamefully-hoist: true
+strict-peer-dependencies: false
