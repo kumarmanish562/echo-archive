@@ -2,7 +2,7 @@
 
 EchoArchive is a platform for preserving and discovering digital cultural heritage. Built with Spring Boot, React, and React Native.
 
-## Phases
+## Phases Completed
 
 ### Phase 00 - Product Requirements & Development Planning ✅
 - Product requirements and user roles
@@ -19,13 +19,32 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Docker Compose infrastructure
 - CI/CD pipelines
 
-### Phase 03 - Identity & Access Management 🔄 IN PROGRESS
+### Phase 03 - Identity & Access Management ✅
 - Keycloak integration and OIDC authentication
 - Spring Security with JWT validation
 - User profiles and organizations
 - Role-based access control
 - Collection-level permissions
 - Audit logging
+
+### Phase 04 - Archive & Collection Management ✅
+- Collection CRUD with archive/restore workflows
+- Archive record CRUD with lifecycle management
+- Taxonomy module (categories, languages, historical periods)
+- Record versioning and revision history
+- Search and filtering with pagination
+- Collection statistics and access control
+
+## What's Next
+
+### Phase 05 - Media Upload & Object Storage
+- MinIO integration for local object storage
+- Presigned uploads
+- File validation
+- SHA-256 checksums
+- Media metadata
+- Duplicate detection
+- Download authorization
 
 ## Local Development
 
@@ -104,12 +123,6 @@ EchoArchive uses Keycloak for authentication with OpenID Connect (OIDC).
 - Realm: `echoarchive`
 - Clients: `echoarchive-web`, `echoarchive-mobile`, `echoarchive-api`
 - URLs: http://localhost:8081/realms/echoarchive
-
-## Next Steps
-
-- Phase 04: Archive & Collection Management
-- Phase 05: Media Management & Storage
-- Phase 06: Search & Discovery
 
 ## Contributing
 
