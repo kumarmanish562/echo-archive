@@ -1,31 +1,23 @@
 {
   "expo": {
-    "name": "EchoArchive Mobile",
+    "name": "echoarchive-mobile",
     "slug": "echoarchive-mobile",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#1a56a0"
+      "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.echoarchive.mobile",
-      "infoPlist": {
-        "NSCameraUsageDescription": "Allow EchoArchive to access your camera for capturing cultural heritage content.",
-        "NSPhotoLibraryUsageDescription": "Allow EchoArchive to access your photos to upload cultural heritage content."
-      }
+      "bundleIdentifier": "com.echoarchive.mobile"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1a56a0"
+        "backgroundColor": "#ffffff"
       },
       "package": "com.echoarchive.mobile"
     },
@@ -34,15 +26,12 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-router",
+      "expo-auth-session",
       "expo-secure-store"
     ],
-    "experiments": {
-      "typedRoutes": true
-    },
     "extra": {
       "eas": {
-        "projectId": "placeholder-project-id"
+        "projectId": "echoarchive-project-id"
       }
     }
   }
