@@ -1,0 +1,32 @@
+{
+  "name": "echoarchive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered digital cultural heritage preservation and discovery platform",
+  "workspaces": [
+    "apps/web/*",
+    "apps/mobile/*"
+  ],
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "dev:backend": "cd apps/backend/echoarchive-api && ./mvnw spring-boot:run -Dspring-boot.run.profiles=local",
+    "dev:web": "cd apps/web/echoarchive-web && pnpm dev",
+    "dev:mobile": "cd apps/mobile/echoarchive-mobile && pnpm start",
+    "infrastructure:start": "docker compose -f infrastructure/compose/docker-compose.yml up -d",
+    "infrastructure:stop": "docker compose -f infrastructure/compose/docker-compose.yml down",
+    "infrastructure:logs": "docker compose -f infrastructure/compose/docker-compose.yml logs -f",
+    "infrastructure:reset": "docker compose -f infrastructure/compose/docker-compose.yml down -v"
+  },
+  "devDependencies": {
+    "husky": "^9.0.0",
+    "lint-staged": "^15.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0"
+}

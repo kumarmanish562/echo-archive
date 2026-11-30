@@ -1,0 +1,51 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main, develop, feature/**]
+    paths:
+      - 'apps/web/**'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'apps/web/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install pnpm
+        run: corepack enable pnpm
+
+      - name: Install dependencies
+        working-directory: apps/web/echoarchive-web
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        working-directory: apps/web/echoarchive-web
+        run: pnpm lint
+
+      - name: Type Check
+        working-directory: apps/web/echoarchive-web
+        run: pnpm typecheck
+
+      - name: Build
+        working-directory: apps/web/echoarchive-web
+        run: pnpm build
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-build
+          path: apps/web/echoarchive-web/dist/
+          retention-days: 7
