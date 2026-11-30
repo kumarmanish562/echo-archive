@@ -1,0 +1,22 @@
+# Processing configuration
+processing:
+  worker:
+    enabled: true
+    concurrency: 2
+  retry:
+    max-attempts: 5
+    initial-delay-seconds: 30
+    max-delay-seconds: 1800
+    backoff-multiplier: 2.0
+    jitter-percent: 10
+  job:
+    timeout-seconds: 900
+    heartbeat-seconds: 30
+  kafka:
+    bootstrap-servers: localhost:9092
+    topics:
+      media-available: echoarchive.media.available.v1
+      processing-requested: echoarchive.processing.requested.v1
+      processing-completed: echoarchive.processing.completed.v1
+      processing-failed: echoarchive.processing.failed.v1
+      processing-dlq: echoarchive.processing.dlq.v1
