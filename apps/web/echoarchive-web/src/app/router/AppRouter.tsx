@@ -1,0 +1,89 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from '../features/authentication/hooks/useAuth';
+import { LoginPage } from '../features/authentication/pages/LoginPage';
+import { CallbackPage } from '../features/authentication/pages/CallbackPage';
+import { ProfilePage } from '../features/profile/pages/ProfilePage';
+import { OrganizationsPage } from '../features/organizations/pages/OrganizationsPage';
+
+function AppRoutes() {
+  const { isAuthenticated, user } = useAuth();
+
+  if (user === undefined) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      </div>
+    );
+  }
+
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/auth/callback" element={<CallbackPage />} />
+      <Route path="/dashboard" element={
+        isAuthenticated ? <DashboardLayout /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/profile" element={
+        isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/organizations" element={
+        isAuthenticated ? <OrganizationsPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
+  );
+}
+
+function DashboardLayout() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <nav className="bg-white shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16">
+            <div className="flex items-center">
+              <div className="flex-shrink-0 flex items-center">
+                <svg className="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span className="ml-2 text-xl font-bold text-gray-900">EchoArchive</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <a href="/profile" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
+                Profile
+              </a>
+              <a href="/organizations" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
+                Organizations
+              </a>
+              <span className="text-gray-700 text-sm">
+                {/* User name will be shown here */}
+              </span>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <main className="py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+            <p className="mt-2 text-gray-600">Welcome to EchoArchive</p>
+          </div>
+          <div className="mt-8">
+            <div className="bg-white rounded-lg shadow p-8">
+              <p className="text-gray-600">Select an option from the navigation menu to get started.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export function AppRouter() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
+}
