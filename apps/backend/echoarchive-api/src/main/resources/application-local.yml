@@ -4,35 +4,39 @@ spring:
     username: echoarchive_app
     password: echoarchive_password
     driver-class-name: org.postgresql.Driver
-    hikari:
-      maximum-pool-size: 10
-      minimum-idle: 2
-      connection-timeout: 30000
-      idle-timeout: 600000
-      max-lifetime: 1800000
-      health-check-properties:
-        connection-test-query: SELECT 1
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/echoarchive
+          audience: echoarchive-api
 
-  data:
-    redis:
-      host: localhost
-      port: 6379
-      password: 
-      timeout: 60000
+keycloak:
+  issuer: http://localhost:8081/realms/echoarchive
+  audience: echoarchive-api
+  realm: echoarchive
+  server-url: http://localhost:8081
 
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      group-id: echoarchive-local
-      auto-offset-reset: earliest
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-      properties:
-        acks: all
-        retries: 3
+logging:
+  level:
+    root: INFO
+    com.echoarchive: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
 
-  flyway:
-    url: jdbc:postgresql://localhost:5432/echoarchive
-    user: echoarchive_app
-    password: echoarchive_password
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  error:
+    include-message: always
+    include-binding-errors: always
