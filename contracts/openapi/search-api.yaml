@@ -1,0 +1,530 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive Semantic Search & Knowledge Indexing API
+  version: 0.9.0
+  description: >
+    Phase 09 multilingual, provenance-aware, permission-enforced semantic search
+    and knowledge index administration API backed by PostgreSQL FTS and pgvector.
+servers:
+  - url: http://localhost:8080
+    description: Local Development Server
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/search:
+    post:
+      summary: Execute hybrid, semantic, or keyword search (recommended)
+      operationId: searchPost
+      tags: [Search]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Permission-filtered, ranked search results grouped by archive record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          description: Unauthenticated
+    get:
+      summary: Execute search via query parameters
+      operationId: searchGet
+      tags: [Search]
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string, maxLength: 500 }
+        - name: mode
+          in: query
+          schema: { $ref: '#/components/schemas/SearchMode' }
+        - name: languages
+          in: query
+          schema: { type: array, items: { type: string } }
+        - name: categoryId
+          in: query
+          schema: { type: array, items: { type: string, format: uuid } }
+        - name: collectionId
+          in: query
+          schema: { type: array, items: { type: string, format: uuid } }
+        - name: sourceTypes
+          in: query
+          schema: { type: array, items: { $ref: '#/components/schemas/KnowledgeSourceType' } }
+        - name: organizationId
+          in: query
+          schema: { type: string, format: uuid }
+        - name: verifiedOnly
+          in: query
+          schema: { type: boolean, default: false }
+        - name: groupByRecord
+          in: query
+          schema: { type: boolean, default: true }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Permission-filtered search results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          description: Unauthenticated
+
+  /api/v1/search/chunks/{chunkId}:
+    get:
+      summary: Fetch an individual chunk with provenance and structural anchor (live permission check)
+      operationId: getChunk
+      tags: [Search]
+      parameters:
+        - name: chunkId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Authorized chunk detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChunkDetailResponse'
+        '401':
+          description: Unauthenticated
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+        '404':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /api/v1/search/sources/{sourceType}/{sourceId}:
+    get:
+      summary: Fetch all ordered chunks for a source (live permission check)
+      operationId: getSourceChunks
+      tags: [Search]
+      parameters:
+        - name: sourceType
+          in: path
+          required: true
+          schema: { $ref: '#/components/schemas/KnowledgeSourceType' }
+        - name: sourceId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Authorized ordered chunks for the requested source
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChunkDetailResponse'
+        '401':
+          description: Unauthenticated
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /api/v1/search/admin/reindex:
+    post:
+      summary: Trigger full versioned rebuild or incremental source re-index
+      operationId: triggerReindex
+      tags: [SearchAdmin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReindexRequest'
+      responses:
+        '200':
+          description: Indexing job created or returned idempotently
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexingJob'
+        '401':
+          description: Unauthenticated
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /api/v1/search/admin/jobs:
+    get:
+      summary: List recent search indexing jobs
+      operationId: listJobs
+      tags: [SearchAdmin]
+      parameters:
+        - name: organizationId
+          in: query
+          schema: { type: string, format: uuid }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 25 }
+      responses:
+        '200':
+          description: Recent indexing jobs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IndexingJob'
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /api/v1/search/admin/jobs/{jobId}:
+    get:
+      summary: Get status of a specific search indexing job
+      operationId: getJob
+      tags: [SearchAdmin]
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: organizationId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Indexing job detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexingJob'
+        '404':
+          description: Job not found
+
+  /api/v1/search/admin/index-versions:
+    get:
+      summary: List search index versions (ACTIVE, VALIDATED, BUILDING, RETIRED, FAILED)
+      operationId: listIndexVersions
+      tags: [SearchAdmin]
+      parameters:
+        - name: organizationId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: List of index versions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IndexVersion'
+
+  /api/v1/search/admin/index-versions/{versionId}/activate:
+    post:
+      summary: Atomically activate a VALIDATED index version
+      operationId: activateVersion
+      tags: [SearchAdmin]
+      parameters:
+        - name: versionId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: organizationId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Newly activated index version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexVersion'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /api/v1/search/admin/policies:
+    get:
+      summary: List cultural rights and AI indexing policies for an organization
+      operationId: listPolicies
+      tags: [SearchAdmin]
+      parameters:
+        - name: organizationId
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Source policies for organization
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SearchSourcePolicy'
+    put:
+      summary: Create or update cultural rights and AI indexing policy for a source
+      operationId: upsertPolicy
+      tags: [SearchAdmin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchSourcePolicyRequest'
+      responses:
+        '200':
+          description: Saved policy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchSourcePolicy'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    ErrorResponse:
+      description: Error payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string }
+              message: { type: string }
+              timestamp: { type: string, format: date-time }
+
+  schemas:
+    SearchMode:
+      type: string
+      enum: [HYBRID, KEYWORD, SEMANTIC]
+      default: HYBRID
+
+    KnowledgeSourceType:
+      type: string
+      enum:
+        - ARCHIVE_DESCRIPTION
+        - TRANSCRIPTION_SEGMENT
+        - TRANSLATION
+        - TERMINOLOGY_ENTRY
+        - VERIFICATION_ASSESSMENT
+        - PDF_DOCUMENT
+        - MEDIA_TRANSCRIPT
+
+    ChunkType:
+      type: string
+      enum:
+        - DESCRIPTION_PARAGRAPH
+        - TRANSCRIPT_SEGMENT
+        - AUDIO_VIDEO_TIMESTAMP
+        - PDF_PAGE
+        - TRANSLATION_ENTRY
+        - TERMINOLOGY_ENTRY
+        - VERIFICATION_CLAIM
+
+    SearchRequest:
+      type: object
+      properties:
+        query: { type: string, maxLength: 500 }
+        mode: { $ref: '#/components/schemas/SearchMode' }
+        languageCodes: { type: array, items: { type: string } }
+        categoryIds: { type: array, items: { type: string, format: uuid } }
+        collectionIds: { type: array, items: { type: string, format: uuid } }
+        sourceTypes: { type: array, items: { $ref: '#/components/schemas/KnowledgeSourceType' } }
+        organizationId: { type: string, format: uuid, nullable: true }
+        verifiedOnly: { type: boolean, default: false }
+        groupByRecord: { type: boolean, default: true }
+        page: { type: integer, minimum: 0, default: 0 }
+        size: { type: integer, minimum: 1, maximum: 100, default: 20 }
+
+    SearchResponse:
+      type: object
+      properties:
+        query: { type: string }
+        mode: { $ref: '#/components/schemas/SearchMode' }
+        activeIndexVersionId: { type: string, format: uuid, nullable: true }
+        activeIndexVersionNumber: { type: integer, nullable: true }
+        embeddingModel: { type: string, nullable: true }
+        totalHits: { type: integer, format: int64 }
+        totalGroups: { type: integer, format: int64 }
+        page: { type: integer }
+        size: { type: integer }
+        latencyMs: { type: integer, format: int64 }
+        results:
+          type: array
+          items: { $ref: '#/components/schemas/GroupedResult' }
+
+    GroupedResult:
+      type: object
+      properties:
+        groupId: { type: string, format: uuid }
+        archiveRecordId: { type: string, format: uuid, nullable: true }
+        collectionId: { type: string, format: uuid, nullable: true }
+        organizationId: { type: string, format: uuid }
+        categoryId: { type: string, format: uuid, nullable: true }
+        title: { type: string }
+        primaryLanguageCode: { type: string }
+        topScore: { type: number, format: double }
+        matchedChunkCount: { type: integer }
+        provenance: { $ref: '#/components/schemas/ProvenanceSummary' }
+        chunks:
+          type: array
+          items: { $ref: '#/components/schemas/MatchedChunk' }
+
+    MatchedChunk:
+      type: object
+      properties:
+        chunkId: { type: string, format: uuid }
+        sourceType: { $ref: '#/components/schemas/KnowledgeSourceType' }
+        sourceId: { type: string, format: uuid }
+        sourceVersion: { type: integer }
+        chunkType: { $ref: '#/components/schemas/ChunkType' }
+        languageCode: { type: string }
+        excerpt: { type: string }
+        highlightedExcerpt: { type: string }
+        score: { type: number, format: double }
+        keywordScore: { type: number, format: double, nullable: true }
+        semanticScore: { type: number, format: double, nullable: true }
+        keywordRank: { type: integer, nullable: true }
+        semanticRank: { type: integer, nullable: true }
+        matchedModes: { type: array, items: { type: string } }
+        sourceReference: { $ref: '#/components/schemas/SourceReference' }
+        provenance: { $ref: '#/components/schemas/ProvenanceSummary' }
+
+    ChunkDetailResponse:
+      type: object
+      properties:
+        chunkId: { type: string, format: uuid }
+        indexVersionId: { type: string, format: uuid }
+        sourceType: { $ref: '#/components/schemas/KnowledgeSourceType' }
+        sourceId: { type: string, format: uuid }
+        sourceVersion: { type: integer }
+        chunkType: { $ref: '#/components/schemas/ChunkType' }
+        languageCode: { type: string }
+        title: { type: string }
+        originalExcerpt: { type: string }
+        sourceReference: { $ref: '#/components/schemas/SourceReference' }
+        provenance: { $ref: '#/components/schemas/ProvenanceSummary' }
+
+    SourceReference:
+      type: object
+      properties:
+        sourceType: { $ref: '#/components/schemas/KnowledgeSourceType' }
+        sourceId: { type: string, format: uuid }
+        sourceVersion: { type: integer }
+        archiveRecordId: { type: string, format: uuid, nullable: true }
+        collectionId: { type: string, format: uuid, nullable: true }
+        organizationId: { type: string, format: uuid }
+        languageCode: { type: string }
+        pageNumber: { type: integer, nullable: true }
+        startTimeMs: { type: integer, format: int64, nullable: true }
+        endTimeMs: { type: integer, format: int64, nullable: true }
+        segmentId: { type: string, format: uuid, nullable: true }
+        paragraphIndex: { type: integer, nullable: true }
+        speakerLabel: { type: string, nullable: true }
+        claimId: { type: string, format: uuid, nullable: true }
+        termId: { type: string, format: uuid, nullable: true }
+        deepLinkAnchor: { type: string }
+
+    ProvenanceSummary:
+      type: object
+      properties:
+        sourceType: { type: string, nullable: true }
+        sourceName: { type: string, nullable: true }
+        attributionStatement: { type: string, nullable: true }
+        rightsReference: { type: string, nullable: true }
+        verificationStatus: { type: string }
+        confidence: { type: number, format: double, nullable: true }
+        verifiedAt: { type: string, format: date-time, nullable: true }
+        extra: { type: object, additionalProperties: true }
+
+    ReindexRequest:
+      type: object
+      properties:
+        organizationId: { type: string, format: uuid, nullable: true }
+        sourceType: { $ref: '#/components/schemas/KnowledgeSourceType', nullable: true }
+        sourceId: { type: string, format: uuid, nullable: true }
+        providerId: { type: string, nullable: true }
+        autoActivate: { type: boolean, default: true }
+        forceReembed: { type: boolean, default: false }
+        idempotencyKey: { type: string, nullable: true }
+
+    IndexingJob:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        idempotencyKey: { type: string }
+        indexVersionId: { type: string, format: uuid, nullable: true }
+        jobType: { type: string, enum: [FULL_REINDEX, INCREMENTAL_SOURCE, PERMISSION_SYNC, MODEL_MIGRATION] }
+        sourceType: { $ref: '#/components/schemas/KnowledgeSourceType', nullable: true }
+        sourceId: { type: string, format: uuid, nullable: true }
+        organizationId: { type: string, format: uuid, nullable: true }
+        status: { type: string, enum: [QUEUED, RUNNING, COMPLETED, FAILED, RETRY_WAIT, SKIPPED] }
+        attemptCount: { type: integer }
+        maxAttempts: { type: integer }
+        nextRetryAt: { type: string, format: date-time, nullable: true }
+        totalDocuments: { type: integer }
+        processedDocuments: { type: integer }
+        skippedDocuments: { type: integer }
+        failedDocuments: { type: integer }
+        errorMessage: { type: string, nullable: true }
+        requestedBy: { type: string, format: uuid, nullable: true }
+        startedAt: { type: string, format: date-time, nullable: true }
+        completedAt: { type: string, format: date-time, nullable: true }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    IndexVersion:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        versionNumber: { type: integer }
+        indexName: { type: string }
+        normalizerVersion: { type: string }
+        chunkerVersion: { type: string }
+        embeddingProvider: { type: string }
+        embeddingModel: { type: string }
+        embeddingModelVersion: { type: string }
+        embeddingDimension: { type: integer }
+        status: { type: string, enum: [PENDING, BUILDING, VALIDATED, ACTIVE, RETIRED, FAILED] }
+        documentCount: { type: integer, format: int64 }
+        chunkCount: { type: integer, format: int64 }
+        validationReport: { type: object, additionalProperties: true }
+        createdBy: { type: string, format: uuid, nullable: true }
+        createdAt: { type: string, format: date-time }
+        validatedAt: { type: string, format: date-time, nullable: true }
+        activatedAt: { type: string, format: date-time, nullable: true }
+        retiredAt: { type: string, format: date-time, nullable: true }
+
+    SearchSourcePolicyRequest:
+      type: object
+      required: [sourceType, sourceId, organizationId, aiIndexingAllowed, publicSearchAllowed, culturalSensitivity]
+      properties:
+        sourceType: { $ref: '#/components/schemas/KnowledgeSourceType' }
+        sourceId: { type: string, format: uuid }
+        organizationId: { type: string, format: uuid }
+        archiveRecordId: { type: string, format: uuid, nullable: true }
+        collectionId: { type: string, format: uuid, nullable: true }
+        aiIndexingAllowed: { type: boolean }
+        publicSearchAllowed: { type: boolean }
+        culturalSensitivity: { type: string, enum: [STANDARD, COMMUNITY_ONLY, SACRED_RESTRICTED, CONFIDENTIAL] }
+        restrictionReason: { type: string, nullable: true }
+
+    SearchSourcePolicy:
+      allOf:
+        - $ref: '#/components/schemas/SearchSourcePolicyRequest'
+        - type: object
+          properties:
+            id: { type: string, format: uuid }
+            updatedBy: { type: string, format: uuid, nullable: true }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }

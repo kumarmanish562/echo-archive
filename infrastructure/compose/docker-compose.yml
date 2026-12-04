@@ -3,7 +3,10 @@ version: '3.8'
 services:
   # PostgreSQL with PostGIS and pgvector
   postgres:
-    image: postgis/postgis:15-3.3
+    build:
+      context: ../database
+      dockerfile: Dockerfile
+    image: echoarchive-postgres:15-pgvector-postgis
     container_name: echoarchive-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-echoarchive}
@@ -164,6 +167,19 @@ services:
       start_period: 10s
     restart: unless-stopped
 
+  # Optional Local Embedding Runtime (Ollama) - enable with `--profile ai`
+  ollama:
+    image: ollama/ollama:latest
+    container_name: echoarchive-ollama
+    profiles: ["ai"]
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - echoarchive-network
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   redis_data:
@@ -172,6 +188,7 @@ volumes:
   minio_data:
   keycloak_data:
   mailpit_data:
+  ollama_data:
 
 networks:
   echoarchive-network:

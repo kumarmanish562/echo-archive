@@ -57,7 +57,7 @@ public class OutboxRepositoryImpl implements OutboxRepository {
     
     @Override
     public void deletePublishedEvents(Instant before) {
-        TypedQuery<OutboxEventEntity> query = entityManager.createQuery(
+        var query = entityManager.createQuery(
             "DELETE FROM OutboxEventEntity e WHERE e.published = true AND e.createdAt < :before");
         query.setParameter("before", before);
         query.executeUpdate();

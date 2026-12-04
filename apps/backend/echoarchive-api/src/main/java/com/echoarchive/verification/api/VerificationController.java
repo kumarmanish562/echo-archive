@@ -44,13 +44,13 @@ public class VerificationController {
     }
     
     @PostMapping("/cases/{caseId}/reviews")
-    public ResponseEntity<VerificationReview> submitReview(
+    public ResponseEntity<VerificationCase> submitReview(
         @RequestParam UUID userId,
         @PathVariable UUID caseId,
         @RequestBody VerificationReview review
     ) {
-        VerificationReview reviewEntity = verificationService.submitReview(userId, caseId, review);
-        return ResponseEntity.ok(reviewEntity);
+        VerificationCase updatedCase = verificationService.submitReview(userId, caseId, review);
+        return ResponseEntity.ok(updatedCase);
     }
     
     @PostMapping("/cases/{caseId}/decisions")

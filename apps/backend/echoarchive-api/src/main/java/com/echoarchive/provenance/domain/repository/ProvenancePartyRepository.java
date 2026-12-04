@@ -18,7 +18,7 @@ public interface ProvenancePartyRepository {
     
     List<ProvenanceParty> findReviewersByRecordId(UUID archiveRecordId);
     
-    ProvenanceParty save(Participation participation);
+    ProvenanceParty save(ProvenanceParty party);
     
-    void delete(Participation participation);
+    void delete(ProvenanceParty party);
 }

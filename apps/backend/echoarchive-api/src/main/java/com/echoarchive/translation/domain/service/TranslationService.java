@@ -3,6 +3,7 @@ package com.echoarchive.translation.domain.service;
 import com.echoarchive.collection.domain.repository.AccessControlRepository;
 import com.echoarchive.language.domain.model.Language;
 import com.echoarchive.language.domain.repository.LanguageRepository;
+import com.echoarchive.transcription.domain.repository.TranscriptionRepository;
 import com.echoarchive.translation.domain.exception.TranslationNotFoundException;
 import com.echoarchive.translation.domain.model.Translation;
 import com.echoarchive.translation.domain.repository.TranslationRepository;
@@ -24,17 +25,20 @@ public class TranslationService {
     
     private final TranslationRepository translationRepository;
     private final TranslationReviewRepository reviewRepository;
+    private final TranscriptionRepository transcriptionRepository;
     private final LanguageRepository languageRepository;
     private final AccessControlRepository accessControlRepository;
     
     public TranslationService(
         TranslationRepository translationRepository,
         TranslationReviewRepository reviewRepository,
+        TranscriptionRepository transcriptionRepository,
         LanguageRepository languageRepository,
         AccessControlRepository accessControlRepository
     ) {
         this.translationRepository = translationRepository;
         this.reviewRepository = reviewRepository;
+        this.transcriptionRepository = transcriptionRepository;
         this.languageRepository = languageRepository;
         this.accessControlRepository = accessControlRepository;
     }
@@ -49,7 +53,7 @@ public class TranslationService {
             .orElseThrow(() -> new IllegalArgumentException("Target language not found: " + targetLanguageId));
         
         // Get source transcription
-        var sourceTranscription = translationRepository.findById(sourceTranscriptionId)
+        var sourceTranscription = transcriptionRepository.findById(sourceTranscriptionId)
             .orElseThrow(() -> new IllegalArgumentException("Source transcription not found: " + sourceTranscriptionId));
         
         // Check access

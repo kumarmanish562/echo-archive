@@ -81,9 +81,9 @@ public class ProvenanceRepositoryImpl implements ProvenanceRepository {
             .mediaAssetId(entity.getMediaAssetId())
             .sourceType(entity.getSourceType())
             .sourceName(entity.getSourceName())
-            .collectionDate(entity.getCollectionDate())
+            .collectionDate(entity.getCollectionDate() != null ? entity.getCollectionDate().toLocalDate() : null)
             .collectionDatePrecision(entity.getCollectionDatePrecision())
-            .originalCreationDate(entity.getOriginalCreationDate())
+            .originalCreationDate(entity.getOriginalCreationDate() != null ? entity.getOriginalCreationDate().toLocalDate() : null)
             .creationDatePrecision(entity.getCreationDatePrecision())
             .collectionLocation(entity.getCollectionLocation())
             .acquisitionMethod(entity.getAcquisitionMethod())
@@ -105,9 +105,9 @@ public class ProvenanceRepositoryImpl implements ProvenanceRepository {
         entity.setMediaAssetId(record.getMediaAssetId());
         entity.setSourceType(record.getSourceType());
         entity.setSourceName(record.getSourceName());
-        entity.setCollectionDate(record.getCollectionDate());
+        entity.setCollectionDate(record.getCollectionDate() != null ? record.getCollectionDate().atStartOfDay() : null);
         entity.setCollectionDatePrecision(record.getCollectionDatePrecision());
-        entity.setOriginalCreationDate(record.getOriginalCreationDate());
+        entity.setOriginalCreationDate(record.getOriginalCreationDate() != null ? record.getOriginalCreationDate().atStartOfDay() : null);
         entity.setCreationDatePrecision(record.getCreationDatePrecision());
         entity.setCollectionLocation(record.getCollectionLocation());
         entity.setAcquisitionMethod(record.getAcquisitionMethod());

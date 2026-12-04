@@ -1,10 +1,14 @@
 package com.echoarchive.media.domain.service;
 
 import com.echoarchive.media.domain.model.MediaAsset;
+import com.echoarchive.media.domain.model.MediaStatus;
+import com.echoarchive.media.domain.model.MediaType;
 import com.echoarchive.media.domain.model.UploadSession;
 import com.echoarchive.media.domain.repository.MediaAssetRepository;
 import com.echoarchive.media.domain.repository.UploadSessionRepository;
 import com.echoarchive.media.infrastructure.storage.ObjectStorage;
+import com.echoarchive.media.infrastructure.storage.PresignedDownload;
+import com.echoarchive.media.infrastructure.storage.PresignedUpload;
 import com.echoarchive.audit.domain.model.AuditLog;
 import com.echoarchive.audit.domain.repository.AuditLogRepository;
 import org.springframework.security.access.AccessDeniedException;
@@ -135,7 +139,7 @@ public class MediaService {
             .detectedMimeType(contentType)
             .fileExtension(getFileExtension(originalFilename))
             .fileSizeBytes(fileSizeBytes)
-            .status(MediaAsset.MediaStatus.INITIATED)
+            .status(MediaStatus.INITIATED)
             .visibility(visibility)
             .createdAt(Instant.now())
             .build();
@@ -155,7 +159,7 @@ public class MediaService {
             throw new AccessDeniedException("User does not have permission to upload this media");
         }
         
-        if (asset.getStatus() != MediaAsset.MediaStatus.INITIATED) {
+        if (asset.getStatus() != MediaStatus.INITIATED) {
             throw new IllegalStateException("Asset is not in INITIATED status");
         }
         
@@ -200,7 +204,7 @@ public class MediaService {
             .fileExtension(asset.getFileExtension())
             .fileSizeBytes(metadata.getSize())
             .checksumSha256(expectedChecksum)
-            .status(MediaAsset.MediaStatus.VERIFIED)
+            .status(MediaStatus.VERIFIED)
             .visibility(asset.getVisibility())
             .createdAt(asset.getCreatedAt())
             .verifiedAt(Instant.now())
@@ -240,7 +244,7 @@ public class MediaService {
             throw new AccessDeniedException("User does not have permission to download this media");
         }
         
-        if (asset.getStatus() != MediaAsset.MediaStatus.VERIFIED) {
+        if (asset.getStatus() != MediaStatus.VERIFIED) {
             throw new IllegalStateException("Asset is not verified for download");
         }
         
@@ -276,7 +280,7 @@ public class MediaService {
             .fileExtension(asset.getFileExtension())
             .fileSizeBytes(asset.getFileSizeBytes())
             .checksumSha256(asset.getChecksumSha256())
-            .status(MediaAsset.MediaStatus.DELETED)
+            .status(MediaStatus.DELETED)
             .visibility(asset.getVisibility())
             .createdAt(asset.getCreatedAt())
             .verifiedAt(asset.getVerifiedAt())

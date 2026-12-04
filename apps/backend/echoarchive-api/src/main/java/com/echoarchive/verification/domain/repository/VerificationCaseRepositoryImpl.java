@@ -1,6 +1,7 @@
 package com.echoarchive.verification.infrastructure.persistence;
 
 import com.echoarchive.verification.domain.model.VerificationCase;
+import com.echoarchive.verification.domain.model.VerificationCase.Status;
 import com.echoarchive.verification.domain.repository.VerificationCaseRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -95,7 +96,7 @@ public class VerificationCaseRepositoryImpl implements VerificationCaseRepositor
             .organizationId(entity.getOrganizationId())
             .archiveRecordId(entity.getArchiveRecordId())
             .claimId(entity.getClaimId())
-            .status(entity.getStatus())
+            .status(entity.getStatus() != null ? Status.valueOf(entity.getStatus()) : null)
             .assignedTo(entity.getAssignedTo())
             .createdAt(entity.getCreatedAt())
             .updatedAt(entity.getUpdatedAt())
@@ -108,7 +109,7 @@ public class VerificationCaseRepositoryImpl implements VerificationCaseRepositor
         entity.setOrganizationId(caseEntity.getOrganizationId());
         entity.setArchiveRecordId(caseEntity.getArchiveRecordId());
         entity.setClaimId(caseEntity.getClaimId());
-        entity.setStatus(caseEntity.getStatus());
+        entity.setStatus(caseEntity.getStatus() != null ? caseEntity.getStatus().name() : null);
         entity.setAssignedTo(caseEntity.getAssignedTo());
         entity.setCreatedAt(caseEntity.getCreatedAt());
         entity.setUpdatedAt(caseEntity.getUpdatedAt());

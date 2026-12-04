@@ -1,5 +1,7 @@
 package com.echoarchive.terminology.domain.exception;
 
+import java.util.UUID;
+
 /**
  * Exception thrown when terminology entry is not found
  */

@@ -2,10 +2,11 @@ package com.echoarchive.archive.domain.service;
 
 import com.echoarchive.archive.domain.model.ArchiveRecord;
 import com.echoarchive.archive.domain.repository.ArchiveRecordRepository;
-import com.echoarchive.archive.domain.repository.ArchiveRecordVersionRepository;
+import com.echoarchive.archive.domain.repository.TaxonomyRepository;
 import com.echoarchive.collection.domain.repository.AccessControlRepository;
 import com.echoarchive.collection.domain.service.CollectionService;
-import com.echoarchive.taxonomy.domain.repository.TaxonomyRepository;
+import com.echoarchive.versioning.domain.model.ArchiveRecordVersion;
+import com.echoarchive.versioning.domain.repository.ArchiveRecordVersionRepository;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -208,6 +209,44 @@ public class ArchiveRecordService {
         return savedRecord;
     }
     
+    public ArchiveRecord getRecord(UUID recordId) {
+        return archiveRecordRepository.findById(recordId)
+            .orElseThrow(() -> new IllegalArgumentException("Record not found: " + recordId));
+    }
+
+    public ArchiveRecord restoreVersion(UUID recordId, int versionNumber, UUID userId) {
+        var existing = getRecord(recordId);
+        if (!accessControlRepository.canUserArchiveCollection(userId, existing.getCollectionId())) {
+            throw new AccessDeniedException("User does not have permission to restore record version");
+        }
+        var version = getVersion(recordId, versionNumber);
+        var snapshot = version.getSnapshot();
+        var restored = ArchiveRecord.builder()
+            .id(existing.getId())
+            .organizationId(existing.getOrganizationId())
+            .collectionId(existing.getCollectionId())
+            .title(snapshot != null && snapshot.get("title") != null ? snapshot.get("title").toString() : existing.getTitle())
+            .slug(existing.getSlug())
+            .description(snapshot != null && snapshot.get("description") != null ? snapshot.get("description").toString() : existing.getDescription())
+            .categoryId(existing.getCategoryId())
+            .primaryLanguageId(existing.getPrimaryLanguageId())
+            .historicalPeriodId(existing.getHistoricalPeriodId())
+            .region(existing.getRegion())
+            .creator(existing.getCreator())
+            .contributorId(existing.getContributorId())
+            .visibility(existing.getVisibility())
+            .status(existing.getStatus())
+            .createdById(existing.getCreatedById())
+            .updatedById(userId)
+            .createdAt(existing.getCreatedAt())
+            .updatedAt(Instant.now())
+            .versionNumber(existing.getVersionNumber() + 1)
+            .build();
+        var saved = archiveRecordRepository.save(restored);
+        createVersion(saved, userId, "Restored from version " + versionNumber);
+        return saved;
+    }
+
     public List<ArchiveRecordVersion> getRecordVersions(UUID recordId) {
         return versionRepository.findByArchiveRecordId(recordId);
     }
@@ -218,9 +257,9 @@ public class ArchiveRecordService {
     }
     
     private void createVersion(ArchiveRecord record, UUID userId, String changeSummary) {
-        var snapshot = Map.of(
-            "title", record.getTitle(),
-            "description", record.getDescription(),
+        Map<String, Object> snapshot = Map.of(
+            "title", record.getTitle() != null ? record.getTitle() : "",
+            "description", record.getDescription() != null ? record.getDescription() : "",
             "status", record.getStatus().name(),
             "visibility", record.getVisibility().name()
         );

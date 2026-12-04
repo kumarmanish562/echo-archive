@@ -91,7 +91,7 @@ public class ProcessingResultRepositoryImpl implements ProcessingResultRepositor
             .mediaAssetId(entity.getMediaAssetId())
             .resultType(entity.getResultType())
             .resultVersion(entity.getResultVersion())
-            .status(entity.getStatus())
+            .status(ProcessingResultStatus.valueOf(entity.getStatus().name()))
             .contentJson(null)
             .textContent(entity.getTextContent())
             .metadata(null)
@@ -106,7 +106,7 @@ public class ProcessingResultRepositoryImpl implements ProcessingResultRepositor
         entity.setMediaAssetId(result.getMediaAssetId());
         entity.setResultType(result.getResultType());
         entity.setResultVersion(result.getResultVersion());
-        entity.setStatus(result.getStatus());
+        entity.setStatus(ProcessingResultEntity.ProcessingResultStatus.valueOf(result.getStatus().name()));
         entity.setContentJson(null);
         entity.setTextContent(result.getTextContent());
         entity.setMetadata(null);

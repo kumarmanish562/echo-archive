@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.boot.actuate.health.Health;
 import org.springframework.boot.actuate.health.HealthIndicator;
-import org.springframework.boot.actuate.health.ReactiveRedisHealthIndicator;
 import org.springframework.kafka.core.KafkaTemplate;
 
 /**
@@ -21,7 +20,7 @@ public class HealthConfiguration {
         return () -> {
             try (var connection = connectionFactory.getConnection()) {
                 connection.ping();
-                return Health.up().withDetail("host", connectionFactory.getConnectionString()).build();
+                return Health.up().withDetail("status", "connected").build();
             } catch (Exception e) {
                 return Health.down().withDetail("error", e.getMessage()).build();
             }
@@ -33,7 +32,7 @@ public class HealthConfiguration {
         return () -> {
             try {
                 kafkaTemplate.metrics();
-                return Health.up().withDetail("brokers", kafkaTemplate.getKafkaProducerConfiguration().get("bootstrap.servers")).build();
+                return Health.up().withDetail("status", "configured").build();
             } catch (Exception e) {
                 return Health.down().withDetail("error", e.getMessage()).build();
             }

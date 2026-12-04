@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, FlatList, ScrollView } from 'react-native';
+import { View, Text, FlatList, ScrollView, TouchableOpacity } from 'react-native';
 import { useAuth } from '../contexts/AuthContext';
 import styles from '../styles/dashboardStyles';
 
-export function DashboardScreen() {
+export function DashboardScreen({ navigation }: { navigation?: any }) {
   const { user, organizations, logout } = useAuth();
 
   if (!user) {
@@ -54,9 +54,12 @@ export function DashboardScreen() {
             <View style={styles.actionButton}>
               <Text style={styles.actionButtonText}>Create Organization</Text>
             </View>
-            <View style={styles.actionButton}>
-              <Text style={styles.actionButtonText}>Explore Collections</Text>
-            </View>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => navigation?.navigate?.('Search')}
+            >
+              <Text style={styles.actionButtonText}>Search Knowledge Archive</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>

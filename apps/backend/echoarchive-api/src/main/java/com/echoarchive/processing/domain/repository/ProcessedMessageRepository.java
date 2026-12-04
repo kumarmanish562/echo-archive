@@ -1,6 +1,7 @@
 package com.echoarchive.processing.domain.repository;
 
 import com.echoarchive.processing.domain.model.ProcessedMessage;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 

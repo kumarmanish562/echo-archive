@@ -71,7 +71,7 @@ public class UploadSessionRepositoryImpl implements UploadSessionRepository {
     public UploadSession save(UploadSession session) {
         UploadSessionEntity entity = toEntity(session);
         entityManager.persist(entity);
-        return session.toBuilder().id(entity.getId()).build();
+        return toDomain(entity);
     }
     
     @Override
@@ -93,7 +93,7 @@ public class UploadSessionRepositoryImpl implements UploadSessionRepository {
             .totalSizeBytes(entity.getTotalSizeBytes())
             .totalParts(entity.getTotalParts())
             .completedParts(entity.getCompletedParts())
-            .status(entity.getStatus())
+            .status(UploadSession.Status.valueOf(entity.getStatus().name()))
             .createdAt(entity.getCreatedAt())
             .expiresAt(entity.getExpiresAt())
             .completedAt(entity.getCompletedAt())
@@ -111,7 +111,7 @@ public class UploadSessionRepositoryImpl implements UploadSessionRepository {
         entity.setTotalSizeBytes(session.getTotalSizeBytes());
         entity.setTotalParts(session.getTotalParts());
         entity.setCompletedParts(session.getCompletedParts());
-        entity.setStatus(session.getStatus());
+        entity.setStatus(UploadSessionEntity.Status.valueOf(session.getStatus().name()));
         entity.setCreatedAt(session.getCreatedAt());
         entity.setExpiresAt(session.getExpiresAt());
         entity.setCompletedAt(session.getCompletedAt());

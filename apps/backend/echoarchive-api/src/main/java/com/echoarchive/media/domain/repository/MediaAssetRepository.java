@@ -1,6 +1,7 @@
 package com.echoarchive.media.domain.repository;
 
 import com.echoarchive.media.domain.model.MediaAsset;
+import com.echoarchive.media.domain.model.MediaStatus;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,7 +21,7 @@ public interface MediaAssetRepository {
     
     List<MediaAsset> findByUploadedById(UUID userId);
     
-    List<MediaAsset> findByStatus(MediaAsset.MediaStatus status);
+    List<MediaAsset> findByStatus(MediaStatus status);
     
     List<MediaAsset> findAvailableAssetsForRecord(UUID recordId);
     

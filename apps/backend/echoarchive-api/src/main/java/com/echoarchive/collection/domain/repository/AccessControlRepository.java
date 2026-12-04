@@ -15,6 +15,10 @@ public interface AccessControlRepository {
     boolean canUserUpdateCollection(UUID userId, UUID collectionId);
     
     boolean canUserArchiveCollection(UUID userId, UUID collectionId);
-    
+
+    default boolean canUserManageReviewers(UUID userId, UUID organizationId) {
+        return canUserCreateCollection(userId, organizationId);
+    }
+
     List<UUID> getAccessibleCollectionIds(UUID userId);
 }

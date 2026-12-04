@@ -58,7 +58,7 @@ public class JwtDecoder implements OAuth2TokenValidator<Jwt> {
         // Validate expiration
         if (token.getExpiresAt() != null && Instant.now().isAfter(token.getExpiresAt())) {
             errors.add(new OAuth2Error(
-                OAuth2ErrorCodes.EXPIRED_TOKEN,
+                OAuth2ErrorCodes.INVALID_TOKEN,
                 "Token has expired",
                 "expiration_validation"
             ));

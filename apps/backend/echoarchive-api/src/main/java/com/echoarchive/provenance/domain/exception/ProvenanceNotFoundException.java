@@ -1,5 +1,7 @@
 package com.echoarchive.provenance.domain.exception;
 
+import java.util.UUID;
+
 /**
  * Exception thrown when provenance record is not found
  */

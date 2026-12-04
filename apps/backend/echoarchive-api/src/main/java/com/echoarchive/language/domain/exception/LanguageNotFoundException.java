@@ -1,5 +1,7 @@
 package com.echoarchive.language.domain.exception;
 
+import java.util.UUID;
+
 /**
  * Exception thrown when language is not found
  */

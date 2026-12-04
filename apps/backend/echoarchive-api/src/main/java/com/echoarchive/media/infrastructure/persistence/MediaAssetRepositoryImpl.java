@@ -1,6 +1,5 @@
-package com.echoarchive.media.infrastructure.persistance;
+package com.echoarchive.media.infrastructure.persistence;
 
-import com.echoarchive.media.infrastructure.persistence.MediaAssetEntity;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -11,8 +10,8 @@ import java.util.UUID;
 
 import com.echoarchive.media.domain.repository.MediaAssetRepository;
 import com.echoarchive.media.domain.model.MediaAsset;
-import com.echoarchive.media.infrastructure.persistence.MediaAssetEntity.MediaStatus;
-import com.echoarchive.media.infrastructure.persistence.MediaAssetEntity.Visibility;
+import com.echoarchive.media.domain.model.MediaStatus;
+import com.echoarchive.media.domain.model.MediaType;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -66,7 +65,7 @@ public class MediaAssetRepositoryImpl implements MediaAssetRepository {
     public List<MediaAsset> findByStatus(MediaStatus status) {
         TypedQuery<MediaAssetEntity> query = entityManager.createQuery(
             "SELECT e FROM MediaAssetEntity e WHERE e.status = :status", MediaAssetEntity.class);
-        query.setParameter("status", status);
+        query.setParameter("status", MediaAssetEntity.MediaStatus.valueOf(status.name()));
         return query.getResultList().stream().map(this::toDomain).toList();
     }
     
@@ -76,7 +75,7 @@ public class MediaAssetRepositoryImpl implements MediaAssetRepository {
             "SELECT e FROM MediaAssetEntity e WHERE e.archiveRecordId = :recordId AND e.status = :status", 
             MediaAssetEntity.class);
         query.setParameter("recordId", recordId);
-        query.setParameter("status", MediaStatus.VERIFIED);
+        query.setParameter("status", MediaAssetEntity.MediaStatus.VERIFIED);
         return query.getResultList().stream().map(this::toDomain).toList();
     }
     
@@ -84,7 +83,7 @@ public class MediaAssetRepositoryImpl implements MediaAssetRepository {
     public MediaAsset save(MediaAsset asset) {
         MediaAssetEntity entity = toEntity(asset);
         entityManager.persist(entity);
-        return asset.toBuilder().id(entity.getId()).build();
+        return toDomain(entity);
     }
     
     @Override
@@ -104,13 +103,13 @@ public class MediaAssetRepositoryImpl implements MediaAssetRepository {
             .originalFilename(entity.getOriginalFilename())
             .objectKey(entity.getObjectKey())
             .bucketName(entity.getBucketName())
-            .mediaType(entity.getMediaType())
+            .mediaType(MediaType.valueOf(entity.getMediaType().name()))
             .detectedMimeType(entity.getDetectedMimeType())
             .fileExtension(entity.getFileExtension())
             .fileSizeBytes(entity.getFileSizeBytes())
             .checksumSha256(entity.getChecksumSha256())
-            .status(entity.getStatus())
-            .visibility(entity.getVisibility())
+            .status(MediaStatus.valueOf(entity.getStatus().name()))
+            .visibility(MediaAsset.Visibility.valueOf(entity.getVisibility().name()))
             .createdAt(entity.getCreatedAt())
             .verifiedAt(entity.getVerifiedAt())
             .updatedAt(entity.getUpdatedAt())
@@ -126,13 +125,13 @@ public class MediaAssetRepositoryImpl implements MediaAssetRepository {
         entity.setOriginalFilename(asset.getOriginalFilename());
         entity.setObjectKey(asset.getObjectKey());
         entity.setBucketName(asset.getBucketName());
-        entity.setMediaType(asset.getMediaType());
+        entity.setMediaType(MediaAssetEntity.MediaType.valueOf(asset.getMediaType().name()));
         entity.setDetectedMimeType(asset.getDetectedMimeType());
         entity.setFileExtension(asset.getFileExtension());
         entity.setFileSizeBytes(asset.getFileSizeBytes());
         entity.setChecksumSha256(asset.getChecksumSha256());
-        entity.setStatus(asset.getStatus());
-        entity.setVisibility(asset.getVisibility());
+        entity.setStatus(MediaAssetEntity.MediaStatus.valueOf(asset.getStatus().name()));
+        entity.setVisibility(MediaAssetEntity.Visibility.valueOf(asset.getVisibility().name()));
         entity.setCreatedAt(asset.getCreatedAt());
         entity.setVerifiedAt(asset.getVerifiedAt());
         entity.setUpdatedAt(asset.getUpdatedAt());
