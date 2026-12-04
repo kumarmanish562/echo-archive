@@ -70,7 +70,7 @@ public class VerificationDisputeRepositoryImpl implements VerificationDisputeRep
                 .id(dispute.getId())
                 .verificationCaseId(dispute.getVerificationCaseId())
                 .claimId(dispute.getClaimId())
-                .dispute raiserId(dispute.getDispute raiserId())
+                .disputeRaiserId(dispute.getDisputeRaiserId())
                 .status(dispute.getStatus())
                 .reason(dispute.getReason())
                 .assignedTo(dispute.getAssignedTo())

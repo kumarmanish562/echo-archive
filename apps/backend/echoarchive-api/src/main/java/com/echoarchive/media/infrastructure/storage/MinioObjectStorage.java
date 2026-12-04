@@ -2,6 +2,7 @@ package com.echoarchive.media.infrastructure.storage;
 
 import io.minio.*;
 import io.minio.errors.*;
+import io.minio.http.Method;
 import org.springframework.stereotype.Component;
 
 import java.io.InputStream;
@@ -28,16 +29,16 @@ public class MinioObjectStorage implements ObjectStorage {
     public PresignedUpload createUploadUrl(String objectKey, String contentType, Duration expiration) {
         try {
             // Generate presigned PUT URL
-            URL url = minioClient.getPresignedObjectUrl(
+            String url = minioClient.getPresignedObjectUrl(
                 GetPresignedObjectUrlArgs.builder()
-                    .method("PUT")
+                    .method(Method.PUT)
                     .bucket(bucketName)
                     .object(objectKey)
                     .expiry((int) expiration.toSeconds())
                     .build()
             );
             
-            return new PresignedUpload(url, expiration);
+            return new PresignedUpload(java.net.URI.create(url).toURL(), expiration);
         } catch (Exception e) {
             throw new RuntimeException("Failed to create presigned upload URL", e);
         }
@@ -47,16 +48,16 @@ public class MinioObjectStorage implements ObjectStorage {
     public PresignedDownload createDownloadUrl(String objectKey, Duration expiration) {
         try {
             // Generate presigned GET URL
-            URL url = minioClient.getPresignedObjectUrl(
+            String url = minioClient.getPresignedObjectUrl(
                 GetPresignedObjectUrlArgs.builder()
-                    .method("GET")
+                    .method(Method.GET)
                     .bucket(bucketName)
                     .object(objectKey)
                     .expiry((int) expiration.toSeconds())
                     .build()
             );
             
-            return new PresignedDownload(url, expiration);
+            return new PresignedDownload(java.net.URI.create(url).toURL(), expiration);
         } catch (Exception e) {
             throw new RuntimeException("Failed to create presigned download URL", e);
         }
@@ -77,7 +78,7 @@ public class MinioObjectStorage implements ObjectStorage {
                 stat.contentType(),
                 stat.size(),
                 stat.etag(),
-                Instant.ofEpochMilli(stat.lastModified().getTime())
+                stat.lastModified().toInstant()
             );
         } catch (Exception e) {
             throw new RuntimeException("Failed to get object metadata", e);

@@ -1,0 +1,22 @@
+search:
+  embedding:
+    active-provider: ${SEARCH_EMBEDDING_PROVIDER:local-http}
+    batch-size: ${SEARCH_EMBEDDING_BATCH_SIZE:16}
+    timeout-ms: ${SEARCH_EMBEDDING_TIMEOUT_MS:10000}
+    max-retries: ${SEARCH_EMBEDDING_MAX_RETRIES:3}
+    retry-backoff-ms: ${SEARCH_EMBEDDING_RETRY_BACKOFF_MS:300}
+    local-http:
+      base-url: ${SEARCH_EMBEDDING_BASE_URL:http://localhost:11434}
+      endpoint-path: ${SEARCH_EMBEDDING_ENDPOINT_PATH:/api/embed}
+      api-style: ${SEARCH_EMBEDDING_API_STYLE:ollama}
+      model-name: ${SEARCH_EMBEDDING_MODEL:nomic-embed-text}
+      model-version: ${SEARCH_EMBEDDING_MODEL_VERSION:1.0.0}
+      dimension: ${SEARCH_EMBEDDING_DIMENSION:768}
+    feature-hash:
+      model-name: unicode-ngram-hash
+      model-version: 1.0.0
+      dimension: 384
+  kafka:
+    enabled: ${SEARCH_KAFKA_ENABLED:false}
+    topics:
+      indexing-requested: echoarchive.search.indexing.v1

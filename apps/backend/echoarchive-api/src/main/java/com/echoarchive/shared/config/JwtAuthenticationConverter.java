@@ -23,9 +23,10 @@ public class JwtAuthenticationConverter implements Converter<Jwt, JwtAuthenticat
         
         // Extract scopes/roles
         List<String> scopes = jwt.getClaimAsStringList("scope");
-        List<String> realmAccessRoles = jwt.getClaim("realm_access", Map.class)
-            .map(realmAccess -> (List<String>) realmAccess.get("roles"))
-            .orElse(Collections.emptyList());
+        Map<String, Object> realmAccess = jwt.getClaim("realm_access");
+        List<String> realmAccessRoles = realmAccess != null && realmAccess.get("roles") instanceof List<?> roles
+            ? roles.stream().map(Object::toString).collect(Collectors.toList())
+            : Collections.emptyList();
         
         // Combine all roles
         Set<String> allRoles = new HashSet<>();
@@ -45,7 +46,7 @@ public class JwtAuthenticationConverter implements Converter<Jwt, JwtAuthenticat
         return new JwtAuthenticationToken(
             jwt,
             authorities,
-            createPrincipalDetails(jwt)
+            jwt.getClaimAsString(JwtClaimNames.SUB)
         );
     }
 

@@ -95,8 +95,6 @@ public class EvidenceRepositoryImpl implements EvidenceRepository {
             .author(entity.getAuthor())
             .publicationDate(entity.getPublicationDate())
             .referenceIdentifier(entity.getReferenceIdentifier())
-            .accessDate(entity.getAccessDate())
-            .evidenceStatus(entity.getEvidenceStatus())
             .submittedBy(entity.getSubmittedBy())
             .submittedAt(entity.getSubmittedAt())
             .build();
@@ -116,10 +114,9 @@ public class EvidenceRepositoryImpl implements EvidenceRepository {
         entity.setAuthor(evidence.getAuthor());
         entity.setPublicationDate(evidence.getPublicationDate());
         entity.setReferenceIdentifier(evidence.getReferenceIdentifier());
-        entity.setAccessDate(evidence.getAccessDate());
-        entity.setEvidenceStatus(evidence.getEvidenceStatus());
         entity.setSubmittedBy(evidence.getSubmittedBy());
         entity.setSubmittedAt(evidence.getSubmittedAt());
+        entity.setCreatedAt(evidence.getSubmittedAt() != null ? evidence.getSubmittedAt() : java.time.Instant.now());
         return entity;
     }
 }

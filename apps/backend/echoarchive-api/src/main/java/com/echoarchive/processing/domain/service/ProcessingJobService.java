@@ -1,13 +1,17 @@
 package com.echoarchive.processing.domain.service;
 
+import com.echoarchive.processing.domain.model.ProcessingEvent;
 import com.echoarchive.processing.domain.model.ProcessingJob;
-import com.echoarchive.processing.domain.model.ProcessingRetryService;
+import com.echoarchive.processing.domain.model.ProcessingResult;
+import com.echoarchive.processing.domain.model.ProcessingStatus;
+import com.echoarchive.processing.domain.repository.ProcessingRetryService;
 import com.echoarchive.processing.domain.repository.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -78,7 +82,7 @@ public class ProcessingJobService {
         var job = jobRepository.findById(jobId)
             .orElseThrow(() -> new IllegalArgumentException("Job not found: " + jobId));
         
-        if (job.getStatus() != ProcessingJob.ProcessingStatus.QUEUED) {
+        if (job.getStatus() != ProcessingStatus.QUEUED) {
             throw new IllegalStateException("Job cannot be started from status: " + job.getStatus());
         }
         
@@ -88,7 +92,7 @@ public class ProcessingJobService {
             .mediaAssetId(job.getMediaAssetId())
             .processingType(job.getProcessingType())
             .processorVersion(job.getProcessorVersion())
-            .status(ProcessingJob.ProcessingStatus.RUNNING)
+            .status(ProcessingStatus.RUNNING)
             .attemptCount(job.getAttemptCount())
             .maxAttempts(job.getMaxAttempts())
             .startedAt(Instant.now())
@@ -97,7 +101,7 @@ public class ProcessingJobService {
             .build();
         
         var savedJob = jobRepository.save(updatedJob);
-        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_STARTED, null, ProcessingJob.ProcessingStatus.RUNNING);
+        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_STARTED, null, ProcessingStatus.RUNNING);
         
         return savedJob;
     }
@@ -107,7 +111,7 @@ public class ProcessingJobService {
         var job = jobRepository.findById(jobId)
             .orElseThrow(() -> new IllegalArgumentException("Job not found: " + jobId));
         
-        if (job.getStatus() != ProcessingJob.ProcessingStatus.RUNNING) {
+        if (job.getStatus() != ProcessingStatus.RUNNING) {
             throw new IllegalStateException("Job cannot be completed from status: " + job.getStatus());
         }
         
@@ -117,7 +121,7 @@ public class ProcessingJobService {
             .mediaAssetId(job.getMediaAssetId())
             .processingType(job.getProcessingType())
             .processorVersion(job.getProcessorVersion())
-            .status(ProcessingJob.ProcessingStatus.COMPLETED)
+            .status(ProcessingStatus.COMPLETED)
             .attemptCount(job.getAttemptCount())
             .maxAttempts(job.getMaxAttempts())
             .startedAt(job.getStartedAt())
@@ -127,7 +131,7 @@ public class ProcessingJobService {
             .build();
         
         var savedJob = jobRepository.save(updatedJob);
-        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_COMPLETED, ProcessingJob.ProcessingStatus.RUNNING, ProcessingJob.ProcessingStatus.COMPLETED);
+        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_COMPLETED, ProcessingStatus.RUNNING, ProcessingStatus.COMPLETED);
         
         // Create result
         var result = ProcessingResult.builder()
@@ -150,7 +154,7 @@ public class ProcessingJobService {
         var job = jobRepository.findById(jobId)
             .orElseThrow(() -> new IllegalArgumentException("Job not found: " + jobId));
         
-        if (job.getStatus() != ProcessingJob.ProcessingStatus.RUNNING) {
+        if (job.getStatus() != ProcessingStatus.RUNNING) {
             throw new IllegalStateException("Job cannot be failed from status: " + job.getStatus());
         }
         
@@ -166,7 +170,7 @@ public class ProcessingJobService {
                 .mediaAssetId(job.getMediaAssetId())
                 .processingType(job.getProcessingType())
                 .processorVersion(job.getProcessorVersion())
-                .status(ProcessingJob.ProcessingStatus.RETRY_WAIT)
+                .status(ProcessingStatus.RETRY_WAIT)
                 .attemptCount(nextAttempt)
                 .maxAttempts(job.getMaxAttempts())
                 .startedAt(job.getStartedAt())
@@ -179,7 +183,7 @@ public class ProcessingJobService {
                 .build();
             
             var savedJob = jobRepository.save(updatedJob);
-            logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_FAILED, ProcessingJob.ProcessingStatus.RUNNING, ProcessingJob.ProcessingStatus.RETRY_WAIT);
+            logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_FAILED, ProcessingStatus.RUNNING, ProcessingStatus.RETRY_WAIT);
             
             return savedJob;
         }
@@ -191,7 +195,7 @@ public class ProcessingJobService {
             .mediaAssetId(job.getMediaAssetId())
             .processingType(job.getProcessingType())
             .processorVersion(job.getProcessorVersion())
-            .status(ProcessingJob.ProcessingStatus.FAILED)
+            .status(ProcessingStatus.FAILED)
             .attemptCount(nextAttempt)
             .maxAttempts(job.getMaxAttempts())
             .startedAt(job.getStartedAt())
@@ -204,7 +208,7 @@ public class ProcessingJobService {
             .build();
         
         var savedJob = jobRepository.save(updatedJob);
-        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_FAILED, ProcessingJob.ProcessingStatus.RUNNING, ProcessingJob.ProcessingStatus.FAILED);
+        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_FAILED, ProcessingStatus.RUNNING, ProcessingStatus.FAILED);
         
         return savedJob;
     }
@@ -224,7 +228,7 @@ public class ProcessingJobService {
             .mediaAssetId(job.getMediaAssetId())
             .processingType(job.getProcessingType())
             .processorVersion(job.getProcessorVersion())
-            .status(ProcessingJob.ProcessingStatus.QUEUED)
+            .status(ProcessingStatus.QUEUED)
             .attemptCount(job.getAttemptCount() + 1)
             .maxAttempts(job.getMaxAttempts())
             .startedAt(null)
@@ -237,7 +241,7 @@ public class ProcessingJobService {
             .build();
         
         var savedJob = jobRepository.save(updatedJob);
-        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_RETRY, null, ProcessingJob.ProcessingStatus.QUEUED);
+        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_RETRY, null, ProcessingStatus.QUEUED);
         
         return savedJob;
     }
@@ -247,8 +251,8 @@ public class ProcessingJobService {
         var job = jobRepository.findById(jobId)
             .orElseThrow(() -> new IllegalArgumentException("Job not found: " + jobId));
         
-        if (job.getStatus() != ProcessingJob.ProcessingStatus.QUEUED && 
-            job.getStatus() != ProcessingJob.ProcessingStatus.RUNNING) {
+        if (job.getStatus() != ProcessingStatus.QUEUED && 
+            job.getStatus() != ProcessingStatus.RUNNING) {
             throw new IllegalStateException("Job cannot be cancelled from status: " + job.getStatus());
         }
         
@@ -258,7 +262,7 @@ public class ProcessingJobService {
             .mediaAssetId(job.getMediaAssetId())
             .processingType(job.getProcessingType())
             .processorVersion(job.getProcessorVersion())
-            .status(ProcessingJob.ProcessingStatus.CANCELLED)
+            .status(ProcessingStatus.CANCELLED)
             .attemptCount(job.getAttemptCount())
             .maxAttempts(job.getMaxAttempts())
             .startedAt(job.getStartedAt())
@@ -268,13 +272,13 @@ public class ProcessingJobService {
             .build();
         
         var savedJob = jobRepository.save(updatedJob);
-        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_CANCELLED, null, ProcessingJob.ProcessingStatus.CANCELLED);
+        logEvent(savedJob, ProcessingEvent.ProcessingEventType.JOB_CANCELLED, null, ProcessingStatus.CANCELLED);
         
         return savedJob;
     }
     
     private void logEvent(ProcessingJob job, ProcessingEvent.ProcessingEventType eventType, 
-                         ProcessingJob.ProcessingStatus previousStatus, ProcessingJob.ProcessingStatus newStatus) {
+                         ProcessingStatus previousStatus, ProcessingStatus newStatus) {
         var event = ProcessingEvent.builder()
             .jobId(job.getId())
             .eventType(eventType)

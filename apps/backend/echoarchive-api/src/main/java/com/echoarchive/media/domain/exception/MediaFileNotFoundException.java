@@ -1,5 +1,7 @@
 package com.echoarchive.media.domain.exception;
 
+import java.util.UUID;
+
 /**
  * Exception thrown when media file is not found
  */

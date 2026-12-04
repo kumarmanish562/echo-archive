@@ -77,25 +77,24 @@ public class VerificationReviewRepositoryImpl implements VerificationReviewRepos
         return VerificationReview.builder()
             .id(entity.getId())
             .verificationCaseId(entity.getVerificationCaseId())
-            .claimId(entity.getClaimId())
             .reviewerId(entity.getReviewerId())
-            .assessment(entity.getAssessment())
-            .rationale(entity.getRationale())
-            .conflictOfInterestStatus(entity.getConflictOfInterestStatus())
-            .submittedAt(entity.getSubmittedAt())
+            .assessment(entity.getAssessment() != null ? VerificationReview.Assessment.valueOf(entity.getAssessment()) : null)
+            .findings(entity.getFindings())
+            .confidenceScore(entity.getConfidenceScore())
+            .submittedAt(entity.getSubmittedAt() != null ? entity.getSubmittedAt().toInstant(java.time.ZoneOffset.UTC) : null)
             .build();
     }
     
     private VerificationReviewEntity toEntity(VerificationReview review) {
         VerificationReviewEntity entity = new VerificationReviewEntity();
         entity.setId(review.getId());
+        entity.setOrganizationId(UUID.randomUUID());
         entity.setVerificationCaseId(review.getVerificationCaseId());
-        entity.setClaimId(review.getClaimId());
         entity.setReviewerId(review.getReviewerId());
-        entity.setAssessment(review.getAssessment());
-        entity.setRationale(review.getRationale());
-        entity.setConflictOfInterestStatus(review.getConflictOfInterestStatus());
-        entity.setSubmittedAt(review.getSubmittedAt());
+        entity.setAssessment(review.getAssessment() != null ? review.getAssessment().name() : null);
+        entity.setFindings(review.getFindings());
+        entity.setConfidenceScore(review.getConfidenceScore());
+        entity.setSubmittedAt(review.getSubmittedAt() != null ? java.time.LocalDateTime.ofInstant(review.getSubmittedAt(), java.time.ZoneOffset.UTC) : java.time.LocalDateTime.now());
         return entity;
     }
 }

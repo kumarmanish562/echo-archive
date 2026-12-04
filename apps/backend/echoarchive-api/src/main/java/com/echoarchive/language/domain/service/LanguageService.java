@@ -105,9 +105,9 @@ public class LanguageService {
     }
     
     public Dialect createDialect(Dialect dialect) {
-        // Verify language exists
-        languageRepository.findById(dialect.getLanguageId())
-            .orElseThrow(() -> new LanguageNotFoundException(dialect.getLanguageId()));
+        final UUID languageId = dialect.getLanguageId();
+        languageRepository.findById(languageId)
+            .orElseThrow(() -> new LanguageNotFoundException(languageId));
         
         dialect = Dialect.builder()
             .id(dialect.getId())

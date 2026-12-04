@@ -267,7 +267,7 @@ public class OrganizationService {
             .orElseThrow(() -> new IllegalArgumentException("User is not a member of this organization"));
 
         var permissions = roleRepository.findById(membership.getRoleId())
-            .map(Role::getCode)
+            .map(Role::getId)
             .stream()
             .map(this::getPermissionsForRole)
             .flatMap(List::stream)
@@ -295,7 +295,7 @@ public class OrganizationService {
         }
 
         var permissions = roleRepository.findById(membership.getRoleId())
-            .map(Role::getCode)
+            .map(Role::getId)
             .stream()
             .map(this::getPermissionsForRole)
             .flatMap(List::stream)

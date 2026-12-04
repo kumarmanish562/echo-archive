@@ -4,7 +4,6 @@ import com.echoarchive.archive.api.dto.*;
 import com.echoarchive.archive.domain.model.ArchiveRecord;
 import com.echoarchive.archive.domain.service.ArchiveRecordService;
 import com.echoarchive.archive.domain.service.SearchService;
-import com.echoarchive.collection.api.dto.ArchiveRecordResponse;
 import com.echoarchive.shared.security.CurrentUser;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;

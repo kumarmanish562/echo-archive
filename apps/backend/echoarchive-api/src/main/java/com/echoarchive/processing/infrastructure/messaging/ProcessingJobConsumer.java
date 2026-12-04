@@ -79,7 +79,7 @@ public class ProcessingJobConsumer {
             
         } catch (Exception e) {
             log.error("Error processing Kafka message", e);
-            acknowledgment.nack(100); // Requeue with delay
+            acknowledgment.nack(java.time.Duration.ofMillis(100)); // Requeue with delay
         }
     }
     

@@ -28,7 +28,7 @@ public class JpaUserIdentityRepository implements UserIdentityRepository {
     
     @Override
     public Optional<UserIdentity> findByUserId(UUID userId) {
-        return jpaRepository.findByUserId(userId).map(this::toDomain);
+        return jpaRepository.findByUserId(userId).stream().findFirst().map(this::toDomain);
     }
     
     @Override

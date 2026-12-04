@@ -1,7 +1,9 @@
 package com.echoarchive.verification.domain.service;
 
 import com.echoarchive.collection.domain.repository.AccessControlRepository;
+import com.echoarchive.verification.domain.model.VerificationAssignment;
 import com.echoarchive.verification.domain.model.VerificationCase;
+import com.echoarchive.verification.domain.model.VerificationDecision;
 import com.echoarchive.verification.domain.model.VerificationReview;
 import com.echoarchive.verification.domain.repository.*;
 import org.springframework.security.access.AccessDeniedException;
@@ -185,54 +187,15 @@ public class VerificationService {
         return caseRepository.findByAssignedTo(userId);
     }
     
-    public VerificationReview submitReview(UUID userId, UUID caseId, VerificationReview review) {
-        VerificationCase caseEntity = caseRepository.findById(caseId)
-            .orElseThrow(() -> new IllegalArgumentException("Verification case not found: " + caseId));
-        
-        // Check if user is assigned reviewer
-        if (!caseEntity.getAssignedTo().equals(userId)) {
-            throw new AccessDeniedException("Only assigned reviewer can submit review");
-        }
-        
-        review = VerificationReview.builder()
-            .id(review.getId())
-            .verificationCaseId(caseId)
-            .reviewerId(userId)
-            .assessment(review.getAssessment())
-            .findings(review.getFindings())
-            .confidenceScore(review.getConfidenceScore())
-            .submittedAt(Instant.now())
-            .build();
-        
-        return reviewRepository.save(review);
-    }
-    
     public List<VerificationReview> getReviewsForCase(UUID caseId) {
         return reviewRepository.findByVerificationCaseId(caseId);
     }
-    
-    public VerificationAssignment assignReviewer(UUID userId, UUID caseId, UUID reviewerId) {
-        VerificationCase caseEntity = caseRepository.findById(caseId)
-            .orElseThrow(() -> new IllegalArgumentException("Verification case not found: " + caseId));
-        
-        if (!accessControlRepository.canUserManageReviewers(userId, caseEntity.getOrganizationId())) {
-            throw new AccessDeniedException("User does not have permission to assign reviewers");
-        }
-        
-        VerificationAssignment assignment = VerificationAssignment.builder()
-            .verificationCaseId(caseId)
-            .reviewerId(reviewerId)
-            .assignedAt(Instant.now())
-            .build();
-        
-        return assignmentRepository.save(assignment);
-    }
-    
+
     public List<VerificationAssignment> getAssignmentsForCase(UUID caseId) {
         return assignmentRepository.findByVerificationCaseId(caseId);
     }
-    
+
     public List<VerificationAssignment> getActiveAssignments() {
-        return assignmentRepository.findActiveAssignments();
+        return assignmentRepository.findAssignedToUser(null);
     }
 }

@@ -58,8 +58,9 @@ export const apiClient = {
   updateRecord: (id: string, data: any) => api.put(`/records/${id}`, data),
   deleteRecord: (id: string) => api.delete(`/records/${id}`),
   
-  // Search
-  search: (query: string, filters?: any) => api.get('/search', { params: { q: query, ...filters } }),
+  // Search (Phase 09 Hybrid default)
+  search: (query: string, filters?: Record<string, unknown>) =>
+    api.post('/search', { query, mode: 'HYBRID', ...filters }),
   
   // Media
   uploadMedia: (file: File, collectionId: string) => {

@@ -68,24 +68,22 @@ public class VerificationAssignmentRepositoryImpl implements VerificationAssignm
     private VerificationAssignment toDomain(VerificationAssignmentEntity entity) {
         return VerificationAssignment.builder()
             .id(entity.getId())
+            .organizationId(entity.getOrganizationId())
             .verificationCaseId(entity.getVerificationCaseId())
             .reviewerId(entity.getReviewerId())
-            .userId(entity.getUserId())
-            .status(entity.getStatus())
-            .assignedAt(entity.getAssignedAt())
-            .dueDate(entity.getDueDate())
+            .assignedAt(entity.getAssignedAt() != null ? entity.getAssignedAt().toInstant(java.time.ZoneOffset.UTC) : null)
+            .completedAt(entity.getCompletedAt() != null ? entity.getCompletedAt().toInstant(java.time.ZoneOffset.UTC) : null)
             .build();
     }
     
     private VerificationAssignmentEntity toEntity(VerificationAssignment assignment) {
         VerificationAssignmentEntity entity = new VerificationAssignmentEntity();
         entity.setId(assignment.getId());
+        entity.setOrganizationId(assignment.getOrganizationId() != null ? assignment.getOrganizationId() : UUID.randomUUID());
         entity.setVerificationCaseId(assignment.getVerificationCaseId());
         entity.setReviewerId(assignment.getReviewerId());
-        entity.setUserId(assignment.getUserId());
-        entity.setStatus(assignment.getStatus());
-        entity.setAssignedAt(assignment.getAssignedAt());
-        entity.setDueDate(assignment.getDueDate());
+        entity.setAssignedAt(assignment.getAssignedAt() != null ? java.time.LocalDateTime.ofInstant(assignment.getAssignedAt(), java.time.ZoneOffset.UTC) : java.time.LocalDateTime.now());
+        entity.setCompletedAt(assignment.getCompletedAt() != null ? java.time.LocalDateTime.ofInstant(assignment.getCompletedAt(), java.time.ZoneOffset.UTC) : null);
         return entity;
     }
 }

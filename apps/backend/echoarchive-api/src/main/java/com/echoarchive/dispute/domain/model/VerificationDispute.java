@@ -10,7 +10,7 @@ public class VerificationDispute {
     private final UUID id;
     private final UUID verificationCaseId;
     private final UUID claimId;
-    private final UUID dispute raiserId;
+    private final UUID disputeRaiserId;
     private final Status status;
     private final String reason;
     private final UUID assignedTo;
@@ -30,7 +30,7 @@ public class VerificationDispute {
         this.id = builder.id;
         this.verificationCaseId = builder.verificationCaseId;
         this.claimId = builder.claimId;
-        this.dispute raiserId = builder.dispute raiserId;
+        this.disputeRaiserId = builder.disputeRaiserId;
         this.status = builder.status;
         this.reason = builder.reason;
         this.assignedTo = builder.assignedTo;
@@ -41,7 +41,7 @@ public class VerificationDispute {
     public UUID getId() { return id; }
     public UUID getVerificationCaseId() { return verificationCaseId; }
     public UUID getClaimId() { return claimId; }
-    public UUID getDispute raiserId() { return dispute raiserId; }
+    public UUID getDisputeRaiserId() { return disputeRaiserId; }
     public Status getStatus() { return status; }
     public String getReason() { return reason; }
     public UUID getAssignedTo() { return assignedTo; }
@@ -54,7 +54,7 @@ public class VerificationDispute {
         private UUID id;
         private UUID verificationCaseId;
         private UUID claimId;
-        private UUID dispute raiserId;
+        private UUID disputeRaiserId;
         private Status status = Status.OPEN;
         private String reason;
         private UUID assignedTo;
@@ -64,7 +64,7 @@ public class VerificationDispute {
         public Builder id(UUID id) { this.id = id; return this; }
         public Builder verificationCaseId(UUID verificationCaseId) { this.verificationCaseId = verificationCaseId; return this; }
         public Builder claimId(UUID claimId) { this.claimId = claimId; return this; }
-        public Builder dispute raiserId(UUID dispute raiserId) { this.dispute raiserId = dispute raiserId; return this; }
+        public Builder disputeRaiserId(UUID disputeRaiserId) { this.disputeRaiserId = disputeRaiserId; return this; }
         public Builder status(Status status) { this.status = status; return this; }
         public Builder reason(String reason) { this.reason = reason; return this; }
         public Builder assignedTo(UUID assignedTo) { this.assignedTo = assignedTo; return this; }

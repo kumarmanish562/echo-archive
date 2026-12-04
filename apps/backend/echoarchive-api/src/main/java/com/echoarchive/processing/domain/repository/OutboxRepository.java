@@ -1,5 +1,6 @@
 package com.echoarchive.processing.domain.repository;
 
+import com.echoarchive.processing.domain.model.OutboxEvent;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;

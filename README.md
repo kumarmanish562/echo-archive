@@ -35,8 +35,6 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Search and filtering with pagination
 - Collection statistics and access control
 
-## What's Next
-
 ### Phase 05 - Media Upload & Object Storage
 - MinIO integration for local object storage
 - Presigned uploads
@@ -45,6 +43,20 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Media metadata
 - Duplicate detection
 - Download authorization
+
+### Phase 06–08 - Media Processing, Multilingual & Provenance Modules
+- Transcription, translation, terminology, PDF/media processing, provenance & verification modules (`echoarchive-api`)
+
+### Phase 09 - Semantic Search, Knowledge Indexing & Intelligent Discovery ✅
+- Multilingual knowledge extraction pipeline (`Archive`, `Transcription`, `Translation`, `Terminology`, `Verification`, `PDF`, `Media`)
+- Pre-indexing cultural rights & AI eligibility enforcement (`IndexingEligibilityService`, `search_source_policies`)
+- Versioned Unicode NFC normalization (`unicode-nfc-v1`) preserving Indic ZWNJ/ZWJ joiners
+- Source-aware chunking (`source-aware-v1`: paragraphs, PDF pages, audio/video timestamps, segments, terminology entries, verification claims)
+- Pluggable `EmbeddingProvider` (`local-http` for Ollama/TEI and `feature-hash-local` offline deterministic fallback)
+- Hybrid retrieval combining PostgreSQL FTS (`tsvector` + `pg_trgm` + `ts_headline`) and `pgvector` cosine distance via Reciprocal Rank Fusion (`k=60`)
+- Live query-time authorization and immediate permission revocation across search, chunk lookup, and admin endpoints
+- Web (`apps/web/echoarchive-web`) and Mobile (`apps/mobile/echoarchive-mobile`) search & source navigation UIs
+- See [Phase 09 Docs](docs/phase-09-semantic-search/README.md) and [OpenAPI Search Contract](contracts/openapi/search-api.yaml)
 
 ## Local Development
 
@@ -106,7 +118,8 @@ echo-archive/
 - **Backend:** Java 21, Spring Boot 3.2.1, Spring Security, Keycloak
 - **Frontend:** React 18, TypeScript, Vite
 - **Mobile:** React Native, Expo
-- **Database:** PostgreSQL with PostGIS
+- **Database:** PostgreSQL with PostGIS and pgvector (`pg_trgm`, HNSW cosine index)
+- **AI/Search (Local):** Ollama / TEI HTTP embedding endpoint (optional `--profile ai`), deterministic `feature-hash-local` fallback
 - **Infrastructure:** Docker, Docker Compose
 
 ## API Documentation

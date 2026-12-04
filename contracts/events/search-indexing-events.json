@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echoarchive.local/contracts/events/search-indexing-events.json",
+  "title": "EchoArchive Search Indexing Kafka Event",
+  "description": "Event consumed by SearchIndexingEventConsumer on topic echoarchive.search.indexing.v1 for idempotent incremental re-indexing.",
+  "type": "object",
+  "required": ["eventId", "sourceType", "sourceId"],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique event identifier stored in processed_messages(event_id, 'search-indexing-consumer') for deduplication."
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "ARCHIVE_DESCRIPTION",
+        "TRANSCRIPTION_SEGMENT",
+        "TRANSLATION",
+        "TERMINOLOGY_ENTRY",
+        "VERIFICATION_ASSESSMENT",
+        "PDF_DOCUMENT",
+        "MEDIA_TRANSCRIPT"
+      ]
+    },
+    "sourceId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "organizationId": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "requestedBy": {
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 package com.echoarchive.processing.domain.exception;
 
+import java.util.UUID;
+
 /**
  * Exception thrown when processing job is not found
  */

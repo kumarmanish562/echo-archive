@@ -93,7 +93,7 @@ public class ProcessingJobRepositoryImpl implements ProcessingJobRepository {
     public ProcessingJob save(ProcessingJob job) {
         ProcessingJobEntity entity = toEntity(job);
         entityManager.persist(entity);
-        return job.toBuilder().id(entity.getId()).build();
+        return toDomain(entity);
     }
     
     @Override
@@ -111,7 +111,7 @@ public class ProcessingJobRepositoryImpl implements ProcessingJobRepository {
             .mediaAssetId(entity.getMediaAssetId())
             .processingType(com.echoarchive.processing.domain.model.ProcessingType.fromCode(entity.getProcessingType()))
             .processorVersion(entity.getProcessorVersion())
-            .status(entity.getStatus())
+            .status(ProcessingStatus.valueOf(entity.getStatus().name()))
             .attemptCount(entity.getAttemptCount())
             .maxAttempts(entity.getMaxAttempts())
             .startedAt(entity.getStartedAt())
@@ -132,7 +132,7 @@ public class ProcessingJobRepositoryImpl implements ProcessingJobRepository {
         entity.setMediaAssetId(job.getMediaAssetId());
         entity.setProcessingType(job.getProcessingType().getCode());
         entity.setProcessorVersion(job.getProcessorVersion());
-        entity.setStatus(job.getStatus());
+        entity.setStatus(ProcessingJobEntity.ProcessingStatus.valueOf(job.getStatus().name()));
         entity.setAttemptCount(job.getAttemptCount());
         entity.setMaxAttempts(job.getMaxAttempts());
         entity.setStartedAt(job.getStartedAt());

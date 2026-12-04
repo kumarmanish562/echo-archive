@@ -97,18 +97,13 @@ public class CustodyEventRepositoryImpl implements CustodyEventRepository {
             .id(entity.getId())
             .organizationId(entity.getOrganizationId())
             .archiveRecordId(entity.getArchiveRecordId())
-            .mediaAssetId(entity.getMediaAssetId())
             .eventType(entity.getEventType())
             .description(entity.getDescription())
-            .actorId(entity.getActorId())
-            .occurredAt(entity.getOccurredAt())
-            .recordedAt(entity.getRecordedAt())
+            .actorId(entity.getPartyId())
+            .occurredAt(entity.getEventTimestamp() != null ? entity.getEventTimestamp().toInstant(java.time.ZoneOffset.UTC) : null)
             .location(entity.getLocation())
-            .sourceReference(entity.getSourceReference())
-            .previousEventHash(entity.getPreviousEventHash())
-            .eventHash(entity.getEventHash())
-            .hashAlgorithm(entity.getHashAlgorithm())
-            .canonicalizationVersion(entity.getCanonicalizationVersion())
+            .previousEventHash(entity.getPrevHash())
+            .eventHash(entity.getHashChain())
             .createdAt(entity.getCreatedAt())
             .build();
     }
@@ -118,19 +113,16 @@ public class CustodyEventRepositoryImpl implements CustodyEventRepository {
         entity.setId(event.getId());
         entity.setOrganizationId(event.getOrganizationId());
         entity.setArchiveRecordId(event.getArchiveRecordId());
-        entity.setMediaAssetId(event.getMediaAssetId());
         entity.setEventType(event.getEventType());
         entity.setDescription(event.getDescription());
-        entity.setActorId(event.getActorId());
-        entity.setOccurredAt(event.getOccurredAt());
-        entity.setRecordedAt(event.getRecordedAt());
+        entity.setPartyId(event.getActorId());
+        entity.setPartyType("USER");
+        entity.setPartyRole("CUSTODIAN");
+        entity.setEventTimestamp(event.getOccurredAt() != null ? java.time.LocalDateTime.ofInstant(event.getOccurredAt(), java.time.ZoneOffset.UTC) : java.time.LocalDateTime.now());
         entity.setLocation(event.getLocation());
-        entity.setSourceReference(event.getSourceReference());
-        entity.setPreviousEventHash(event.getPreviousEventHash());
-        entity.setEventHash(event.getEventHash());
-        entity.setHashAlgorithm(event.getHashAlgorithm());
-        entity.setCanonicalizationVersion(event.getCanonicalizationVersion());
-        entity.setCreatedAt(event.getCreatedAt());
+        entity.setPrevHash(event.getPreviousEventHash());
+        entity.setHashChain(event.getEventHash());
+        entity.setCreatedAt(event.getCreatedAt() != null ? event.getCreatedAt() : Instant.now());
         return entity;
     }
 }

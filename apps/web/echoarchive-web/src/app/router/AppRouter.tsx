@@ -1,10 +1,13 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/authentication/hooks/useAuth';
 import { LoginPage } from '../features/authentication/pages/LoginPage';
 import { CallbackPage } from '../features/authentication/pages/CallbackPage';
 import { ProfilePage } from '../features/profile/pages/ProfilePage';
 import { OrganizationsPage } from '../features/organizations/pages/OrganizationsPage';
+import { SearchPage } from '../../features/search/pages/SearchPage';
+import { SourceViewerPage } from '../../features/search/pages/SourceViewerPage';
+import { SearchAdminPage } from '../../features/search/pages/SearchAdminPage';
 
 function AppRoutes() {
   const { isAuthenticated, user } = useAuth();
@@ -24,6 +27,15 @@ function AppRoutes() {
       <Route path="/dashboard" element={
         isAuthenticated ? <DashboardLayout /> : <Navigate to="/login" replace />
       } />
+      <Route path="/search" element={
+        isAuthenticated ? <SearchPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/search/sources/:sourceType/:sourceId" element={
+        isAuthenticated ? <SourceViewerPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/search/admin" element={
+        isAuthenticated ? <SearchAdminPage /> : <Navigate to="/login" replace />
+      } />
       <Route path="/profile" element={
         isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />
       } />
@@ -36,11 +48,20 @@ function AppRoutes() {
 }
 
 function DashboardLayout() {
+  const [globalQuery, setGlobalQuery] = useState('');
+  const navigate = useNavigate();
+
+  function handleGlobalSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const q = globalQuery.trim();
+    navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <nav className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
+          <div className="flex justify-between h-16 gap-4">
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
                 <svg className="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -49,16 +70,26 @@ function DashboardLayout() {
                 <span className="ml-2 text-xl font-bold text-gray-900">EchoArchive</span>
               </div>
             </div>
+            <form onSubmit={handleGlobalSearch} className="flex-1 max-w-md flex items-center">
+              <input
+                type="search"
+                value={globalQuery}
+                onChange={(e) => setGlobalQuery(e.target.value)}
+                placeholder="Search knowledge archive..."
+                aria-label="Global search"
+                className="w-full px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </form>
             <div className="flex items-center gap-4">
-              <a href="/profile" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
+              <Link to="/search" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
+                Search
+              </Link>
+              <Link to="/profile" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
                 Profile
-              </a>
-              <a href="/organizations" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
+              </Link>
+              <Link to="/organizations" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
                 Organizations
-              </a>
-              <span className="text-gray-700 text-sm">
-                {/* User name will be shown here */}
-              </span>
+              </Link>
             </div>
           </div>
         </div>
@@ -70,8 +101,14 @@ function DashboardLayout() {
             <p className="mt-2 text-gray-600">Welcome to EchoArchive</p>
           </div>
           <div className="mt-8">
-            <div className="bg-white rounded-lg shadow p-8">
-              <p className="text-gray-600">Select an option from the navigation menu to get started.</p>
+            <div className="bg-white rounded-lg shadow p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-gray-600">Explore cultural archives, transcripts, and verified community knowledge.</p>
+              <Link
+                to="/search"
+                className="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700"
+              >
+                Open Knowledge Search
+              </Link>
             </div>
           </div>
         </div>

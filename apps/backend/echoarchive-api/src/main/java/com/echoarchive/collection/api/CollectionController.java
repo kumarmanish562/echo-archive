@@ -1,7 +1,9 @@
 package com.echoarchive.collection.api;
 
+import com.echoarchive.archive.api.dto.ArchiveRecordResponse;
 import com.echoarchive.collection.api.dto.*;
 import com.echoarchive.collection.domain.model.Collection;
+import com.echoarchive.collection.domain.model.CollectionStatistics;
 import com.echoarchive.collection.domain.service.CollectionService;
 import com.echoarchive.shared.security.CurrentUser;
 import org.springframework.http.ResponseEntity;
