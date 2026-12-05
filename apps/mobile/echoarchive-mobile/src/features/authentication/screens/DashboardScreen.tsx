@@ -60,6 +60,12 @@ export function DashboardScreen({ navigation }: { navigation?: any }) {
             >
               <Text style={styles.actionButtonText}>Search Knowledge Archive</Text>
             </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => navigation?.navigate?.('AiHome')}
+            >
+              <Text style={styles.actionButtonText}>AI Cultural Assistant</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>

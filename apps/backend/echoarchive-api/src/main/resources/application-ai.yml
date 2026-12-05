@@ -1,0 +1,22 @@
+echo:
+  ai:
+    enabled: ${ECHO_AI_ENABLED:true}
+    provider: ${ECHO_AI_PROVIDER:ollama}
+    base-url: ${ECHO_AI_BASE_URL:http://localhost:11434}
+    model: ${ECHO_AI_MODEL:qwen2.5:7b-instruct}
+    request-timeout-ms: ${ECHO_AI_REQUEST_TIMEOUT_MS:60000}
+    max-retries: ${ECHO_AI_MAX_RETRIES:1}
+    max-question-length: ${ECHO_AI_MAX_QUESTION_LENGTH:1000}
+    max-output-tokens: ${ECHO_AI_MAX_OUTPUT_TOKENS:1500}
+    conversation-history-limit: ${ECHO_AI_CONVERSATION_HISTORY_LIMIT:10}
+    max-evidence-items: ${ECHO_AI_MAX_EVIDENCE_ITEMS:8}
+    max-context-tokens: ${ECHO_AI_MAX_CONTEXT_TOKENS:6000}
+    citation-validation-enabled: ${ECHO_AI_CITATION_VALIDATION_ENABLED:true}
+    require-grounded-answers: ${ECHO_AI_REQUIRE_GROUNDED_ANSWERS:true}
+    streaming-enabled: ${ECHO_AI_STREAMING_ENABLED:false}
+    rate-limit-per-minute-user: ${ECHO_AI_RATE_LIMIT_USER_PER_MIN:20}
+    rate-limit-per-minute-org: ${ECHO_AI_RATE_LIMIT_ORG_PER_MIN:120}
+    require-explicit-ai-opt-in-for-public: ${ECHO_AI_REQUIRE_PUBLIC_AI_OPT_IN:false}
+    allow-external-provider-for-restricted: false
+    prompt-version: answer-generation-v1
+    supported-languages: en,hi,hne,mr,sa,ta,te,bn,ur

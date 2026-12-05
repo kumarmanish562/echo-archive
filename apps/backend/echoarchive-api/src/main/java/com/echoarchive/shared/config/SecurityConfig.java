@@ -29,6 +29,8 @@ public class SecurityConfig {
         "/api/v1/organizations/**",
         "/api/v1/invitations/**",
         "/api/v1/search/**",
+        "/api/v1/ai/**",
+        "/api/v1/admin/ai/**",
         "/api/v1/records/**",
         "/api/v1/collections/**",
         "/api/v1/media/**",

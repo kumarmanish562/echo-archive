@@ -58,6 +58,15 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Web (`apps/web/echoarchive-web`) and Mobile (`apps/mobile/echoarchive-mobile`) search & source navigation UIs
 - See [Phase 09 Docs](docs/phase-09-semantic-search/README.md) and [OpenAPI Search Contract](contracts/openapi/search-api.yaml)
 
+### Phase 10 - AI-Powered Cultural Discovery & RAG ✅
+- Evidence-grounded conversational research assistant (`com.echoarchive.ai.*`) built directly atop Phase 09 retrieval
+- Pluggable `LlmProvider` (`OllamaLlmProvider` local `/api/chat` JSON adapter + `MockLlmProvider` deterministic offline test adapter)
+- Pre-generation `EvidenceSelectionService` & `EvidenceSufficiencyService` (`SUPPORTED`, `PARTIAL`, `INSUFFICIENT_EVIDENCE`, `CONFLICTING_SOURCES`, `RESTRICTED`)
+- XML-delimited `<EVIDENCE>` prompt-injection isolation, `SensitiveDataRedactor`, per-user/org rate limits, idempotent message persistence, and strict `CitationValidationService`
+- Live permission revalidation on citation source navigation (`GET /api/v1/ai/citations/{id}/source`) and RFC 9457 `ProblemDetail` errors
+- Web (`/ai`, `/ai/admin`) and Mobile (`AiHome`, `AiChat`) conversational discovery & citation navigation UIs
+- See [Phase 10 Docs](docs/phases/phase-10-ai-powered-discovery/README.md) and [OpenAPI AI Discovery Contract](contracts/openapi/ai-discovery-api.yaml)
+
 ## Local Development
 
 ### Prerequisites

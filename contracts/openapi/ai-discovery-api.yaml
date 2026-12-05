@@ -1,0 +1,382 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive AI Cultural Discovery & RAG API
+  version: 1.0.0
+  description: >
+    Phase 10 evidence-grounded conversational research API integrating Phase 09 hybrid retrieval,
+    cultural-governance enforcement, structured LLM generation, and claim-level citation validation.
+servers:
+  - url: http://localhost:8080
+    description: Local Development Server
+security:
+  - bearerAuth: []
+
+paths:
+  /api/v1/ai/conversations:
+    post:
+      summary: Create a new AI research conversation
+      tags: [Conversations]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateConversationRequest'
+      responses:
+        '200':
+          description: Created conversation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conversation' }
+        '403': { $ref: '#/components/responses/ProblemError' }
+    get:
+      summary: List conversations owned by current user
+      tags: [Conversations]
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, default: 20 } }
+      responses:
+        '200':
+          description: Paginated owned conversations
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ConversationListResponse' }
+
+  /api/v1/ai/conversations/{id}:
+    get:
+      summary: Get conversation detail (owner only)
+      tags: [Conversations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Owned conversation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conversation' }
+        '404': { $ref: '#/components/responses/ProblemError' }
+    patch:
+      summary: Rename or archive conversation (owner only)
+      tags: [Conversations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateConversationRequest' }
+      responses:
+        '200':
+          description: Updated conversation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Conversation' }
+    delete:
+      summary: Soft-delete owned conversation
+      tags: [Conversations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Deleted }
+
+  /api/v1/ai/conversations/ask:
+    post:
+      summary: Create or continue conversation and generate grounded RAG answer
+      tags: [Messages]
+      parameters:
+        - { name: Idempotency-Key, in: header, schema: { type: string } }
+        - { name: X-Correlation-Id, in: header, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AskQuestionRequest' }
+      responses:
+        '200':
+          description: Grounded answer with validated claims and citations
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AiAnswerResponse' }
+        '429': { $ref: '#/components/responses/ProblemError' }
+        '503': { $ref: '#/components/responses/ProblemError' }
+        '504': { $ref: '#/components/responses/ProblemError' }
+
+  /api/v1/ai/conversations/{id}/messages:
+    post:
+      summary: Ask a question within an existing owned conversation
+      tags: [Messages]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: Idempotency-Key, in: header, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AskQuestionRequest' }
+      responses:
+        '200':
+          description: Grounded answer with validated claims and citations
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AiAnswerResponse' }
+    get:
+      summary: List chronological messages in owned conversation
+      tags: [Messages]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Messages list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Message' }
+
+  /api/v1/ai/messages/{id}:
+    get:
+      summary: Get full answer details including claims and citations
+      tags: [Messages]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Detailed answer
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AiAnswerResponse' }
+
+  /api/v1/ai/messages/{id}/citations:
+    get:
+      summary: List permission-revalidated citations for a message
+      tags: [Citations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Authorized citations
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/CitationDto' }
+
+  /api/v1/ai/citations/{id}/source:
+    get:
+      summary: Resolve authorized source chunks for a citation (live permission revalidation)
+      tags: [Citations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Citation and authorized source chunks
+        '403': { $ref: '#/components/responses/ProblemError' }
+
+  /api/v1/ai/messages/{id}/regenerate:
+    post:
+      summary: Re-run retrieval and grounded generation for an answer
+      tags: [Messages]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Regenerated grounded answer
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AiAnswerResponse' }
+
+  /api/v1/ai/messages/{id}/feedback:
+    post:
+      summary: Submit rating and feedback for an assistant answer
+      tags: [Feedback]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/FeedbackRequest' }
+      responses:
+        '200':
+          description: Saved feedback record
+
+  /api/v1/admin/ai/health:
+    get:
+      summary: Get AI provider health snapshot
+      tags: [Admin]
+      parameters:
+        - { name: organizationId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Health status }
+        '403': { $ref: '#/components/responses/ProblemError' }
+
+  /api/v1/admin/ai/metrics:
+    get:
+      summary: Get aggregated AI request/latency/abstention telemetry
+      tags: [Admin]
+      parameters:
+        - { name: organizationId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Operational metrics }
+
+  /api/v1/admin/ai/configuration:
+    get:
+      summary: Get safe non-secret AI configuration summary
+      tags: [Admin]
+      parameters:
+        - { name: organizationId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Safe configuration payload }
+
+  /api/v1/admin/ai/evaluations:
+    get:
+      summary: List evaluation benchmark runs
+      tags: [Admin]
+      responses:
+        '200': { description: Evaluation run list }
+    post:
+      summary: Execute and persist RAG groundedness benchmark
+      tags: [Admin]
+      responses:
+        '200': { description: Evaluation result }
+
+  /api/v1/admin/ai/evaluations/{id}:
+    get:
+      summary: Get evaluation run detail by ID
+      tags: [Admin]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Evaluation run }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    ProblemError:
+      description: RFC 9457 ProblemDetail response
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              type: { type: string }
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              instance: { type: string }
+              correlationId: { type: string }
+              timestamp: { type: string, format: date-time }
+
+  schemas:
+    CreateConversationRequest:
+      type: object
+      properties:
+        title: { type: string, maxLength: 200 }
+        organizationId: { type: string, format: uuid }
+        preferredLanguage: { type: string, default: en }
+    UpdateConversationRequest:
+      type: object
+      properties:
+        title: { type: string, maxLength: 200 }
+        status: { type: string, enum: [ACTIVE, ARCHIVED, DELETED] }
+    Conversation:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        userId: { type: string, format: uuid }
+        organizationId: { type: string, format: uuid, nullable: true }
+        title: { type: string }
+        status: { type: string }
+        preferredLanguage: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ConversationListResponse:
+      type: object
+      properties:
+        conversations:
+          type: array
+          items: { $ref: '#/components/schemas/Conversation' }
+        page: { type: integer }
+        size: { type: integer }
+        total: { type: integer }
+    AskQuestionRequest:
+      type: object
+      required: [question]
+      properties:
+        question: { type: string, maxLength: 2000 }
+        conversationId: { type: string, format: uuid, nullable: true }
+        responseLanguage: { type: string }
+        retrievalMode: { type: string, enum: [HYBRID, KEYWORD, SEMANTIC] }
+        idempotencyKey: { type: string, maxLength: 255 }
+        filters:
+          type: object
+          properties:
+            languages: { type: array, items: { type: string } }
+            categoryIds: { type: array, items: { type: string, format: uuid } }
+            collectionIds: { type: array, items: { type: string, format: uuid } }
+            historicalPeriodIds: { type: array, items: { type: string, format: uuid } }
+            organizationId: { type: string, format: uuid }
+            verifiedOnly: { type: boolean }
+    ClaimDto:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        claimId: { type: string }
+        text: { type: string }
+        groundingStatus: { type: string, enum: [SUPPORTED, PARTIAL, UNSUPPORTED] }
+        citationIds: { type: array, items: { type: string } }
+    CitationDto:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        citationId: { type: string }
+        recordId: { type: string, format: uuid, nullable: true }
+        chunkId: { type: string, format: uuid, nullable: true }
+        sourceType: { type: string }
+        sourceId: { type: string, format: uuid }
+        sourceVersion: { type: integer }
+        title: { type: string }
+        languageCode: { type: string }
+        translatedSource: { type: boolean }
+    AiAnswerResponse:
+      type: object
+      properties:
+        messageId: { type: string, format: uuid }
+        conversationId: { type: string, format: uuid }
+        role: { type: string }
+        answer: { type: string }
+        responseLanguage: { type: string }
+        answerStatus:
+          type: string
+          enum: [SUPPORTED, PARTIAL, INSUFFICIENT_EVIDENCE, CONFLICTING_SOURCES, RESTRICTED, FAILED]
+        translatedAnswer: { type: boolean }
+        claims: { type: array, items: { $ref: '#/components/schemas/ClaimDto' } }
+        citations: { type: array, items: { $ref: '#/components/schemas/CitationDto' } }
+        limitations: { type: array, items: { type: string } }
+        followUpSuggestions: { type: array, items: { type: string } }
+        modelProvider: { type: string }
+        modelName: { type: string }
+        promptVersion: { type: string }
+        correlationId: { type: string }
+        createdAt: { type: string, format: date-time }
+    Message:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        role: { type: string, enum: [USER, ASSISTANT] }
+        content: { type: string }
+        languageCode: { type: string }
+        answerStatus: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+    FeedbackRequest:
+      type: object
+      required: [rating]
+      properties:
+        rating: { type: string, enum: [HELPFUL, PARTIAL, NOT_HELPFUL] }
+        reason: { type: string }
+        comment: { type: string }

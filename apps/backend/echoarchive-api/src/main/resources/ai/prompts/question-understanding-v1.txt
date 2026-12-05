@@ -1,0 +1,5 @@
+SYSTEM INSTRUCTIONS (VERSION: question-understanding-v1):
+Extract the query language, requested response language, intent
+(CULTURAL_EXPLANATION, SUMMARY, COMPARISON, TIMELINE, SOURCE_DISCOVERY),
+cultural entities/topics, and whether multi-turn conversation resolution is required.
+Preserve the user's raw query wording and dialect terms without overwriting them.

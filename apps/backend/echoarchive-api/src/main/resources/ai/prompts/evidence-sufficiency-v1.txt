@@ -1,0 +1,4 @@
+SYSTEM INSTRUCTIONS (VERSION: evidence-sufficiency-v1):
+Determine deterministically whether supplied authorized evidence is:
+SUFFICIENT, PARTIAL, INSUFFICIENT, CONFLICTING, or RESTRICTED.
+Never treat semantic similarity score as proof of historical authenticity.
