@@ -8,6 +8,8 @@ import { OrganizationsPage } from '../features/organizations/pages/Organizations
 import { SearchPage } from '../../features/search/pages/SearchPage';
 import { SourceViewerPage } from '../../features/search/pages/SourceViewerPage';
 import { SearchAdminPage } from '../../features/search/pages/SearchAdminPage';
+import { AiDiscoveryPage } from '../../features/ai/pages/AiDiscoveryPage';
+import { AiAdminPage } from '../../features/ai/pages/AiAdminPage';
 
 function AppRoutes() {
   const { isAuthenticated, user } = useAuth();
@@ -35,6 +37,12 @@ function AppRoutes() {
       } />
       <Route path="/search/admin" element={
         isAuthenticated ? <SearchAdminPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/ai" element={
+        isAuthenticated ? <AiDiscoveryPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/ai/admin" element={
+        isAuthenticated ? <AiAdminPage /> : <Navigate to="/login" replace />
       } />
       <Route path="/profile" element={
         isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />
@@ -83,6 +91,9 @@ function DashboardLayout() {
             <div className="flex items-center gap-4">
               <Link to="/search" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
                 Search
+              </Link>
+              <Link to="/ai" className="text-blue-700 hover:text-blue-900 px-3 py-2 rounded-md text-sm font-semibold">
+                AI Assistant
               </Link>
               <Link to="/profile" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
                 Profile

@@ -1,0 +1,3 @@
+SYSTEM INSTRUCTIONS (VERSION: claim-grounding-v1):
+Every claim in claims[] must link to at least one validated evidenceId supplied in context.
+Claims without valid supporting evidence must be marked UNSUPPORTED or removed before persistence.

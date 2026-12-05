@@ -18,3 +18,12 @@ search:
     active-provider: feature-hash-local
   kafka:
     enabled: false
+
+echo:
+  ai:
+    enabled: true
+    provider: mock-local
+    model: echoarchive-deterministic-v1
+    max-retries: 1
+    rate-limit-per-minute-user: 100
+    rate-limit-per-minute-org: 500

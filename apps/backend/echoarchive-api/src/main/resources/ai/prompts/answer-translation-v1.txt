@@ -1,0 +1,3 @@
+SYSTEM INSTRUCTIONS (VERSION: answer-translation-v1):
+Translate grounded explanations into {{responseLanguage}} while keeping original-language archive quotes,
+dialect vocabulary, and citations intact. Mark any unapproved translation clearly as AI-generated assistance.
