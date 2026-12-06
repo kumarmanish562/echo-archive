@@ -2,12 +2,12 @@ name: Backend CI
 
 on:
   push:
-    branches: [main, develop, feature/**]
+    branches: [main, dev, prod, 'feature/**']
     paths:
       - 'apps/backend/**'
       - '.github/workflows/backend-ci.yml'
   pull_request:
-    branches: [main, develop]
+    branches: [main, dev, prod]
     paths:
       - 'apps/backend/**'
 
@@ -25,17 +25,17 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Validate Maven Wrapper
+      - name: Validate Maven
         working-directory: apps/backend/echoarchive-api
-        run: ./mvnw --version
+        run: mvn --version
 
       - name: Build with Maven
         working-directory: apps/backend/echoarchive-api
-        run: ./mvnw clean package -DskipTests
+        run: mvn -B clean package -DskipTests
 
       - name: Run Tests
         working-directory: apps/backend/echoarchive-api
-        run: ./mvnw test
+        run: mvn -B test
 
       - name: Upload Test Results
         if: always()

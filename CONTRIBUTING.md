@@ -36,14 +36,13 @@ Thank you for your interest in contributing to EchoArchive! This document provid
 ## Development Workflow
 
 ```
-feature/local-monorepo-setup  # Feature branch example
-     ↑
-feature/*                   # Feature branches
-     ↑
-develop                     # Integration branch
-     ↑
-main                        # Production branch
+feature/*  ──▶  dev  ──▶  main (default)  ──▶  prod
 ```
+
+- `main` — Default integration-verified branch (PR target for stable releases)
+- `dev` — Active development branch (`feature/*` branches merge here first)
+- `prod` — Production release branch (promotes vetted `main` builds)
+- `feature/*` — Short-lived feature and bugfix branches (e.g., `feature/search-filters`)
 
 ## Coding Standards
 

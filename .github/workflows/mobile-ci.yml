@@ -2,12 +2,12 @@ name: Mobile CI
 
 on:
   push:
-    branches: [main, develop, feature/**]
+    branches: [main, dev, prod, 'feature/**']
     paths:
       - 'apps/mobile/**'
       - '.github/workflows/mobile-ci.yml'
   pull_request:
-    branches: [main, develop]
+    branches: [main, dev, prod]
     paths:
       - 'apps/mobile/**'
 

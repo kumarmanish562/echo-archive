@@ -14,7 +14,7 @@ This guide establishes a complete, reproducible local development environment fo
 - ✅ Monorepo layout with `apps/` and `infrastructure/` directories
 - ✅ pnpm workspace configuration
 - ✅ Maven Wrapper for reproducible builds
-- ✅ Branch strategy with `main`, `develop`, and feature branches
+- ✅ Branch strategy with `main` (default), `dev`, `prod`, and `feature/*` branches
 - ✅ .gitignore and .editorconfig
 
 ### 2. Backend (Spring Boot)
