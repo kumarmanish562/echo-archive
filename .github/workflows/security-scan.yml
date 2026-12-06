@@ -2,9 +2,9 @@ name: Security Scan
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, dev, prod]
   pull_request:
-    branches: [main, develop]
+    branches: [main, dev, prod]
   schedule:
     - cron: '0 0 * * 0' # Weekly on Sunday
 

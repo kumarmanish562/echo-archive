@@ -156,10 +156,12 @@ EchoArchive uses Keycloak for authentication with OpenID Connect (OIDC).
 
 ## Contributing
 
-1. Create a feature branch from `main`
+Branch flow: `feature/*` → `dev` → `main` (default) → `prod`.
+
+1. Create a feature branch from `dev` (or `main`)
 2. Make your changes
 3. Run tests
-4. Submit a pull request
+4. Submit a pull request to `dev` or `main`
 
 ## License
 
