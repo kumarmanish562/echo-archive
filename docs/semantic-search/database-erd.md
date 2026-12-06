@@ -1,4 +1,4 @@
-# Phase 09 Database ERD & Schema Reference
+# Database ERD & Schema Reference
 
 ## Entity Relationship Diagram
 

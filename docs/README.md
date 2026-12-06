@@ -8,6 +8,12 @@
 
 ## Documentation Structure
 
+## Feature Documentation
+
+- [Semantic Search, Knowledge Indexing & Discovery](semantic-search/README.md)
+- [AI-Powered Cultural Discovery & RAG](ai-discovery/README.md)
+- [Community Collaboration & Knowledge Contribution](community-collaboration/README.md)
+
 ### Phase 02 — Development Environment ✅ COMPLETE
 
 This phase established the complete development environment for EchoArchive.

@@ -1,8 +1,8 @@
-# Phase 10 Database Schema (Migrations V24–V25)
+# Database Schema (Migrations V24–V25)
 
 Migrations in `apps/backend/echoarchive-api/src/main/resources/db/migration/`:
-- [V24__create_ai_rag_tables.sql](../../../apps/backend/echoarchive-api/src/main/resources/db/migration/V24__create_ai_rag_tables.sql)
-- [V25__add_ai_permissions.sql](../../../apps/backend/echoarchive-api/src/main/resources/db/migration/V25__add_ai_permissions.sql)
+- [V24__create_ai_rag_tables.sql](../../apps/backend/echoarchive-api/src/main/resources/db/migration/V24__create_ai_rag_tables.sql)
+- [V25__add_ai_permissions.sql](../../apps/backend/echoarchive-api/src/main/resources/db/migration/V25__add_ai_permissions.sql)
 
 ## Tables
 - `ai_conversations` (`id`, `user_id -> users`, `organization_id -> organizations`, `title`, `status`, `preferred_language`, `created_at`, `updated_at`)

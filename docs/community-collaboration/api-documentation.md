@@ -1,6 +1,6 @@
-# Phase 11 API Documentation
+# API Documentation
 
-OpenAPI 3.0.3 contract: [contracts/openapi/community-api.yaml](../../../contracts/openapi/community-api.yaml).
+OpenAPI 3.0.3 contract: [contracts/openapi/community-api.yaml](../../contracts/openapi/community-api.yaml).
 
 - Profiles: `GET/PATCH /api/v1/community/profiles/me`, `GET /api/v1/community/profiles/{userId}`
 - Discussions & Comments: `POST/GET /api/v1/community/discussions`, `GET/PATCH /api/v1/community/discussions/{id}`, `POST/GET /api/v1/community/discussions/{id}/comments`, `PATCH/DELETE /api/v1/community/comments/{id}`, `POST/DELETE /api/v1/community/discussions/{id}/follow`, `POST /api/v1/community/discussions/{id}/resolve`

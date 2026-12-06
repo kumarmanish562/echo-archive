@@ -1,4 +1,4 @@
-# Phase 10 Testing Report (Observed Exact Results)
+# Testing Report (Observed Exact Results)
 
 ## Backend (Corretto 22.0.2, Java 21 bytecode target)
 Command: `mvn test "-Dtest=com.echoarchive.ai.*Test,com.echoarchive.search.*Test"`

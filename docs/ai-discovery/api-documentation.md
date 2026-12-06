@@ -1,6 +1,6 @@
 # API Documentation
 
-OpenAPI 3.0.3 contract: [contracts/openapi/ai-discovery-api.yaml](../../../contracts/openapi/ai-discovery-api.yaml)
+OpenAPI 3.0.3 contract: [contracts/openapi/ai-discovery-api.yaml](../../contracts/openapi/ai-discovery-api.yaml)
 
 ## Endpoints Summary
 - **Conversations:** `POST /api/v1/ai/conversations`, `GET /api/v1/ai/conversations`, `GET /api/v1/ai/conversations/{id}`, `PATCH /api/v1/ai/conversations/{id}`, `DELETE /api/v1/ai/conversations/{id}`, `POST /api/v1/ai/conversations/ask`

@@ -1,4 +1,4 @@
-# Phase 10 Acceptance Checklist
+# Acceptance Checklist
 
 - [x] Provider-independent `LlmProvider` + `MockLlmProvider` + `OllamaLlmProvider` (`/api/chat` structured JSON, timeout/retry/health)
 - [x] Multilingual `QuestionUnderstandingProvider` (`en`, `hi`, `hne`, `ta`, `te`, `bn`, `ur`, comparison query splitting, follow-up continuity)

@@ -1,4 +1,4 @@
-# Phase 11 Architecture (`com.echoarchive.community`)
+# Architecture (`com.echoarchive.community`)
 
 Implemented inside the EchoArchive Spring Boot modular monolith:
 - `api/`: 7 controllers (`CommunityProfileController`, `DiscussionController`, `AnnotationController`, `ContributionController`, `ReviewController`, `ReportController`, `NotificationController`), RFC 9457 `CommunityExceptionHandler`, and DTO records.

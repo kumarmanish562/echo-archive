@@ -47,7 +47,7 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 ### Phase 06–08 - Media Processing, Multilingual & Provenance Modules
 - Transcription, translation, terminology, PDF/media processing, provenance & verification modules (`echoarchive-api`)
 
-### Phase 09 - Semantic Search, Knowledge Indexing & Intelligent Discovery ✅
+### Semantic Search, Knowledge Indexing & Intelligent Discovery ✅
 - Multilingual knowledge extraction pipeline (`Archive`, `Transcription`, `Translation`, `Terminology`, `Verification`, `PDF`, `Media`)
 - Pre-indexing cultural rights & AI eligibility enforcement (`IndexingEligibilityService`, `search_source_policies`)
 - Versioned Unicode NFC normalization (`unicode-nfc-v1`) preserving Indic ZWNJ/ZWJ joiners
@@ -56,24 +56,24 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Hybrid retrieval combining PostgreSQL FTS (`tsvector` + `pg_trgm` + `ts_headline`) and `pgvector` cosine distance via Reciprocal Rank Fusion (`k=60`)
 - Live query-time authorization and immediate permission revocation across search, chunk lookup, and admin endpoints
 - Web (`apps/web/echoarchive-web`) and Mobile (`apps/mobile/echoarchive-mobile`) search & source navigation UIs
-- See [Phase 09 Docs](docs/phase-09-semantic-search/README.md) and [OpenAPI Search Contract](contracts/openapi/search-api.yaml)
+- See [Semantic Search Docs](docs/semantic-search/README.md) and [OpenAPI Search Contract](contracts/openapi/search-api.yaml)
 
-### Phase 10 - AI-Powered Cultural Discovery & RAG ✅
-- Evidence-grounded conversational research assistant (`com.echoarchive.ai.*`) built directly atop Phase 09 retrieval
+### AI-Powered Cultural Discovery & RAG ✅
+- Evidence-grounded conversational research assistant (`com.echoarchive.ai.*`) built directly atop Semantic Search retrieval
 - Pluggable `LlmProvider` (`OllamaLlmProvider` local `/api/chat` JSON adapter + `MockLlmProvider` deterministic offline test adapter)
 - Pre-generation `EvidenceSelectionService` & `EvidenceSufficiencyService` (`SUPPORTED`, `PARTIAL`, `INSUFFICIENT_EVIDENCE`, `CONFLICTING_SOURCES`, `RESTRICTED`)
 - XML-delimited `<EVIDENCE>` prompt-injection isolation, `SensitiveDataRedactor`, per-user/org rate limits, idempotent message persistence, and strict `CitationValidationService`
 - Live permission revalidation on citation source navigation (`GET /api/v1/ai/citations/{id}/source`) and RFC 9457 `ProblemDetail` errors
 - Web (`/ai`, `/ai/admin`) and Mobile (`AiHome`, `AiChat`) conversational discovery & citation navigation UIs
-- See [Phase 10 Docs](docs/phases/phase-10-ai-powered-discovery/README.md) and [OpenAPI AI Discovery Contract](contracts/openapi/ai-discovery-api.yaml)
+- See [AI Discovery Docs](docs/ai-discovery/README.md) and [OpenAPI AI Discovery Contract](contracts/openapi/ai-discovery-api.yaml)
 
-### Phase 11 - Community Collaboration & Knowledge Contribution ✅
+### Community Collaboration & Knowledge Contribution ✅
 - Community profiles with visibility controls and transparent contribution recognition (`com.echoarchive.community.*`)
 - Record/collection discussions, bounded threaded comments, mentions, followers, and lifecycle management
 - Source-version-pinned annotations across descriptions, PDFs, OCR, audio/video timestamps, and automatic `STALE` detection
 - Knowledge contribution proposal workflow (`DRAFT -> SUBMITTED -> APPROVED/REJECTED/NEEDS_CLARIFICATION`), reviewer queue, and `ArchiveRecordService` version creation preserving prior versions
 - Content moderation reports (private reporter protection), audited moderation actions, transactional outbox notifications, Web (`/community/**`), and Mobile (`CommunityHome`, `DiscussionDetail`, `ContributionForm`) UIs
-- See [Phase 11 Docs](docs/phases/phase-11-community-collaboration/README.md) and [OpenAPI Community Contract](contracts/openapi/community-api.yaml)
+- See [Community Collaboration Docs](docs/community-collaboration/README.md) and [OpenAPI Community Contract](contracts/openapi/community-api.yaml)
 
 ## Local Development
 

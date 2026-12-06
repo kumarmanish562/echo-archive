@@ -1,4 +1,4 @@
-# Phase 11 Acceptance Checklist
+# Acceptance Checklist
 
 - [x] Community profiles with customizable visibility & transparent recognition (no PII leaked)
 - [x] Record & collection discussions, threaded comments, mentions, followers, resolve/close

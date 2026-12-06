@@ -1,4 +1,4 @@
-# Phase 09 — Semantic Search, Knowledge Indexing & Intelligent Discovery
+# Semantic Search, Knowledge Indexing & Intelligent Discovery
 
 ## Overview
 

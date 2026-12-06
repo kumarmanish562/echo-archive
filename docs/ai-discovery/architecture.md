@@ -1,4 +1,4 @@
-# Phase 10 Architecture
+# Architecture
 
 Phase 10 preserves the EchoArchive modular monolith under `com.echoarchive.ai`, strictly separating:
 - `api`: REST controllers (`AiConversationController`, `AiMessageController`, `AiFeedbackController`, `AiAdminController`), RFC 9457 `AiExceptionHandler`, and DTOs.

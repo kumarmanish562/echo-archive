@@ -1,4 +1,4 @@
-# Phase 10 — AI-Powered Cultural Discovery & Retrieval-Augmented Generation (RAG)
+# AI-Powered Cultural Discovery & Retrieval-Augmented Generation (RAG)
 
 EchoArchive Phase 10 adds an evidence-grounded conversational research assistant on top of Phase 09's PostgreSQL full-text and `pgvector` hybrid search engine.
 

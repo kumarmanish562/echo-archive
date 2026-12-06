@@ -1,4 +1,4 @@
-# Phase 09 Embedding Models, Chunking & Hybrid RRF Ranking
+# Embedding Models, Chunking & Hybrid RRF Ranking
 
 ## Text Normalization (`UnicodeTextNormalizer`, `unicode-nfc-v1`)
 

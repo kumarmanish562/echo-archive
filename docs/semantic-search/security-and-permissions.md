@@ -1,4 +1,4 @@
-# Phase 09 Security, Permissions & Cultural Rights Policies
+# Security, Permissions & Cultural Rights Policies
 
 ## Defense-in-Depth Enforcement
 
