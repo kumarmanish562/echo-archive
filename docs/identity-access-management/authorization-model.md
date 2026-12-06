@@ -60,7 +60,7 @@ EchoArchive uses a hybrid authorization model combining Role-Based Access Contro
 1. **Platform Permissions** - System-wide access
 2. **Organization Permissions** - Organization-level access
 3. **Collection Permissions** - Collection-specific access
-4. **Record Permissions** - Individual record access (Phase 04)
+4. **Record Permissions** - Individual record access (Archive module)
 
 ### Permission Codes
 

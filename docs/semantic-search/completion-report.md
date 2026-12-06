@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary
 
-Phase 09 implements a multilingual, provenance-preserving, permission-enforced hybrid search engine inside the existing `echoarchive-api` modular monolith backed by **PostgreSQL Full-Text Search (`tsvector` `'simple'` + `pg_trgm` + `ts_headline`)** and **pgvector (`vector` + partial HNSW cosine indexes)**, together with React/TypeScript web views and React Native/Expo mobile screens.
+This module implements a multilingual, provenance-preserving, permission-enforced hybrid search engine inside the existing `echoarchive-api` modular monolith backed by **PostgreSQL Full-Text Search (`tsvector` `'simple'` + `pg_trgm` + `ts_headline`)** and **pgvector (`vector` + partial HNSW cosine indexes)**, together with React/TypeScript web views and React Native/Expo mobile screens.
 
 ## 2. Implemented Features
 
@@ -48,11 +48,11 @@ Phase 09 implements a multilingual, provenance-preserving, permission-enforced h
 
 - OpenAPI: [contracts/openapi/search-api.yaml](../../contracts/openapi/search-api.yaml)
 - Event Schema: [contracts/events/search-indexing-events.json](../../contracts/events/search-indexing-events.json)
-- Phase 09 Guides: [README.md](README.md), [database-erd.md](database-erd.md), [embedding-and-ranking.md](embedding-and-ranking.md), [security-and-permissions.md](security-and-permissions.md)
+- Search Guides: [README.md](README.md), [database-erd.md](database-erd.md), [embedding-and-ranking.md](embedding-and-ranking.md), [security-and-permissions.md](security-and-permissions.md)
 
 ## 5. Verification & Test Outcomes (Observed Latest Runs)
 
-- **Backend Phase 09 Suite** (`mvn test -Dtest=com.echoarchive.search.*Test` on Corretto 22.0.2):
+- **Backend Search Suite** (`mvn test -Dtest=com.echoarchive.search.*Test` on Corretto 22.0.2):
   - **28 run, 0 failures, 0 errors, 1 skipped (`BUILD SUCCESS`)**
   - Passed: `EmbeddingProviderTest` (4/4), `IndexingEligibilityServiceTest` (4/4), `IndexingJobOrchestratorTest` (3/3), `RrfRankingServiceTest` (1/1), `SearchControllerSecurityTest` (6/6), `SearchQualityEvaluationTest` (1/1), `SourceAwareSemanticChunkerTest` (5/5), `UnicodeTextNormalizerTest` (3/3).
   - Skipped: `PgVectorSearchIntegrationTest` (1/1 skipped via `@EnabledIf("isDockerAvailable")` because Docker daemon was offline on the host).
@@ -60,16 +60,16 @@ Phase 09 implements a multilingual, provenance-preserving, permission-enforced h
   - `KEYWORD`: `P@3=0.333`, `R@3=1.000`, `MRR=1.000`, `NDCG@3=1.000`
   - `SEMANTIC`: `P@3=0.333`, `R@3=1.000`, `MRR=1.000`, `NDCG@3=1.000`
   - `HYBRID`: `P@3=0.333`, `R@3=1.000`, `MRR=1.000`, `NDCG@3=1.000`
-- **Web Phase 09 (`apps/web/echoarchive-web`)**:
+- **Web Search (`apps/web/echoarchive-web`)**:
   - `tsc --noEmit` on `src/features/search/**/*` + `src/vite-env.d.ts`: **0 errors**.
   - `npx eslint src/features/search --ext ts,tsx --max-warnings 0`: **0 errors, 0 warnings**.
   - `node --test src/features/search/__tests__/searchFormatting.test.ts`: **3/3 passed**.
-- **Mobile Phase 09 (`apps/mobile/echoarchive-mobile`)**:
+- **Mobile Search (`apps/mobile/echoarchive-mobile`)**:
   - `node --test src/features/search/__tests__/cachePolicy.test.ts`: **3/3 passed**.
   - `tsc --noEmit` on `src/features/search/**/*`: **0 errors in `src/features/search/**`** (1 pre-existing error in `src/features/authentication/services/authService.ts` due to missing `expo-random`).
 
 ## 6. Known Limitations & Environment Notes
 
 1. `PgVectorSearchIntegrationTest` requires a running Docker daemon for Testcontainers `pgvector/pgvector:pg15`; while compiled and wired to `JdbcSearchQueryRepository` / `JdbcSearchIndexRepository`, live PostgreSQL SQL execution was not run in this environment because Docker Desktop was stopped.
-2. Pre-existing Phase 03–04 modules in `apps/web/echoarchive-web` (`src/App.tsx`, `src/pages/*`, `vite.config.ts`) and `apps/mobile/echoarchive-mobile` (`authService.ts`), plus pre-existing `IdentityServiceTest` / `OrganizationServiceTest`, contain unrelated pre-Phase-09 issues that were preserved without altering prior test expectations.
+2. Pre-existing IAM and Archive modules in `apps/web/echoarchive-web` (`src/App.tsx`, `src/pages/*`, `vite.config.ts`) and `apps/mobile/echoarchive-mobile` (`authService.ts`), plus pre-existing `IdentityServiceTest` / `OrganizationServiceTest`, contain unrelated pre-existing issues that were preserved without altering prior test expectations.
 3. Offline/test runs use `feature-hash-local` (deterministic bag-of-trigrams hashing); neural semantic recall requires starting the `--profile ai` `ollama` service with `nomic-embed-text`.

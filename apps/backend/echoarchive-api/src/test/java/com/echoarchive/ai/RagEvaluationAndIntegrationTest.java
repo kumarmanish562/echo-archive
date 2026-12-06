@@ -53,7 +53,7 @@ class RagEvaluationAndIntegrationTest {
 
         AiEvaluationRun run = eval.runAndPersistEvaluation(UUID.randomUUID(), false);
         System.out.printf(
-            "PHASE 10 RAG EVALUATION (n=%d): groundedness=%.3f citationPrecision=%.3f citationCoverage=%.3f abstentionAccuracy=%.3f permissionLeakage=%d avgLatencyMs=%.1f%n",
+            "AI RAG EVALUATION (n=%d): groundedness=%.3f citationPrecision=%.3f citationCoverage=%.3f abstentionAccuracy=%.3f permissionLeakage=%d avgLatencyMs=%.1f%n",
             run.queryCount(),
             run.groundednessScore(),
             run.citationPrecision(),

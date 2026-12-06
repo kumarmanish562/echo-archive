@@ -2,12 +2,12 @@
 
 ## Backend (`mvn test "-Dtest=com.echoarchive.community.*Test,com.echoarchive.ai.*Test,com.echoarchive.search.*Test"` on Corretto 22.0.2)
 - **Total:** `54 run, 0 failures, 0 errors, 3 skipped (BUILD SUCCESS)`
-- **Phase 11 Tests (`8/8` executed passed, `1` skipped due to Docker offline):**
+- **Community Collaboration Tests (`8/8` executed passed, `1` skipped due to Docker offline):**
   - `CommunityControllerSecurityTest` (4/4 passed)
   - `ContributionWorkflowAndE2ETest` (2/2 passed — end-to-end contribution/clarification/approval/archive-versioning/stale-annotation/audit/idempotency + moderation security)
   - `DiscussionAndAnnotationTest` (2/2 passed — comment ownership, mention notifications, private org isolation, stale annotation detection)
   - `PgCommunityIntegrationTest` (1 skipped via `@EnabledIf("isDockerAvailable")` while Docker Desktop is stopped)
-- **Phase 10 & Phase 09 Regression:** `16/16` Phase 10 + `27/27` Phase 09 executed tests passed; 2 Docker Testcontainers tests skipped cleanly while Docker Desktop is stopped.
+- **AI Discovery & Semantic Search Regression:** `16/16` AI Discovery + `27/27` Semantic Search executed tests passed; 2 Docker Testcontainers tests skipped cleanly while Docker Desktop is stopped.
 
 ## Web (`apps/web/echoarchive-web`)
 - `npx tsc --noEmit --strict --noUnusedLocals --noUnusedParameters` across `src/features/community/**`, `ai/**`, `search/**`: **0 errors**.

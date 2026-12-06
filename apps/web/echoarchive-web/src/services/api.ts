@@ -58,7 +58,7 @@ export const apiClient = {
   updateRecord: (id: string, data: any) => api.put(`/records/${id}`, data),
   deleteRecord: (id: string) => api.delete(`/records/${id}`),
   
-  // Search (Phase 09 Hybrid default)
+  // Search (Hybrid default)
   search: (query: string, filters?: Record<string, unknown>) =>
     api.post('/search', { query, mode: 'HYBRID', ...filters }),
   

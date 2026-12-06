@@ -1,4 +1,4 @@
--- EchoArchive Phase 11 - Community Collaboration & Knowledge Contribution
+-- EchoArchive Community Collaboration & Knowledge Contribution
 -- Database Migration V26: Profiles, Discussions, Comments, Annotations, Contributions, Reviews, Moderation, Notifications & Reputation
 
 CREATE TABLE IF NOT EXISTS community_profiles (

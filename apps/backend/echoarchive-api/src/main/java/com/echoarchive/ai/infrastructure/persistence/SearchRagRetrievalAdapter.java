@@ -12,16 +12,16 @@ import java.security.MessageDigest;
 import java.util.*;
 
 /**
- * Integrates Phase 10 RAG retrieval directly with Phase 09 HybridSearchService.
+ * Integrates RAG retrieval directly with the Semantic Search HybridSearchService.
  * Applies historical-period filtering and detects access-restricted matches safely without leaking text.
  */
 @Component
-public class Phase09RagRetrievalAdapter implements RagRetrievalPort {
+public class SearchRagRetrievalAdapter implements RagRetrievalPort {
 
     private final HybridSearchService hybridSearchService;
     private final JdbcTemplate jdbcTemplate;
 
-    public Phase09RagRetrievalAdapter(HybridSearchService hybridSearchService, JdbcTemplate jdbcTemplate) {
+    public SearchRagRetrievalAdapter(HybridSearchService hybridSearchService, JdbcTemplate jdbcTemplate) {
         this.hybridSearchService = hybridSearchService;
         this.jdbcTemplate = jdbcTemplate;
     }

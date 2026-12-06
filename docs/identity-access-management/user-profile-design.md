@@ -126,10 +126,10 @@ Content-Type: application/json
 
 ## Profile Photo
 
-### Upload Profile Photo (Future Phase 05)
+### Upload Profile Photo (Media Upload API)
 
 ```typescript
-// API will be implemented in Phase 05
+// Handled via Media Upload & Profile API
 POST /api/v1/users/me/photo
 Authorization: Bearer <token>
 Content-Type: multipart/form-data

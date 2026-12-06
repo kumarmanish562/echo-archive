@@ -257,7 +257,7 @@ public class ArchiveRecordService {
     }
 
     /**
-     * Applies an approved Phase 11 community knowledge contribution by preserving the current
+     * Applies an approved community knowledge contribution by preserving the current
      * archive version snapshot (if not yet stored) and saving a new versioned record.
      */
     public ArchiveRecord applyApprovedCommunityContribution(

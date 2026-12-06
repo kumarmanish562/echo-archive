@@ -2,7 +2,7 @@
 
 ## Overview
 
-Comprehensive testing approach for Phase 03 Identity & Access Management.
+Comprehensive testing approach for Identity & Access Management.
 
 ## Test Categories
 

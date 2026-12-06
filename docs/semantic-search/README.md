@@ -2,7 +2,7 @@
 
 ## Overview
 
-Phase 09 adds a multilingual, permission-aware, provenance-preserving hybrid search engine inside the existing `echoarchive-api` modular monolith using **PostgreSQL full-text search (`tsvector` + `pg_trgm`)** and **pgvector (`vector` + partial HNSW cosine indexes)**.
+Semantic Search adds a multilingual, permission-aware, provenance-preserving hybrid search engine inside the existing `echoarchive-api` modular monolith using **PostgreSQL full-text search (`tsvector` + `pg_trgm`)** and **pgvector (`vector` + partial HNSW cosine indexes)**.
 
 ## Architecture
 

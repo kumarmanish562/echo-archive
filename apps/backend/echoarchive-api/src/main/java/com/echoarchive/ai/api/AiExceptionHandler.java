@@ -17,7 +17,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * RFC 9457 ProblemDetail error handler for all Phase 10 AI endpoints.
+ * RFC 9457 ProblemDetail error handler for all AI Discovery endpoints.
  * Ensures sensitive archive text or provider secrets never leak in error bodies.
  */
 @RestControllerAdvice(basePackageClasses = {

@@ -21,8 +21,8 @@ import java.time.Instant;
 import java.util.*;
 
 /**
- * Core Phase 10 RAG Orchestrator implementing the 12-step grounded answering workflow:
- * Validate -> Rate Limit -> Understand -> Phase 09 Retrieve -> Select Evidence -> Sufficiency ->
+ * Core RAG Orchestrator implementing the 12-step grounded answering workflow:
+ * Validate -> Rate Limit -> Understand -> Hybrid Retrieve -> Select Evidence -> Sufficiency ->
  * Assemble Context -> Generate Structured JSON -> Validate Citations & Claims -> Persist -> Return.
  */
 @Service

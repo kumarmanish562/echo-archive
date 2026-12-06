@@ -2,24 +2,24 @@
 
 EchoArchive is a platform for preserving and discovering digital cultural heritage. Built with Spring Boot, React, and React Native.
 
-## Phases Completed
+## Platform Capabilities
 
-### Phase 00 - Product Requirements & Development Planning ✅
+### Product Requirements & Development Planning ✅
 - Product requirements and user roles
 - User workflows and acceptance criteria
 - MVP scope definition
 
-### Phase 01 - System Architecture & Database Design ✅
+### System Architecture & Database Design ✅
 - System architecture and technology stack
 - Database schema and design
 - API specifications
 
-### Phase 02 - Repository & Development Environment ✅
+### Repository & Development Environment ✅
 - Monorepo structure with Spring Boot, React, React Native
 - Docker Compose infrastructure
 - CI/CD pipelines
 
-### Phase 03 - Identity & Access Management ✅
+### Identity & Access Management ✅
 - Keycloak integration and OIDC authentication
 - Spring Security with JWT validation
 - User profiles and organizations
@@ -27,7 +27,7 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Collection-level permissions
 - Audit logging
 
-### Phase 04 - Archive & Collection Management ✅
+### Archive & Collection Management ✅
 - Collection CRUD with archive/restore workflows
 - Archive record CRUD with lifecycle management
 - Taxonomy module (categories, languages, historical periods)
@@ -35,7 +35,7 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Search and filtering with pagination
 - Collection statistics and access control
 
-### Phase 05 - Media Upload & Object Storage
+### Media Upload & Object Storage
 - MinIO integration for local object storage
 - Presigned uploads
 - File validation
@@ -44,7 +44,7 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Duplicate detection
 - Download authorization
 
-### Phase 06–08 - Media Processing, Multilingual & Provenance Modules
+### Media Processing, Multilingual & Provenance Modules
 - Transcription, translation, terminology, PDF/media processing, provenance & verification modules (`echoarchive-api`)
 
 ### Semantic Search, Knowledge Indexing & Intelligent Discovery ✅

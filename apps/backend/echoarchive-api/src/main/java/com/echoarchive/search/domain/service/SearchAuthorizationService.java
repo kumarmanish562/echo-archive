@@ -19,7 +19,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Authoritative backend authorization guard for Phase 09 Search & Index Admin.
+ * Authoritative backend authorization guard for Search & Index Admin.
  * Never relies on frontend filtering; checks live database state so permission
  * revocation invalidates discoverability immediately.
  */

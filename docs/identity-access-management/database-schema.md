@@ -2,7 +2,7 @@
 
 ## Overview
 
-PostgreSQL schema for Identity & Access Management in Phase 03.
+PostgreSQL schema for Identity & Access Management.
 
 ## Tables
 

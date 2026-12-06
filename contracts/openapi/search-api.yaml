@@ -3,7 +3,7 @@ info:
   title: EchoArchive Semantic Search & Knowledge Indexing API
   version: 0.9.0
   description: >
-    Phase 09 multilingual, provenance-aware, permission-enforced semantic search
+    Multilingual, provenance-aware, permission-enforced semantic search
     and knowledge index administration API backed by PostgreSQL FTS and pgvector.
 servers:
   - url: http://localhost:8080

@@ -1,6 +1,6 @@
 # Community Collaboration & Knowledge Contribution
 
-EchoArchive Phase 11 implements collaborative discussions, version-pinned archive annotations, curated knowledge contributions with reviewer approval workflows, archive version integration, content moderation, notifications, and transparent contributor recognition.
+EchoArchive Community Collaboration implements collaborative discussions, version-pinned archive annotations, curated knowledge contributions with reviewer approval workflows, archive version integration, content moderation, notifications, and transparent contributor recognition.
 
 ## Documentation Index
 - [Architecture](architecture.md)

@@ -1,12 +1,12 @@
-# Phase 03: Identity & Access Management (IAM)
+# Identity & Access Management (IAM)
 
 **Status:** In Progress  
 **Estimated Duration:** 2 weeks  
-**Current Phase:** Local Development
+**Environment:** Local Development
 
 ## Overview
 
-Phase 03 builds the secure identity and access management foundation for EchoArchive using Keycloak, OpenID Connect (OIDC), Spring Security, user profiles, organizations, memberships, and role-based access control.
+This module builds the secure identity and access management foundation for EchoArchive using Keycloak, OpenID Connect (OIDC), Spring Security, user profiles, organizations, memberships, and role-based access control.
 
 ## Architecture
 
@@ -194,7 +194,7 @@ See `testing-strategy.md` for comprehensive test coverage requirements.
 
 ## Acceptance Criteria
 
-Phase 03 is complete when:
+Identity & Access Management is complete when:
 
 - [ ] Keycloak runs locally and the echoarchive realm is configured
 - [ ] Web and mobile OIDC clients are configured separately
@@ -215,9 +215,8 @@ Phase 03 is complete when:
 - [ ] Authentication and authorization tests pass
 - [ ] Documentation and local setup instructions are complete
 
-## Next Steps
+## Related Modules
 
-After Phase 03 completion:
-- **Phase 04:** Archive & Collection Management
-- **Phase 05:** Media Management & Storage
-- **Phase 06:** Search & Discovery
+- **Archive & Collection Management**
+- **Media Management & Storage**
+- **Search & Discovery**

@@ -6,7 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * Configuration properties for Phase 09 embedding runtime and search ranking.
+ * Configuration properties for embedding runtime and search ranking.
  */
 @ConfigurationProperties(prefix = "search.embedding")
 public class EmbeddingProperties {

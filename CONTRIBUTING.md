@@ -36,7 +36,7 @@ Thank you for your interest in contributing to EchoArchive! This document provid
 ## Development Workflow
 
 ```
-feature/phase-02-monorepo  # Current development branch
+feature/local-monorepo-setup  # Feature branch example
      ↑
 feature/*                   # Feature branches
      ↑

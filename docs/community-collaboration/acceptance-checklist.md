@@ -9,5 +9,5 @@
 - [x] In-app notifications respecting preferences + transactional `outbox_events` & `audit_logs`
 - [x] Web (`/community`, `/community/discussions`, `/community/contributions`, `/community/profile`) & Mobile (`CommunityHome`, `DiscussionDetail`, `ContributionForm`) interfaces
 - [x] Backend security/E2E/regression tests (54 run, 0 failed, 3 Docker-offline skipped), Web tests (9/9), Mobile tests (8/8) passing
-- [x] OpenAPI specification (`contracts/openapi/community-api.yaml`), outbox schema (`contracts/events/community-events.json`), and Phase 11 docs completed
+- [x] OpenAPI specification (`contracts/openapi/community-api.yaml`), outbox schema (`contracts/events/community-events.json`), and Community Collaboration docs completed
 - [ ] Live Docker Testcontainers Flyway execution against PostgreSQL (pending Docker Desktop running on host)

@@ -47,7 +47,7 @@ class PgVectorSearchIntegrationTest {
             var ds = new DriverManagerDataSource(pg.getJdbcUrl(), pg.getUsername(), pg.getPassword());
             JdbcTemplate jdbc = new JdbcTemplate(ds);
 
-            // Minimal prerequisite tables matching V001-V18 + Phase 09 V20-V22
+            // Minimal prerequisite tables matching V001-V18 + search V20-V22
             jdbc.execute("CREATE EXTENSION IF NOT EXISTS vector;");
             jdbc.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm;");
             jdbc.execute("CREATE TABLE users (id UUID PRIMARY KEY, email VARCHAR(255), status VARCHAR(30));");

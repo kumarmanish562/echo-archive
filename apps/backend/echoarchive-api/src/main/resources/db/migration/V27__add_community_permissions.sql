@@ -1,4 +1,4 @@
--- EchoArchive Phase 11 - Community Collaboration & Knowledge Contribution
+-- EchoArchive Community Collaboration & Knowledge Contribution
 -- Database Migration V27: Granular Community Permissions & Role Mappings
 
 INSERT INTO roles (id, name, code, scope, description, created_at) VALUES

@@ -1,7 +1,7 @@
 package com.echoarchive.search.domain.model;
 
 /**
- * Canonical knowledge source types eligible for Phase 09 indexing.
+ * Canonical knowledge source types eligible for semantic search indexing.
  */
 public enum KnowledgeSourceType {
     ARCHIVE_DESCRIPTION,

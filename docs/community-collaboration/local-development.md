@@ -4,7 +4,7 @@
 # 1. Start local infrastructure (Postgres+pgvector, Redis, Kafka, MinIO, Keycloak)
 docker compose -f infrastructure/compose/docker-compose.yml up -d
 
-# 2. Run Phase 09 + Phase 10 + Phase 11 backend tests
+# 2. Run Search, AI Discovery, and Community backend tests
 cd apps/backend/echoarchive-api
 mvn test "-Dtest=com.echoarchive.community.*Test,com.echoarchive.ai.*Test,com.echoarchive.search.*Test"
 

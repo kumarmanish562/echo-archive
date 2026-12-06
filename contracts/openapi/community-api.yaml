@@ -3,7 +3,7 @@ info:
   title: EchoArchive Community Collaboration & Knowledge Contribution API
   version: 1.0.0
   description: >
-    Phase 11 REST API for contributor profiles, threaded record/collection discussions,
+    REST API for contributor profiles, threaded record/collection discussions,
     version-aware annotations, knowledge contribution workflows, reviewer queues,
     archive version integration, moderation governance, and notifications.
 servers:

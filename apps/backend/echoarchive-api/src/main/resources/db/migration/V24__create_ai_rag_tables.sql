@@ -1,4 +1,4 @@
--- EchoArchive Phase 10 - AI-Powered Cultural Discovery & Retrieval-Augmented Generation (RAG)
+-- EchoArchive AI-Powered Cultural Discovery & Retrieval-Augmented Generation (RAG)
 -- Database Migration V24: Conversations, Messages, Evidence Snapshots, Claims, Citations, Feedback, Telemetry & Evaluations
 
 CREATE TABLE IF NOT EXISTS ai_conversations (

@@ -187,7 +187,7 @@ public enum ResourceType {
 
 ## Audit Log Access
 
-### Admin Query Endpoints (Phase 04)
+### Admin Query Endpoints (Archive & Governance)
 
 ```http
 # Get audit logs for organization

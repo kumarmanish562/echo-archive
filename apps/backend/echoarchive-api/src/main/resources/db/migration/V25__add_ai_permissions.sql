@@ -1,4 +1,4 @@
--- EchoArchive Phase 10 - AI-Powered Cultural Discovery & RAG
+-- EchoArchive AI-Powered Cultural Discovery & RAG
 -- Database Migration V25: AI Assistant & Governance Permissions
 
 INSERT INTO permissions (id, name, code, description, created_at) VALUES

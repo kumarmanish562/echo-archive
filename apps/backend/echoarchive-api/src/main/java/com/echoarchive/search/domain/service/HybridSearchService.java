@@ -14,7 +14,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Primary Phase 09 search orchestrator.
+ * Primary semantic search orchestrator.
  * Defaults to HYBRID search combining PostgreSQL FTS/trigram keyword search and pgvector
  * cosine similarity via Reciprocal Rank Fusion (RRF), strictly enforcing backend authorization
  * and embedding model compatibility.

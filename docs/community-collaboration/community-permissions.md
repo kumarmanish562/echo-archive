@@ -1,6 +1,6 @@
 # Community Permissions (`V27__add_community_permissions.sql`)
 
-Reuses Phase 03 `roles`, `permissions`, `role_permissions`, `organization_memberships`, and `collection_permissions`:
+Reuses core IAM `roles`, `permissions`, `role_permissions`, `organization_memberships`, and `collection_permissions`:
 - `community.discussion.read`, `community.discussion.create`, `community.discussion.update_own`, `community.discussion.delete_own`
 - `community.annotation.create`, `community.annotation.update_own`
 - `community.contribution.create`, `community.contribution.withdraw_own`, `community.contribution.review`

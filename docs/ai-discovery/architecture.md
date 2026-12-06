@@ -1,17 +1,17 @@
 # Architecture
 
-Phase 10 preserves the EchoArchive modular monolith under `com.echoarchive.ai`, strictly separating:
+AI Discovery preserves the EchoArchive modular monolith under `com.echoarchive.ai`, strictly separating:
 - `api`: REST controllers (`AiConversationController`, `AiMessageController`, `AiFeedbackController`, `AiAdminController`), RFC 9457 `AiExceptionHandler`, and DTOs.
 - `domain/model` & `domain/port`: pure Java 21 domain types and ports (`LlmProvider`, `QuestionUnderstandingProvider`, `RagRetrievalPort`, `AiAuthorizationPort`, `AiRepository`, `AiRateLimiter`).
 - `domain/service`: `RagOrchestrator`, `EvidenceSelectionService`, `EvidenceSufficiencyService`, `ContextAssembler`, `CitationValidationService`, `PromptTemplateRegistry`, `AiConversationService`.
-- `infrastructure`: `OllamaLlmProvider`, `MockLlmProvider`, `HeuristicQuestionUnderstandingProvider`, `Phase09RagRetrievalAdapter`, `LiveAiAuthorizationAdapter`, `JdbcAiRepository`, `InMemorySlidingWindowRateLimiter`, `RagEvaluationService`.
+- `infrastructure`: `OllamaLlmProvider`, `MockLlmProvider`, `HeuristicQuestionUnderstandingProvider`, `SearchRagRetrievalAdapter`, `LiveAiAuthorizationAdapter`, `JdbcAiRepository`, `InMemorySlidingWindowRateLimiter`, `RagEvaluationService`.
 
 ```mermaid
 sequenceDiagram
     participant Client as Web / Mobile Client
     participant API as AiConversationController
     participant Orch as RagOrchestrator
-    participant P09 as Phase09RagRetrievalAdapter
+    participant P09 as SearchRagRetrievalAdapter
     participant Suf as EvidenceSelection & Sufficiency
     participant LLM as Ollama / Mock LlmProvider
     participant Val as CitationValidationService

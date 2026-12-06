@@ -3,7 +3,7 @@ info:
   title: EchoArchive AI Cultural Discovery & RAG API
   version: 1.0.0
   description: >
-    Phase 10 evidence-grounded conversational research API integrating Phase 09 hybrid retrieval,
+    Evidence-grounded conversational research API integrating hybrid search retrieval,
     cultural-governance enforcement, structured LLM generation, and claim-level citation validation.
 servers:
   - url: http://localhost:8080
