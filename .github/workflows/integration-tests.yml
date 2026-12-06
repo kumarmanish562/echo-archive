@@ -61,7 +61,7 @@ jobs:
       - name: Run Integration Tests
         working-directory: apps/backend/echoarchive-api
         run: |
-          ./mvnw verify -Ptest -Dspring.datasource.url=jdbc:postgresql://localhost:5432/echoarchive_test
+          mvn -B verify -Ptest -Dspring.datasource.url=jdbc:postgresql://localhost:5432/echoarchive_test
 
       - name: Upload Test Results
         if: always()
