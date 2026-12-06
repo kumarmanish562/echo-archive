@@ -27,3 +27,9 @@ echo:
     max-retries: 1
     rate-limit-per-minute-user: 100
     rate-limit-per-minute-org: 500
+
+community:
+  enabled: true
+  allow-self-approval: false
+  kafka:
+    enabled: false

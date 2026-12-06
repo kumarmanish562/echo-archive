@@ -255,6 +255,48 @@ public class ArchiveRecordService {
         return versionRepository.findByArchiveRecordIdAndVersionNumber(recordId, versionNumber)
             .orElseThrow(() -> new IllegalArgumentException("Version not found"));
     }
+
+    /**
+     * Applies an approved Phase 11 community knowledge contribution by preserving the current
+     * archive version snapshot (if not yet stored) and saving a new versioned record.
+     */
+    public ArchiveRecord applyApprovedCommunityContribution(
+        UUID recordId,
+        UUID reviewerId,
+        String proposedTitle,
+        String proposedDescription,
+        String changeSummary
+    ) {
+        var existing = getRecord(recordId);
+        if (versionRepository.findByArchiveRecordIdAndVersionNumber(recordId, existing.getVersionNumber()).isEmpty()) {
+            createVersion(existing, existing.getUpdatedById() != null ? existing.getUpdatedById() : existing.getCreatedById(),
+                "Baseline snapshot prior to approved community contribution");
+        }
+        var updated = ArchiveRecord.builder()
+            .id(existing.getId())
+            .organizationId(existing.getOrganizationId())
+            .collectionId(existing.getCollectionId())
+            .title(proposedTitle != null && !proposedTitle.isBlank() ? proposedTitle.trim() : existing.getTitle())
+            .slug(existing.getSlug())
+            .description(proposedDescription != null && !proposedDescription.isBlank() ? proposedDescription.trim() : existing.getDescription())
+            .categoryId(existing.getCategoryId())
+            .primaryLanguageId(existing.getPrimaryLanguageId())
+            .historicalPeriodId(existing.getHistoricalPeriodId())
+            .region(existing.getRegion())
+            .creator(existing.getCreator())
+            .contributorId(existing.getContributorId())
+            .visibility(existing.getVisibility())
+            .status(existing.getStatus())
+            .createdById(existing.getCreatedById())
+            .updatedById(reviewerId)
+            .createdAt(existing.getCreatedAt())
+            .updatedAt(Instant.now())
+            .versionNumber(existing.getVersionNumber() + 1)
+            .build();
+        var saved = archiveRecordRepository.save(updated);
+        createVersion(saved, reviewerId, changeSummary != null ? changeSummary : "Approved community knowledge contribution");
+        return saved;
+    }
     
     private void createVersion(ArchiveRecord record, UUID userId, String changeSummary) {
         Map<String, Object> snapshot = Map.of(

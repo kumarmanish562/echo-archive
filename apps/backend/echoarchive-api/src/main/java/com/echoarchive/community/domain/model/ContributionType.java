@@ -1,0 +1,11 @@
+package com.echoarchive.community.domain.model;
+
+public enum ContributionType {
+    METADATA_CORRECTION,
+    CULTURAL_CONTEXT,
+    TRANSLATION_SUGGESTION,
+    TRANSCRIPTION_CORRECTION,
+    SOURCE_ADDITION,
+    HISTORICAL_NOTE,
+    ALTERNATIVE_INTERPRETATION
+}

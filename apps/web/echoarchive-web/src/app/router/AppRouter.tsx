@@ -10,6 +10,10 @@ import { SourceViewerPage } from '../../features/search/pages/SourceViewerPage';
 import { SearchAdminPage } from '../../features/search/pages/SearchAdminPage';
 import { AiDiscoveryPage } from '../../features/ai/pages/AiDiscoveryPage';
 import { AiAdminPage } from '../../features/ai/pages/AiAdminPage';
+import { CommunityDashboardPage } from '../../features/community/pages/CommunityDashboardPage';
+import { DiscussionExplorerPage } from '../../features/community/pages/DiscussionExplorerPage';
+import { ContributionWorkspacePage } from '../../features/community/pages/ContributionWorkspacePage';
+import { CommunityProfilePage } from '../../features/community/pages/CommunityProfilePage';
 
 function AppRoutes() {
   const { isAuthenticated, user } = useAuth();
@@ -43,6 +47,18 @@ function AppRoutes() {
       } />
       <Route path="/ai/admin" element={
         isAuthenticated ? <AiAdminPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/community" element={
+        isAuthenticated ? <CommunityDashboardPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/community/discussions" element={
+        isAuthenticated ? <DiscussionExplorerPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/community/contributions" element={
+        isAuthenticated ? <ContributionWorkspacePage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/community/profile" element={
+        isAuthenticated ? <CommunityProfilePage /> : <Navigate to="/login" replace />
       } />
       <Route path="/profile" element={
         isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />
@@ -94,6 +110,9 @@ function DashboardLayout() {
               </Link>
               <Link to="/ai" className="text-blue-700 hover:text-blue-900 px-3 py-2 rounded-md text-sm font-semibold">
                 AI Assistant
+              </Link>
+              <Link to="/community" className="text-emerald-700 hover:text-emerald-900 px-3 py-2 rounded-md text-sm font-semibold">
+                Community
               </Link>
               <Link to="/profile" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
                 Profile

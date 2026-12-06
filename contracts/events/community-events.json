@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echoarchive.local/contracts/events/community-events.json",
+  "title": "EchoArchive Phase 11 Community Outbox Events",
+  "description": "Versioned event payloads emitted via transactional outbox_events (echoarchive.community.*) without leaking private contribution text or reporter PII.",
+  "type": "object",
+  "required": ["eventId", "eventType", "eventVersion", "occurredAt"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "COMMUNITY_DISCUSSION_CREATED",
+        "COMMUNITY_COMMENT_CREATED",
+        "COMMUNITY_ANNOTATION_CREATED",
+        "COMMUNITY_CONTRIBUTION_SUBMITTED",
+        "COMMUNITY_CONTRIBUTION_REVIEWED",
+        "COMMUNITY_MODERATION_ACTION"
+      ]
+    },
+    "eventVersion": { "type": "integer", "const": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "organizationId": { "type": ["string", "null"], "format": "uuid" },
+    "resourceId": { "type": ["string", "null"], "format": "uuid" },
+    "decision": { "type": "string" },
+    "action": { "type": "string" }
+  }
+}

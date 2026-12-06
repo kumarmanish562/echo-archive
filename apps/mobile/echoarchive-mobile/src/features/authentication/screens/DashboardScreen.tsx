@@ -66,6 +66,12 @@ export function DashboardScreen({ navigation }: { navigation?: any }) {
             >
               <Text style={styles.actionButtonText}>AI Cultural Assistant</Text>
             </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => navigation?.navigate?.('CommunityHome')}
+            >
+              <Text style={styles.actionButtonText}>Community Collaboration</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>

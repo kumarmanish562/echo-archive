@@ -8,6 +8,9 @@ import SearchScreen from './features/search/screens/SearchScreen';
 import SourceDetailScreen from './features/search/screens/SourceDetailScreen';
 import AiHomeScreen from './features/ai/screens/AiHomeScreen';
 import AiChatScreen from './features/ai/screens/AiChatScreen';
+import CommunityHomeScreen from './features/community/screens/CommunityHomeScreen';
+import DiscussionDetailScreen from './features/community/screens/DiscussionDetailScreen';
+import ContributionFormScreen from './features/community/screens/ContributionFormScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -23,6 +26,9 @@ function AppRoutes() {
           <Stack.Screen name="SourceDetail" component={SourceDetailScreen} options={{ title: 'Source Reference' }} />
           <Stack.Screen name="AiHome" component={AiHomeScreen} options={{ title: 'AI Cultural Discovery' }} />
           <Stack.Screen name="AiChat" component={AiChatScreen} options={{ title: 'Research Chat' }} />
+          <Stack.Screen name="CommunityHome" component={CommunityHomeScreen} options={{ title: 'Community' }} />
+          <Stack.Screen name="DiscussionDetail" component={DiscussionDetailScreen} options={{ title: 'Discussion' }} />
+          <Stack.Screen name="ContributionForm" component={ContributionFormScreen} options={{ title: 'Propose Knowledge' }} />
         </>
       ) : (
         <Stack.Screen name="Login" component={LoginScreen} />

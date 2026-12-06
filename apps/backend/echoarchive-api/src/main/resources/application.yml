@@ -6,6 +6,7 @@ spring:
     import:
       - optional:classpath:application-search.yml
       - optional:classpath:application-ai.yml
+      - optional:classpath:application-community.yml
 
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:local}

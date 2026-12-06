@@ -67,6 +67,14 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Web (`/ai`, `/ai/admin`) and Mobile (`AiHome`, `AiChat`) conversational discovery & citation navigation UIs
 - See [Phase 10 Docs](docs/phases/phase-10-ai-powered-discovery/README.md) and [OpenAPI AI Discovery Contract](contracts/openapi/ai-discovery-api.yaml)
 
+### Phase 11 - Community Collaboration & Knowledge Contribution ✅
+- Community profiles with visibility controls and transparent contribution recognition (`com.echoarchive.community.*`)
+- Record/collection discussions, bounded threaded comments, mentions, followers, and lifecycle management
+- Source-version-pinned annotations across descriptions, PDFs, OCR, audio/video timestamps, and automatic `STALE` detection
+- Knowledge contribution proposal workflow (`DRAFT -> SUBMITTED -> APPROVED/REJECTED/NEEDS_CLARIFICATION`), reviewer queue, and `ArchiveRecordService` version creation preserving prior versions
+- Content moderation reports (private reporter protection), audited moderation actions, transactional outbox notifications, Web (`/community/**`), and Mobile (`CommunityHome`, `DiscussionDetail`, `ContributionForm`) UIs
+- See [Phase 11 Docs](docs/phases/phase-11-community-collaboration/README.md) and [OpenAPI Community Contract](contracts/openapi/community-api.yaml)
+
 ## Local Development
 
 ### Prerequisites

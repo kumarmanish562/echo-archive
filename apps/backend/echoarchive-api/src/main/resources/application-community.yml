@@ -1,0 +1,18 @@
+community:
+  enabled: ${COMMUNITY_ENABLED:true}
+  discussions-enabled: ${COMMUNITY_DISCUSSIONS_ENABLED:true}
+  annotations-enabled: ${COMMUNITY_ANNOTATIONS_ENABLED:true}
+  contributions-enabled: ${COMMUNITY_CONTRIBUTIONS_ENABLED:true}
+  review-enabled: ${COMMUNITY_REVIEW_ENABLED:true}
+  moderation-enabled: ${COMMUNITY_MODERATION_ENABLED:true}
+  notification-enabled: ${COMMUNITY_NOTIFICATION_ENABLED:true}
+  reputation-enabled: ${COMMUNITY_REPUTATION_ENABLED:true}
+  max-comment-length: ${COMMUNITY_MAX_COMMENT_LENGTH:5000}
+  max-discussion-title-length: ${COMMUNITY_MAX_DISCUSSION_TITLE_LENGTH:250}
+  max-thread-depth: ${COMMUNITY_MAX_THREAD_DEPTH:5}
+  default-visibility: ${COMMUNITY_DEFAULT_VISIBILITY:ORGANIZATION}
+  require-review-for-contributions: ${COMMUNITY_REQUIRE_REVIEW_FOR_CONTRIBUTIONS:true}
+  allow-self-approval: ${COMMUNITY_ALLOW_SELF_APPROVAL:false}
+  rate-limit-per-minute-user: ${COMMUNITY_RATE_LIMIT_USER_PER_MIN:30}
+  kafka:
+    enabled: ${COMMUNITY_KAFKA_ENABLED:false}

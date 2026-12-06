@@ -1,0 +1,315 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive Community Collaboration & Knowledge Contribution API
+  version: 1.0.0
+  description: >
+    Phase 11 REST API for contributor profiles, threaded record/collection discussions,
+    version-aware annotations, knowledge contribution workflows, reviewer queues,
+    archive version integration, moderation governance, and notifications.
+servers:
+  - url: http://localhost:8080
+    description: Local Development Server
+security:
+  - bearerAuth: []
+
+paths:
+  /api/v1/community/profiles/me:
+    get:
+      summary: Get or initialize current user's community profile
+      tags: [Profiles]
+      responses:
+        '200': { description: Community profile }
+    patch:
+      summary: Update current user's community profile and visibility
+      tags: [Profiles]
+      responses:
+        '200': { description: Updated community profile }
+
+  /api/v1/community/profiles/{userId}:
+    get:
+      summary: Get public/organization-visible contributor profile
+      tags: [Profiles]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Visible profile }
+        '403': { $ref: '#/components/responses/ProblemError' }
+
+  /api/v1/community/discussions:
+    post:
+      summary: Create discussion linked to an archive record, collection, or organization
+      tags: [Discussions]
+      responses:
+        '200': { description: Created discussion }
+    get:
+      summary: List discussions visible to current user
+      tags: [Discussions]
+      parameters:
+        - { name: organizationId, in: query, schema: { type: string, format: uuid } }
+        - { name: archiveRecordId, in: query, schema: { type: string, format: uuid } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Permitted discussions }
+
+  /api/v1/community/discussions/{id}:
+    get:
+      summary: Get discussion detail
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Discussion }
+    patch:
+      summary: Update own discussion
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Updated discussion }
+
+  /api/v1/community/discussions/{id}/comments:
+    post:
+      summary: Add threaded comment or reply
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Created comment }
+    get:
+      summary: List threaded comments for a discussion
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Comments list }
+
+  /api/v1/community/comments/{id}:
+    patch:
+      summary: Edit own comment
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Updated comment }
+        '403': { $ref: '#/components/responses/ProblemError' }
+    delete:
+      summary: Soft-delete own comment
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Deleted }
+
+  /api/v1/community/discussions/{id}/follow:
+    post:
+      summary: Follow discussion updates
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Followed }
+    delete:
+      summary: Unfollow discussion updates
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Unfollowed }
+
+  /api/v1/community/discussions/{id}/resolve:
+    post:
+      summary: Resolve, close, or reopen discussion
+      tags: [Discussions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Updated discussion }
+
+  /api/v1/community/annotations:
+    post:
+      summary: Create source-version-pinned archive annotation
+      tags: [Annotations]
+      responses:
+        '200': { description: Created annotation }
+
+  /api/v1/community/records/{recordId}/annotations:
+    get:
+      summary: List record annotations (automatically flags outdated versions as STALE)
+      tags: [Annotations]
+      parameters:
+        - { name: recordId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Annotations list }
+
+  /api/v1/community/annotations/{id}:
+    get:
+      summary: Get annotation detail
+      tags: [Annotations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Annotation }
+    patch:
+      summary: Edit own annotation with audit editHistory and optional re-anchoring
+      tags: [Annotations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Updated annotation }
+
+  /api/v1/community/annotations/{id}/resolve:
+    post:
+      summary: Resolve annotation
+      tags: [Annotations]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Resolved annotation }
+
+  /api/v1/community/contributions:
+    post:
+      summary: Create draft or submitted knowledge contribution (idempotent)
+      tags: [Contributions]
+      parameters:
+        - { name: Idempotency-Key, in: header, schema: { type: string } }
+      responses:
+        '200': { description: Knowledge contribution }
+    get:
+      summary: List authorized contributions
+      tags: [Contributions]
+      responses:
+        '200': { description: Contributions list }
+
+  /api/v1/community/contributions/{id}:
+    get:
+      summary: Get contribution detail
+      tags: [Contributions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Contribution }
+    patch:
+      summary: Update editable DRAFT or NEEDS_CLARIFICATION proposal
+      tags: [Contributions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Updated proposal }
+        '409': { $ref: '#/components/responses/ProblemError' }
+
+  /api/v1/community/contributions/{id}/submit:
+    post:
+      summary: Submit contribution for review
+      tags: [Contributions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Submitted }
+
+  /api/v1/community/contributions/{id}/withdraw:
+    post:
+      summary: Withdraw unreviewed contribution
+      tags: [Contributions]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Withdrawn }
+
+  /api/v1/community/reviews/queue:
+    get:
+      summary: Get pending contribution review queue for authorized organization
+      tags: [Reviews]
+      parameters:
+        - { name: organizationId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Review queue }
+
+  /api/v1/community/contributions/{id}/review:
+    post:
+      summary: Submit review decision (APPROVE creates new ArchiveRecord version cleanly)
+      tags: [Reviews]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Recorded review decision }
+        '403': { $ref: '#/components/responses/ProblemError' }
+
+  /api/v1/community/contributions/{id}/reviews:
+    get:
+      summary: List review decisions for a contribution
+      tags: [Reviews]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Review history }
+
+  /api/v1/community/reports:
+    post:
+      summary: Report spam, abuse, privacy or cultural sensitivity concerns (masks private reporter identity)
+      tags: [Moderation]
+      responses:
+        '200': { description: Submitted report }
+
+  /api/v1/admin/community/reports:
+    get:
+      summary: List moderation report queue for authorized moderators
+      tags: [Moderation]
+      responses:
+        '200': { description: Moderation queue }
+        '403': { $ref: '#/components/responses/ProblemError' }
+
+  /api/v1/admin/community/reports/{id}/actions:
+    post:
+      summary: Execute audited moderation action on reported content
+      tags: [Moderation]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Recorded moderation action }
+
+  /api/v1/community/notifications:
+    get:
+      summary: List authenticated user's notifications
+      tags: [Notifications]
+      responses:
+        '200': { description: Notifications }
+
+  /api/v1/community/notifications/{id}/read:
+    patch:
+      summary: Mark a notification read
+      tags: [Notifications]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Marked read }
+
+  /api/v1/community/notifications/read-all:
+    patch:
+      summary: Mark all notifications read
+      tags: [Notifications]
+      responses:
+        '204': { description: Marked all read }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    ProblemError:
+      description: RFC 9457 ProblemDetail response
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              type: { type: string }
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              instance: { type: string }
+              correlationId: { type: string }
+              timestamp: { type: string, format: date-time }
