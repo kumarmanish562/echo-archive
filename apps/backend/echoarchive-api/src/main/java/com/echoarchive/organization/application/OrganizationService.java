@@ -319,8 +319,31 @@ public class OrganizationService {
     }
 
     private List<String> getPermissionsForRole(UUID roleId) {
-        // Placeholder - in production, this would query the role_permissions table
-        return List.of("ORGANIZATION_VIEW");
+        if (roleId == null) {
+            return List.of();
+        }
+        return roleRepository.findById(roleId)
+            .map(Role::getCode)
+            .map(this::permissionsForRoleCode)
+            .orElse(List.of("ORGANIZATION_VIEW"));
+    }
+
+    private List<String> permissionsForRoleCode(String roleCode) {
+        if (roleCode == null) {
+            return List.of("ORGANIZATION_VIEW");
+        }
+        return switch (roleCode) {
+            case "PLATFORM_ADMIN", "OWNER", "ORG_ADMIN" -> List.of(
+                "ORGANIZATION_VIEW",
+                "ORGANIZATION_MANAGE_MEMBERS",
+                "ORGANIZATION_MANAGE_SETTINGS"
+            );
+            case "ARCHIVE_MANAGER" -> List.of(
+                "ORGANIZATION_VIEW",
+                "ORGANIZATION_MANAGE_MEMBERS"
+            );
+            default -> List.of("ORGANIZATION_VIEW");
+        };
     }
 
     private String generateSlug(String name) {

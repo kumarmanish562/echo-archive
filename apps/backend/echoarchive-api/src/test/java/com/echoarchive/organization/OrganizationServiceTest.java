@@ -73,7 +73,17 @@ class OrganizationServiceTest {
         var ownerRole = Role.builder().id(UUID.randomUUID()).code("OWNER").build();
 
         when(userProfileRepository.findById(userId)).thenReturn(Optional.of(userProfile));
-        when(organizationRepository.save(any(Organization.class))).thenReturn(organization);
+        when(organizationRepository.save(any(Organization.class))).thenAnswer(inv -> {
+            Organization arg = inv.getArgument(0);
+            return Organization.builder()
+                .id(organizationId)
+                .name(arg.getName())
+                .slug(arg.getSlug())
+                .description(arg.getDescription())
+                .status(arg.getStatus())
+                .createdById(arg.getCreatedById())
+                .build();
+        });
         when(roleRepository.findByCode("OWNER")).thenReturn(Optional.of(ownerRole));
 
         // When
@@ -117,18 +127,24 @@ class OrganizationServiceTest {
     void inviteMember_createsInvitation() {
         // Given
         var request = new InviteMemberRequest("member@example.com", "RESEARCHER");
-        var role = Role.builder().id(UUID.randomUUID()).code("RESEARCHER").build();
+        var ownerRoleId = UUID.randomUUID();
+        var ownerRole = Role.builder().id(ownerRoleId).name("Owner").code("OWNER").build();
+        var role = Role.builder().id(UUID.randomUUID()).name("Researcher").code("RESEARCHER").build();
         var membership = OrganizationMembership.builder()
             .id(UUID.randomUUID())
             .organizationId(organizationId)
             .userId(userId)
-            .roleId(UUID.randomUUID())
+            .roleId(ownerRoleId)
             .build();
 
         when(organizationRepository.findById(organizationId)).thenReturn(Optional.of(organization));
         when(membershipRepository.findByOrganizationIdAndUserId(organizationId, userId))
             .thenReturn(Optional.of(membership));
+        when(roleRepository.findById(ownerRoleId)).thenReturn(Optional.of(ownerRole));
         when(roleRepository.findByCode("RESEARCHER")).thenReturn(Optional.of(role));
+        when(roleRepository.findById(role.getId())).thenReturn(Optional.of(role));
+        when(invitationRepository.save(any(OrganizationInvitation.class)))
+            .thenAnswer(inv -> inv.getArgument(0));
 
         // When
         OrganizationInvitationResponse response = organizationService.inviteMember(
@@ -145,18 +161,24 @@ class OrganizationServiceTest {
     void updateMemberRole_updatesMembership() {
         // Given
         var request = new UpdateMemberRoleRequest("ARCHIVE_MANAGER");
-        var role = Role.builder().id(UUID.randomUUID()).code("ARCHIVE_MANAGER").build();
+        var ownerRoleId = UUID.randomUUID();
+        var ownerRole = Role.builder().id(ownerRoleId).name("Owner").code("OWNER").build();
+        var role = Role.builder().id(UUID.randomUUID()).name("Archive Manager").code("ARCHIVE_MANAGER").build();
         var membership = OrganizationMembership.builder()
             .id(UUID.randomUUID())
             .organizationId(organizationId)
             .userId(userId)
-            .roleId(UUID.randomUUID())
+            .roleId(ownerRoleId)
             .build();
 
         when(organizationRepository.findById(organizationId)).thenReturn(Optional.of(organization));
         when(membershipRepository.findByOrganizationIdAndUserId(organizationId, userId))
             .thenReturn(Optional.of(membership));
+        when(membershipRepository.findById(membership.getId())).thenReturn(Optional.of(membership));
+        when(roleRepository.findById(ownerRoleId)).thenReturn(Optional.of(ownerRole));
         when(roleRepository.findByCode("ARCHIVE_MANAGER")).thenReturn(Optional.of(role));
+        when(membershipRepository.save(any(OrganizationMembership.class)))
+            .thenAnswer(inv -> inv.getArgument(0));
 
         // When
         organizationService.updateMemberRole(organizationId, membership.getId(), userId, request);

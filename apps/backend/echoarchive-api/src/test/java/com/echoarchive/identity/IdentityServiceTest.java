@@ -73,7 +73,7 @@ class IdentityServiceTest {
         // Given
         var request = new UpdateUserProfileRequest("Updated Name", "en", null, null, null);
         when(userProfileRepository.findById(userId)).thenReturn(Optional.of(userProfile));
-        when(userProfileRepository.save(any(UserProfile.class))).thenReturn(userProfile);
+        when(userProfileRepository.save(any(UserProfile.class))).thenAnswer(inv -> inv.getArgument(0));
 
         // When
         UserProfileResponse response = identityService.updateUserProfile(userId, request);
