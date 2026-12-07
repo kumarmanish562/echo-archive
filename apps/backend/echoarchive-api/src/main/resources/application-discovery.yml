@@ -1,0 +1,21 @@
+discovery:
+  enabled: ${ECHO_DISCOVERY_ENABLED:true}
+  geographic-enabled: ${ECHO_GEOGRAPHIC_DISCOVERY_ENABLED:true}
+  timeline-enabled: ${ECHO_TIMELINE_DISCOVERY_ENABLED:true}
+  relationships-enabled: ${ECHO_CULTURAL_RELATIONSHIPS_ENABLED:true}
+  postgis-enabled: ${ECHO_POSTGIS_ENABLED:true}
+  map:
+    default-zoom: ${ECHO_MAP_DEFAULT_ZOOM:5}
+    max-features: ${ECHO_MAP_MAX_FEATURES:500}
+    clustering-enabled: ${ECHO_MAP_CLUSTERING_ENABLED:true}
+    cluster-grid-degrees: ${ECHO_MAP_CLUSTER_GRID_DEGREES:1.0}
+    max-bounding-box-span-deg: ${ECHO_MAP_MAX_BBOX_SPAN_DEG:360.0}
+  timeline:
+    default-page-size: ${ECHO_TIMELINE_DEFAULT_PAGE_SIZE:50}
+    max-page-size: ${ECHO_TIMELINE_MAX_PAGE_SIZE:200}
+  privacy:
+    enabled: ${ECHO_GEOGRAPHIC_PRIVACY_ENABLED:true}
+    public-default: ${ECHO_GEOGRAPHIC_PUBLIC_DEFAULT:RESTRICTED}
+  cache:
+    enabled: ${ECHO_DISCOVERY_CACHE_ENABLED:true}
+    ttl-seconds: ${ECHO_DISCOVERY_CACHE_TTL_SECONDS:120}

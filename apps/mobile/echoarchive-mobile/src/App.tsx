@@ -11,6 +11,7 @@ import AiChatScreen from './features/ai/screens/AiChatScreen';
 import CommunityHomeScreen from './features/community/screens/CommunityHomeScreen';
 import DiscussionDetailScreen from './features/community/screens/DiscussionDetailScreen';
 import ContributionFormScreen from './features/community/screens/ContributionFormScreen';
+import DiscoveryExplorerScreen from './features/discovery/screens/DiscoveryExplorerScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -29,6 +30,7 @@ function AppRoutes() {
           <Stack.Screen name="CommunityHome" component={CommunityHomeScreen} options={{ title: 'Community' }} />
           <Stack.Screen name="DiscussionDetail" component={DiscussionDetailScreen} options={{ title: 'Discussion' }} />
           <Stack.Screen name="ContributionForm" component={ContributionFormScreen} options={{ title: 'Propose Knowledge' }} />
+          <Stack.Screen name="DiscoveryExplorer" component={DiscoveryExplorerScreen} options={{ title: 'Map & Timeline' }} />
         </>
       ) : (
         <Stack.Screen name="Login" component={LoginScreen} />

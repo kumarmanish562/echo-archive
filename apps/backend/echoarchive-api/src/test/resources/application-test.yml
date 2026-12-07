@@ -33,3 +33,24 @@ community:
   allow-self-approval: false
   kafka:
     enabled: false
+
+discovery:
+  enabled: true
+  geographic-enabled: true
+  timeline-enabled: true
+  relationships-enabled: true
+  postgis-enabled: true
+  map:
+    default-zoom: 5
+    max-features: 500
+    clustering-enabled: true
+    cluster-grid-degrees: 1.0
+  timeline:
+    default-page-size: 50
+    max-page-size: 200
+  privacy:
+    enabled: true
+    public-default: RESTRICTED
+  cache:
+    enabled: true
+    ttl-seconds: 120

@@ -72,6 +72,12 @@ export function DashboardScreen({ navigation }: { navigation?: any }) {
             >
               <Text style={styles.actionButtonText}>Community Collaboration</Text>
             </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => navigation?.navigate?.('DiscoveryExplorer')}
+            >
+              <Text style={styles.actionButtonText}>Cultural Map & Timeline</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>

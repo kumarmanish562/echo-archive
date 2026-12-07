@@ -14,6 +14,7 @@ import { CommunityDashboardPage } from '../../features/community/pages/Community
 import { DiscussionExplorerPage } from '../../features/community/pages/DiscussionExplorerPage';
 import { ContributionWorkspacePage } from '../../features/community/pages/ContributionWorkspacePage';
 import { CommunityProfilePage } from '../../features/community/pages/CommunityProfilePage';
+import { DiscoveryExplorerPage } from '../../features/discovery/pages/DiscoveryExplorerPage';
 
 function AppRoutes() {
   const { isAuthenticated, user } = useAuth();
@@ -59,6 +60,9 @@ function AppRoutes() {
       } />
       <Route path="/community/profile" element={
         isAuthenticated ? <CommunityProfilePage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/discovery" element={
+        isAuthenticated ? <DiscoveryExplorerPage /> : <Navigate to="/login" replace />
       } />
       <Route path="/profile" element={
         isAuthenticated ? <ProfilePage /> : <Navigate to="/login" replace />
@@ -113,6 +117,9 @@ function DashboardLayout() {
               </Link>
               <Link to="/community" className="text-emerald-700 hover:text-emerald-900 px-3 py-2 rounded-md text-sm font-semibold">
                 Community
+              </Link>
+              <Link to="/discovery" className="text-amber-700 hover:text-amber-900 px-3 py-2 rounded-md text-sm font-semibold">
+                Map & Timeline
               </Link>
               <Link to="/profile" className="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">
                 Profile

@@ -1,0 +1,218 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive Cultural Timeline & Geospatial Discovery API
+  version: 1.0.0
+  description: >
+    Synchronized geographic map discovery, PostGIS viewport & cluster queries,
+    hierarchical regional exploration, historical timeline exploration with date
+    uncertainty and BCE chronology, geographic privacy enforcement, evidence-backed
+    cultural relationships, and saved discovery views.
+servers:
+  - url: http://localhost:8080
+    description: Local Development Server
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /api/v1/discovery/map:
+    get:
+      summary: Query privacy-transformed GeoJSON map features in viewport
+      parameters:
+        - name: west
+          in: query
+          schema: { type: number }
+        - name: south
+          in: query
+          schema: { type: number }
+        - name: east
+          in: query
+          schema: { type: number }
+        - name: north
+          in: query
+          schema: { type: number }
+        - name: regionId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: GeoJSON FeatureCollection }
+        '400': { description: Invalid coordinates or bounding box (RFC 9457) }
+  /api/v1/discovery/map/clusters:
+    get:
+      summary: Query clustered authorized GeoJSON markers
+      responses:
+        '200': { description: Clustered GeoJSON FeatureCollection }
+  /api/v1/discovery/locations/{id}:
+    get:
+      summary: Get viewer-authorized geographic location details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Privacy-transformed location details }
+  /api/v1/discovery/locations:
+    post:
+      summary: Create geographic location (defaults to RESTRICTED disclosure policy)
+      responses:
+        '201': { description: Created location }
+  /api/v1/discovery/locations/{id}/policy:
+    put:
+      summary: Update geographic disclosure policy and invalidate discovery cache
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Updated disclosure policy }
+  /api/v1/discovery/regions:
+    get:
+      summary: Browse country/state/district/locality/historical regions
+      responses:
+        '200': { description: Matching regions }
+  /api/v1/discovery/regions/{id}:
+    get:
+      summary: Get region details and permission-scoped aggregate counts
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Region summary }
+  /api/v1/discovery/regions/{id}/records:
+    get:
+      summary: Get authorized GeoJSON records in region
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: GeoJSON FeatureCollection }
+  /api/v1/discovery/geographic-suggestions:
+    get:
+      summary: Search alternate and historical place names
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Matching place name variants }
+  /api/v1/discovery/timeline:
+    get:
+      summary: Query authorized timeline events with date precision and interval overlap
+      parameters:
+        - name: fromYear
+          in: query
+          schema: { type: integer }
+        - name: toYear
+          in: query
+          schema: { type: integer }
+      responses:
+        '200': { description: Paginated timeline entries }
+  /api/v1/discovery/timeline/periods:
+    get:
+      summary: List historical periods with authorized coverage metrics
+      responses:
+        '200': { description: Historical period summaries }
+  /api/v1/discovery/timeline/summary:
+    get:
+      summary: Authorized period coverage statistics
+      responses:
+        '200': { description: Period summary list }
+  /api/v1/discovery/timeline/records/{recordId}:
+    get:
+      summary: Get timeline associations for an archive record
+      parameters:
+        - name: recordId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Record timeline entries }
+  /api/v1/discovery/timeline/{eventId}:
+    get:
+      summary: Get historical event details
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Historical event }
+  /api/v1/discovery/records/{recordId}/relationships:
+    get:
+      summary: List authorized cultural relationships for a record
+      parameters:
+        - name: recordId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Cultural relationships }
+  /api/v1/discovery/relationships/{id}:
+    get:
+      summary: Get cultural relationship details and evidence
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Relationship details }
+  /api/v1/discovery/relationships:
+    post:
+      summary: Propose an evidence-backed cultural relationship
+      responses:
+        '201': { description: Relationship created in UNDER_REVIEW status }
+  /api/v1/discovery/relationships/{id}/review:
+    post:
+      summary: Review a proposed cultural relationship
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Updated relationship review decision }
+  /api/v1/discovery/explore:
+    get:
+      summary: Synchronized combined map, timeline, and optional hybrid search query
+      responses:
+        '200': { description: Combined map and timeline response }
+  /api/v1/discovery/saved-views:
+    get:
+      summary: List personal saved discovery views
+      responses:
+        '200': { description: Saved discovery views }
+    post:
+      summary: Save combined map and timeline filter state
+      responses:
+        '201': { description: Saved view created }
+  /api/v1/discovery/saved-views/{id}:
+    patch:
+      summary: Update personal saved discovery view
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Updated saved view }
+    delete:
+      summary: Delete personal saved discovery view
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204': { description: Deleted }
