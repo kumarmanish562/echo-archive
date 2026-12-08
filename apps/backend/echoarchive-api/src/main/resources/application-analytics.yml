@@ -1,0 +1,17 @@
+analytics:
+  enabled: ${ECHO_ANALYTICS_ENABLED:true}
+  events-enabled: ${ECHO_ANALYTICS_EVENTS_ENABLED:true}
+  aggregation-enabled: ${ECHO_ANALYTICS_AGGREGATION_ENABLED:true}
+  reports-enabled: ${ECHO_ANALYTICS_REPORTS_ENABLED:true}
+  daily-aggregation-enabled: ${ECHO_ANALYTICS_DAILY_AGGREGATION_ENABLED:true}
+  monthly-aggregation-enabled: ${ECHO_ANALYTICS_MONTHLY_AGGREGATION_ENABLED:true}
+  default-date-range-days: ${ECHO_ANALYTICS_DEFAULT_DATE_RANGE_DAYS:30}
+  max-date-range-days: ${ECHO_ANALYTICS_MAX_DATE_RANGE_DAYS:730}
+  cache-enabled: ${ECHO_ANALYTICS_CACHE_ENABLED:true}
+  cache-ttl-seconds: ${ECHO_ANALYTICS_CACHE_TTL_SECONDS:120}
+  event-retention-days: ${ECHO_ANALYTICS_EVENT_RETENTION_DAYS:90}
+  report-retention-days: ${ECHO_ANALYTICS_REPORT_RETENTION_DAYS:7}
+  report-max-rows: ${ECHO_ANALYTICS_REPORT_MAX_ROWS:100000}
+  worker-concurrency: ${ECHO_ANALYTICS_WORKER_CONCURRENCY:2}
+  public-min-group-size: ${ECHO_ANALYTICS_PUBLIC_MIN_GROUP_SIZE:5}
+  kafka-enabled: ${ECHO_ANALYTICS_KAFKA_ENABLED:false}

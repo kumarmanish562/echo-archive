@@ -78,6 +78,12 @@ export function DashboardScreen({ navigation }: { navigation?: any }) {
             >
               <Text style={styles.actionButtonText}>Cultural Map & Timeline</Text>
             </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
+              onPress={() => navigation?.navigate?.('AnalyticsOverview')}
+            >
+              <Text style={styles.actionButtonText}>Analytics & Impact</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>

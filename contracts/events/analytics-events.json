@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echoarchive.local/contracts/events/analytics-events.json",
+  "title": "EchoArchive Analytics Events Schema",
+  "description": "Privacy-minimized operational analytics events excluding raw private queries, comment bodies, IP addresses, and restricted coordinates.",
+  "type": "object",
+  "required": ["eventId", "eventType", "occurredAt", "schemaVersion"],
+  "properties": {
+    "eventId": { "type": "string" },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "ARCHIVE_RECORD_CREATED",
+        "ARCHIVE_RECORD_PUBLISHED",
+        "ARCHIVE_RECORD_VIEWED",
+        "MEDIA_ASSET_UPLOADED",
+        "MEDIA_PROCESSING_COMPLETED",
+        "MEDIA_PROCESSING_FAILED",
+        "TRANSCRIPTION_APPROVED",
+        "TRANSLATION_APPROVED",
+        "COMMUNITY_CONTRIBUTION_SUBMITTED",
+        "COMMUNITY_CONTRIBUTION_APPROVED",
+        "COMMUNITY_DISCUSSION_CREATED",
+        "SEARCH_PERFORMED",
+        "SEARCH_FEEDBACK_SUBMITTED",
+        "AI_QUESTION_SUBMITTED",
+        "AI_ANSWER_FEEDBACK_SUBMITTED",
+        "SOURCE_OPENED",
+        "REPORT_GENERATED"
+      ]
+    },
+    "organizationId": { "type": ["string", "null"], "format": "uuid" },
+    "archiveRecordId": { "type": ["string", "null"], "format": "uuid" },
+    "actorId": { "type": ["string", "null"], "format": "uuid" },
+    "sessionId": { "type": ["string", "null"] },
+    "source": { "type": "string" },
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "metadata": { "type": "object", "additionalProperties": true }
+  }
+}

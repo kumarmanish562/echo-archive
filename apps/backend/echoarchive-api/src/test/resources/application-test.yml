@@ -54,3 +54,18 @@ discovery:
   cache:
     enabled: true
     ttl-seconds: 120
+
+analytics:
+  enabled: true
+  events-enabled: true
+  aggregation-enabled: true
+  reports-enabled: true
+  default-date-range-days: 30
+  max-date-range-days: 730
+  cache-enabled: true
+  cache-ttl-seconds: 120
+  event-retention-days: 90
+  report-retention-days: 7
+  report-max-rows: 100000
+  public-min-group-size: 5
+  kafka-enabled: false

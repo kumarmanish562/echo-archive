@@ -35,6 +35,7 @@ public class SecurityConfig {
         "/api/v1/admin/community/**",
         "/api/v1/discovery/**",
         "/api/v1/admin/discovery/**",
+        "/api/v1/analytics/**",
         "/api/v1/records/**",
         "/api/v1/collections/**",
         "/api/v1/media/**",

@@ -13,6 +13,7 @@
 - [AI-Powered Cultural Discovery & RAG](ai-discovery/README.md)
 - [Community Collaboration & Knowledge Contribution](community-collaboration/README.md)
 - [Cultural Timeline & Geospatial Discovery](cultural-timeline-geospatial/README.md)
+- [Analytics, Insights & Impact Measurement](analytics-insights/README.md)
 
 ### Development Environment
 

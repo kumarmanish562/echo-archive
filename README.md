@@ -75,6 +75,19 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Content moderation reports (private reporter protection), audited moderation actions, transactional outbox notifications, Web (`/community/**`), and Mobile (`CommunityHome`, `DiscussionDetail`, `ContributionForm`) UIs
 - See [Community Collaboration Docs](docs/community-collaboration/README.md) and [OpenAPI Community Contract](contracts/openapi/community-api.yaml)
 
+### Cultural Timeline & Geospatial Discovery ✅
+- PostGIS-enabled spatial locations, administrative & historical region hierarchy, alternate/historical place names (`V28`–`V29`)
+- Backend `DefaultGeographicPrivacyService` (`PUBLIC_EXACT`, `PUBLIC_APPROXIMATE`, `ORGANIZATION_ONLY`, `RESTRICTED`, `HIDDEN`), cluster count protection, and immediate cache invalidation on policy updates
+- BCE/calendar-aware `HistoricalDateService` preserving `DateType`, `DatePrecision` (`EXACT`, `APPROXIMATE`, `BEFORE`, `AFTER`, `RANGE`, `CENTURY`, `DECADE`, `UNKNOWN`), and interval filtering
+- Evidence-backed cultural relationships (`CulturalRelationshipService`), Web (`/discovery`), and Expo Mobile (`DiscoveryExplorer`) views
+- See [Cultural Timeline & Geospatial Docs](docs/cultural-timeline-geospatial/README.md) and [OpenAPI Discovery Contract](contracts/openapi/discovery-api.yaml)
+
+### Analytics, Insights & Impact Measurement ✅
+- Preservation, digitization/media, dialect-preserving language, PostGIS geographic, historical precision, community impact, AI/search quality, research engagement, platform operations, and public aggregate metrics (`V30`–`V31`)
+- Privacy-minimized idempotent event ingestion, daily/monthly snapshot aggregation, small-group privacy suppression, and SHA-256 audited CSV (formula-safe) & PDF exports
+- Web (`/analytics`, `/admin/analytics`) and Mobile (`AnalyticsOverview`) dashboards
+- See [Analytics & Impact Docs](docs/analytics-insights/README.md), [OpenAPI Analytics Contract](contracts/openapi/analytics-api.yaml), and [Analytics Events Schema](contracts/events/analytics-events.json)
+
 ## Local Development
 
 ### Prerequisites

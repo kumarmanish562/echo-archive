@@ -12,6 +12,7 @@ import CommunityHomeScreen from './features/community/screens/CommunityHomeScree
 import DiscussionDetailScreen from './features/community/screens/DiscussionDetailScreen';
 import ContributionFormScreen from './features/community/screens/ContributionFormScreen';
 import DiscoveryExplorerScreen from './features/discovery/screens/DiscoveryExplorerScreen';
+import AnalyticsOverviewScreen from './features/analytics/screens/AnalyticsOverviewScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -31,6 +32,7 @@ function AppRoutes() {
           <Stack.Screen name="DiscussionDetail" component={DiscussionDetailScreen} options={{ title: 'Discussion' }} />
           <Stack.Screen name="ContributionForm" component={ContributionFormScreen} options={{ title: 'Propose Knowledge' }} />
           <Stack.Screen name="DiscoveryExplorer" component={DiscoveryExplorerScreen} options={{ title: 'Map & Timeline' }} />
+          <Stack.Screen name="AnalyticsOverview" component={AnalyticsOverviewScreen} options={{ title: 'Analytics & Impact' }} />
         </>
       ) : (
         <Stack.Screen name="Login" component={LoginScreen} />

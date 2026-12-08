@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive Analytics, Insights & Impact Measurement API
+  version: 1.0.0
+  description: >
+    Preservation, digitization, language/dialect coverage, PostGIS geographic coverage,
+    historical-period coverage, community impact, AI/search quality, research engagement,
+    platform operations, public aggregates, snapshot aggregations, and CSV/PDF reporting.
+servers:
+  - url: http://localhost:8080
+    description: Local Development Server
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /api/v1/analytics/organization/overview:
+    get:
+      summary: Full organization preservation, cultural coverage, community, discovery & research overview
+      parameters:
+        - name: organizationId
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200': { description: Organization overview metrics }
+        '403': { description: Cross-tenant or missing permission denied (RFC 9457) }
+  /api/v1/analytics/organization/archive:
+    get: { summary: Archive collection lifecycle metrics, responses: { '200': { description: Archive metrics } } }
+  /api/v1/analytics/organization/media:
+    get: { summary: Media upload and processing success/approval metrics, responses: { '200': { description: Media metrics } } }
+  /api/v1/analytics/organization/geography:
+    get: { summary: Privacy-filtered regional coverage metrics, responses: { '200': { description: Geographic coverage } } }
+  /api/v1/analytics/organization/languages:
+    get: { summary: Language and distinct dialect coverage metrics, responses: { '200': { description: Language metrics } } }
+  /api/v1/analytics/organization/history:
+    get: { summary: Historical period and uncertainty-preserving date precision metrics, responses: { '200': { description: Historical metrics } } }
+  /api/v1/analytics/organization/community:
+    get: { summary: Community contribution, discussion, annotation & moderation metrics, responses: { '200': { description: Community metrics } } }
+  /api/v1/analytics/organization/discovery:
+    get: { summary: Search and AI citation quality & latency metrics, responses: { '200': { description: Discovery metrics } } }
+  /api/v1/analytics/organization/research:
+    get: { summary: Meaningful research engagement metrics, responses: { '200': { description: Research metrics } } }
+  /api/v1/analytics/contributors/me:
+    get: { summary: Contributor personal contribution statistics, responses: { '200': { description: Contributor stats } } }
+  /api/v1/analytics/platform/overview:
+    get: { summary: Platform-wide authorized metrics, responses: { '200': { description: Platform overview } } }
+  /api/v1/analytics/public/overview:
+    get: { summary: Public aggregate heritage statistics with small-group privacy suppression, responses: { '200': { description: Public overview } } }
+  /api/v1/analytics/public/geography:
+    get: { summary: Public aggregate geographic coverage, responses: { '200': { description: Region aggregates } } }
+  /api/v1/analytics/public/languages:
+    get: { summary: Public aggregate language coverage, responses: { '200': { description: Language aggregates } } }
+  /api/v1/analytics/public/history:
+    get: { summary: Public aggregate historical-period coverage, responses: { '200': { description: Period aggregates } } }
+  /api/v1/analytics/reports:
+    get: { summary: List authorized report jobs, responses: { '200': { description: Report jobs } } }
+    post: { summary: Generate CSV or PDF analytics report, responses: { '201': { description: Generated report job } } }
+  /api/v1/analytics/reports/templates:
+    get: { summary: List available report templates, responses: { '200': { description: Report templates } } }
+  /api/v1/analytics/reports/{reportId}:
+    get: { summary: Get report job status, responses: { '200': { description: Report job } } }
+    delete: { summary: Expire and delete authorized report, responses: { '204': { description: Report expired } } }
+  /api/v1/analytics/reports/{reportId}/download:
+    get: { summary: Download authorized non-expired CSV/PDF report, responses: { '200': { description: File binary stream } } }
+  /api/v1/analytics/admin/aggregations/run:
+    post: { summary: Trigger daily or monthly snapshot aggregation, responses: { '200': { description: Aggregation job } } }
+  /api/v1/analytics/events:
+    post: { summary: Record privacy-minimized analytics event idempotently, responses: { '200': { description: Ingestion acknowledgment } } }
