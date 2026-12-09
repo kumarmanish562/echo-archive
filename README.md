@@ -88,6 +88,14 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Web (`/analytics`, `/admin/analytics`) and Mobile (`AnalyticsOverview`) dashboards
 - See [Analytics & Impact Docs](docs/analytics-insights/README.md), [OpenAPI Analytics Contract](contracts/openapi/analytics-api.yaml), and [Analytics Events Schema](contracts/events/analytics-events.json)
 
+### Advanced AI Intelligence & Personalized Cultural Discovery ✅
+- Evidence-grounded personalized and contextual cultural recommendations (`com.echoarchive.discoveryintelligence.*`, `V32`–`V33`)
+- Modular candidate generation (Semantic, Keyword, Approved Relationships, Geographic, Dialect-Preserving Language, Historical Period & Category) with deterministic configurable multi-signal ranking (`WeightedRecommendationRanker`) and per-collection diversity capping
+- Cycle-safe bounded knowledge graph traversal (`KnowledgeGraphTraversalService`, max depth 3, live permission checks at every hop, zero transitive origin inference)
+- Human-in-the-loop cultural relationship governance (`RelationshipGovernanceService`), user-controlled personalization opt-in/out (`DiscoveryProfileService`), guided `ResearchPathwayService` with Markdown export, and quality evaluation (`Precision@K`, `Recall@K`, `MRR`, `nDCG@K`)
+- Web (`/discover`, `/discover/pathways`, `/settings/discovery`, `/admin/relationships`) and Mobile (`DiscoverHome`, `ResearchPathway`) interfaces
+- See [Advanced AI Discovery Docs](docs/advanced-ai-discovery/README.md), [OpenAPI Discovery Intelligence Contract](contracts/openapi/discovery-intelligence-api.yaml), and [Discovery Intelligence Events Schema](contracts/events/discovery-intelligence-events.json)
+
 ## Local Development
 
 ### Prerequisites

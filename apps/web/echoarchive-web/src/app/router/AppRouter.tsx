@@ -15,6 +15,10 @@ import { DiscussionExplorerPage } from '../../features/community/pages/Discussio
 import { ContributionWorkspacePage } from '../../features/community/pages/ContributionWorkspacePage';
 import { CommunityProfilePage } from '../../features/community/pages/CommunityProfilePage';
 import { DiscoveryExplorerPage } from '../../features/discovery/pages/DiscoveryExplorerPage';
+import { PersonalizedDiscoveryPage } from '../../features/discovery-intelligence/pages/PersonalizedDiscoveryPage';
+import { KnowledgeGraphAndPathwaysPage } from '../../features/discovery-intelligence/pages/KnowledgeGraphAndPathwaysPage';
+import { DiscoveryPreferencesPage } from '../../features/discovery-intelligence/pages/DiscoveryPreferencesPage';
+import { RelationshipGovernancePage } from '../../features/discovery-intelligence/pages/RelationshipGovernancePage';
 import { AnalyticsDashboardPage } from '../../features/analytics/pages/AnalyticsDashboardPage';
 import { PlatformAnalyticsPage } from '../../features/analytics/pages/PlatformAnalyticsPage';
 
@@ -65,6 +69,18 @@ function AppRoutes() {
       } />
       <Route path="/discovery" element={
         isAuthenticated ? <DiscoveryExplorerPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/discover" element={
+        isAuthenticated ? <PersonalizedDiscoveryPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/discover/pathways" element={
+        isAuthenticated ? <KnowledgeGraphAndPathwaysPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/settings/discovery" element={
+        isAuthenticated ? <DiscoveryPreferencesPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/admin/relationships" element={
+        isAuthenticated ? <RelationshipGovernancePage /> : <Navigate to="/login" replace />
       } />
       <Route path="/analytics" element={
         isAuthenticated ? <AnalyticsDashboardPage /> : <Navigate to="/login" replace />
@@ -125,6 +141,9 @@ function DashboardLayout() {
               </Link>
               <Link to="/community" className="text-emerald-700 hover:text-emerald-900 px-3 py-2 rounded-md text-sm font-semibold">
                 Community
+              </Link>
+              <Link to="/discover" className="text-purple-700 hover:text-purple-900 px-3 py-2 rounded-md text-sm font-semibold">
+                AI Discover
               </Link>
               <Link to="/discovery" className="text-amber-700 hover:text-amber-900 px-3 py-2 rounded-md text-sm font-semibold">
                 Map & Timeline

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EchoArchive Discovery Intelligence Domain Events",
+  "type": "object",
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "DISCOVERY_RECOMMENDATIONS_GENERATED",
+        "KNOWLEDGE_RELATIONSHIP_PROPOSED",
+        "KNOWLEDGE_RELATIONSHIP_REVIEWED",
+        "DISCOVERY_PROFILE_UPDATED",
+        "RESEARCH_PATHWAY_CREATED",
+        "RECOMMENDATION_FEEDBACK_SUBMITTED"
+      ]
+    },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "actorUserId": { "type": ["string", "null"], "format": "uuid" },
+    "organizationId": { "type": ["string", "null"], "format": "uuid" },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": ["eventId", "eventType", "occurredAt", "payload"]
+}

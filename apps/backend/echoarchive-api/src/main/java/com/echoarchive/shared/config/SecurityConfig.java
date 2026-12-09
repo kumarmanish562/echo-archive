@@ -20,7 +20,8 @@ public class SecurityConfig {
         "/actuator/health",
         "/actuator/info",
         "/swagger-ui/**",
-        "/v3/api-docs/**"
+        "/v3/api-docs/**",
+        "/api/v1/discovery-intelligence/public/**"
     };
 
     private static final String[] AUTHENTICATED_ENDPOINTS = {
@@ -35,6 +36,7 @@ public class SecurityConfig {
         "/api/v1/admin/community/**",
         "/api/v1/discovery/**",
         "/api/v1/admin/discovery/**",
+        "/api/v1/discovery-intelligence/**",
         "/api/v1/analytics/**",
         "/api/v1/records/**",
         "/api/v1/collections/**",

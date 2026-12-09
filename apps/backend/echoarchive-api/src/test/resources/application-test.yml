@@ -69,3 +69,21 @@ analytics:
   report-max-rows: 100000
   public-min-group-size: 5
   kafka-enabled: false
+
+discovery-intelligence:
+  enabled: true
+  max-recommendations: 20
+  max-same-collection: 3
+  max-graph-depth: 3
+  allow-ai-explanation-polish: false
+  kafka-enabled: false
+  cache:
+    enabled: true
+    ttl-seconds: 120
+  weights:
+    semantic: 0.35
+    relationship: 0.25
+    language: 0.15
+    period: 0.10
+    category: 0.08
+    geographic: 0.07

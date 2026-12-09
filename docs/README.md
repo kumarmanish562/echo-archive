@@ -14,6 +14,7 @@
 - [Community Collaboration & Knowledge Contribution](community-collaboration/README.md)
 - [Cultural Timeline & Geospatial Discovery](cultural-timeline-geospatial/README.md)
 - [Analytics, Insights & Impact Measurement](analytics-insights/README.md)
+- [Advanced AI Intelligence & Personalized Cultural Discovery](advanced-ai-discovery/README.md)
 
 ### Development Environment
 

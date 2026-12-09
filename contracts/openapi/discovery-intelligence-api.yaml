@@ -1,0 +1,132 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive Advanced AI & Personalized Cultural Discovery API
+  version: 1.0.0
+  description: >
+    Evidence-grounded, permission-aware recommendations, bounded cultural knowledge graph exploration,
+    relationship governance, user-controlled discovery profiles, and research pathways.
+paths:
+  /api/v1/discovery-intelligence/home:
+    get:
+      summary: Load personalized and contextual cultural discovery home sections
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: contextRecordId
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Authorized discovery home sections
+  /api/v1/discovery-intelligence/public/home:
+    get:
+      summary: Load anonymous contextual public cultural discovery home sections
+      responses:
+        "200":
+          description: Public contextual discovery sections without user profiling
+  /api/v1/discovery-intelligence/recommendations:
+    post:
+      summary: Execute hybrid permission-aware recommendation query
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Ranked recommendations with reasons, uncertainty notes, and permitted evidence
+  /api/v1/discovery-intelligence/feedback:
+    post:
+      summary: Submit structured recommendation relevance feedback
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Feedback persisted
+  /api/v1/discovery-intelligence/graph/{recordId}:
+    get:
+      summary: Explore cycle-safe bounded evidence-backed relationship graph around a record
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: recordId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: depth
+          schema:
+            type: integer
+            default: 2
+            maximum: 3
+      responses:
+        "200":
+          description: Authorized graph nodes and edges with evidence and provenance notes
+  /api/v1/discovery-intelligence/relationships:
+    post:
+      summary: Propose a new evidence-backed cultural relationship (starts in PROPOSED status)
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Relationship proposal created awaiting review
+  /api/v1/discovery-intelligence/relationships/{id}/review:
+    post:
+      summary: Review a proposed cultural relationship
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Relationship status updated with audit trail
+  /api/v1/discovery-intelligence/profile:
+    get:
+      summary: Get current user's discovery preferences
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: User discovery profile
+    put:
+      summary: Update discovery preferences and personalization opt-in toggle
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Updated discovery profile
+    delete:
+      summary: Clear all stored personalization preferences for the user
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Profile cleared
+  /api/v1/discovery-intelligence/pathways:
+    get:
+      summary: List visible research pathways
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Authorized research pathways
+    post:
+      summary: Save a guided research pathway across authorized records
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Research pathway saved
+  /api/v1/discovery-intelligence/pathways/{id}/export:
+    get:
+      summary: Export authorized research pathway summary as Markdown
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Markdown summary with live access revalidation
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

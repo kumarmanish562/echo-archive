@@ -12,6 +12,8 @@ import CommunityHomeScreen from './features/community/screens/CommunityHomeScree
 import DiscussionDetailScreen from './features/community/screens/DiscussionDetailScreen';
 import ContributionFormScreen from './features/community/screens/ContributionFormScreen';
 import DiscoveryExplorerScreen from './features/discovery/screens/DiscoveryExplorerScreen';
+import DiscoverHomeScreen from './features/discovery-intelligence/screens/DiscoverHomeScreen';
+import ResearchPathwayScreen from './features/discovery-intelligence/screens/ResearchPathwayScreen';
 import AnalyticsOverviewScreen from './features/analytics/screens/AnalyticsOverviewScreen';
 
 const Stack = createNativeStackNavigator();
@@ -32,6 +34,8 @@ function AppRoutes() {
           <Stack.Screen name="DiscussionDetail" component={DiscussionDetailScreen} options={{ title: 'Discussion' }} />
           <Stack.Screen name="ContributionForm" component={ContributionFormScreen} options={{ title: 'Propose Knowledge' }} />
           <Stack.Screen name="DiscoveryExplorer" component={DiscoveryExplorerScreen} options={{ title: 'Map & Timeline' }} />
+          <Stack.Screen name="DiscoverHome" component={DiscoverHomeScreen} options={{ title: 'AI Discover' }} />
+          <Stack.Screen name="ResearchPathway" component={ResearchPathwayScreen} options={{ title: 'Research Pathways' }} />
           <Stack.Screen name="AnalyticsOverview" component={AnalyticsOverviewScreen} options={{ title: 'Analytics & Impact' }} />
         </>
       ) : (
