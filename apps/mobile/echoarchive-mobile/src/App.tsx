@@ -14,6 +14,8 @@ import ContributionFormScreen from './features/community/screens/ContributionFor
 import DiscoveryExplorerScreen from './features/discovery/screens/DiscoveryExplorerScreen';
 import DiscoverHomeScreen from './features/discovery-intelligence/screens/DiscoverHomeScreen';
 import ResearchPathwayScreen from './features/discovery-intelligence/screens/ResearchPathwayScreen';
+import InteroperabilityHomeScreen from './features/interoperability/screens/InteroperabilityHomeScreen';
+import IiifViewerScreen from './features/interoperability/screens/IiifViewerScreen';
 import AnalyticsOverviewScreen from './features/analytics/screens/AnalyticsOverviewScreen';
 
 const Stack = createNativeStackNavigator();
@@ -36,6 +38,8 @@ function AppRoutes() {
           <Stack.Screen name="DiscoveryExplorer" component={DiscoveryExplorerScreen} options={{ title: 'Map & Timeline' }} />
           <Stack.Screen name="DiscoverHome" component={DiscoverHomeScreen} options={{ title: 'AI Discover' }} />
           <Stack.Screen name="ResearchPathway" component={ResearchPathwayScreen} options={{ title: 'Research Pathways' }} />
+          <Stack.Screen name="InteroperabilityHome" component={InteroperabilityHomeScreen} options={{ title: 'Integrations' }} />
+          <Stack.Screen name="IiifViewer" component={IiifViewerScreen} options={{ title: 'IIIF Viewer' }} />
           <Stack.Screen name="AnalyticsOverview" component={AnalyticsOverviewScreen} options={{ title: 'Analytics & Impact' }} />
         </>
       ) : (

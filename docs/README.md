@@ -15,6 +15,7 @@
 - [Cultural Timeline & Geospatial Discovery](cultural-timeline-geospatial/README.md)
 - [Analytics, Insights & Impact Measurement](analytics-insights/README.md)
 - [Advanced AI Intelligence & Personalized Cultural Discovery](advanced-ai-discovery/README.md)
+- [Institutional Collaboration, Interoperability & External Integrations](institutional-interoperability/README.md)
 
 ### Development Environment
 

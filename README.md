@@ -96,6 +96,13 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Web (`/discover`, `/discover/pathways`, `/settings/discovery`, `/admin/relationships`) and Mobile (`DiscoverHome`, `ResearchPathway`) interfaces
 - See [Advanced AI Discovery Docs](docs/advanced-ai-discovery/README.md), [OpenAPI Discovery Intelligence Contract](contracts/openapi/discovery-intelligence-api.yaml), and [Discovery Intelligence Events Schema](contracts/events/discovery-intelligence-events.json)
 
+### Institutional Collaboration, Interoperability & External Integrations ✅
+- Organization-scoped institutional workspaces, memberships, encrypted external repository credentials (`AES-256-GCM`), and SSRF-hardened outbound HTTP boundary (`SsrfProtectedHttpClient`) + XXE-safe XML parsing (`V34`–`V35`)
+- Protocol adapters for **OAI-PMH 2.0** (resumption tokens, checkpoints, deleted record markers), **IIIF Presentation v2/v3** (non-destructive canvas/attribution viewing), and **REST/JSON-LD**
+- Configurable metadata mapping preserving unmapped fields and date precision, duplicate detection, human-reviewed import to `DRAFT` records, and conflict-safe incremental synchronization protecting internal fields
+- Expiring authorized exports (`DUBLIN_CORE_XML`, formula-safe `CSV`, `JSON`, `JSON_LD`), attributed `external_references`, scoped hashed API keys, Web (`/integrations/**`), and Mobile (`InteroperabilityHome`, `IiifViewer`) UIs
+- See [Institutional Interoperability Docs](docs/institutional-interoperability/README.md), [OpenAPI Interoperability Contract](contracts/openapi/interoperability-api.yaml), and [Interoperability Events Schema](contracts/events/interoperability-events.json)
+
 ## Local Development
 
 ### Prerequisites

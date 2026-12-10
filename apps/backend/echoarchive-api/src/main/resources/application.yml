@@ -10,6 +10,7 @@ spring:
       - optional:classpath:application-discovery.yml
       - optional:classpath:application-analytics.yml
       - optional:classpath:application-discovery-intelligence.yml
+      - optional:classpath:application-interoperability.yml
 
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:local}

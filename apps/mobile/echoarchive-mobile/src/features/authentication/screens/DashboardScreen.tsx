@@ -86,6 +86,12 @@ export function DashboardScreen({ navigation }: { navigation?: any }) {
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.actionButton}
+              onPress={() => navigation?.navigate?.('InteroperabilityHome')}
+            >
+              <Text style={styles.actionButtonText}>Institutional Integrations</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
               onPress={() => navigation?.navigate?.('AnalyticsOverview')}
             >
               <Text style={styles.actionButtonText}>Analytics & Impact</Text>

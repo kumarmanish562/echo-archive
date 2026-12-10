@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EchoArchive Interoperability & External Integration Events",
+  "type": "object",
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "echoarchive.integration.connection-created.v1",
+        "echoarchive.integration.connection-tested.v1",
+        "echoarchive.integration.harvest-requested.v1",
+        "echoarchive.integration.harvest-completed.v1",
+        "echoarchive.integration.harvest-failed.v1",
+        "echoarchive.integration.metadata-discovered.v1",
+        "echoarchive.integration.import-requested.v1",
+        "echoarchive.integration.import-completed.v1",
+        "echoarchive.integration.sync-completed.v1",
+        "echoarchive.integration.sync-conflict.v1",
+        "echoarchive.integration.export-completed.v1"
+      ]
+    },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "organizationId": { "type": "string", "format": "uuid" },
+    "correlationId": { "type": "string" },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": ["eventId", "topic", "occurredAt", "organizationId", "payload"]
+}

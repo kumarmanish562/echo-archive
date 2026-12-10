@@ -1,0 +1,19 @@
+interoperability:
+  enabled: ${ECHO_INTEROPERABILITY_ENABLED:true}
+  oai-pmh-enabled: ${ECHO_OAI_PMH_ENABLED:true}
+  iiif-enabled: ${ECHO_IIIF_ENABLED:true}
+  dublin-core-enabled: ${ECHO_DUBLIN_CORE_ENABLED:true}
+  json-ld-enabled: ${ECHO_JSON_LD_ENABLED:true}
+  require-https-default: ${ECHO_INTEGRATION_REQUIRE_HTTPS:true}
+  allow-local-mock-repositories: ${ECHO_INTEGRATION_ALLOW_LOCAL_MOCKS:false}
+  connection-timeout-ms: ${ECHO_INTEGRATION_CONNECTION_TIMEOUT_MS:5000}
+  read-timeout-ms: ${ECHO_INTEGRATION_READ_TIMEOUT_MS:15000}
+  max-response-bytes: ${ECHO_INTEGRATION_MAX_RESPONSE_BYTES:10485760}
+  max-redirects: ${ECHO_INTEGRATION_MAX_REDIRECTS:3}
+  harvest-page-size: ${ECHO_HARVEST_PAGE_SIZE:100}
+  harvest-max-records: ${ECHO_HARVEST_MAX_RECORDS:100000}
+  import-require-review: ${ECHO_IMPORT_REQUIRE_REVIEW:true}
+  export-max-records: ${ECHO_EXPORT_MAX_RECORDS:100000}
+  export-retention-days: ${ECHO_EXPORT_RETENTION_DAYS:7}
+  credential-master-key: ${ECHO_INTEGRATION_MASTER_KEY:local-dev-only-32-byte-secret-key!}
+  kafka-enabled: ${ECHO_INTEROPERABILITY_KAFKA_ENABLED:false}

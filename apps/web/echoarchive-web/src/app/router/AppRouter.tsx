@@ -19,6 +19,9 @@ import { PersonalizedDiscoveryPage } from '../../features/discovery-intelligence
 import { KnowledgeGraphAndPathwaysPage } from '../../features/discovery-intelligence/pages/KnowledgeGraphAndPathwaysPage';
 import { DiscoveryPreferencesPage } from '../../features/discovery-intelligence/pages/DiscoveryPreferencesPage';
 import { RelationshipGovernancePage } from '../../features/discovery-intelligence/pages/RelationshipGovernancePage';
+import { IntegrationsDashboardPage } from '../../features/interoperability/pages/IntegrationsDashboardPage';
+import { ImportReviewAndSyncPage } from '../../features/interoperability/pages/ImportReviewAndSyncPage';
+import { ExportsAndIiifPage } from '../../features/interoperability/pages/ExportsAndIiifPage';
 import { AnalyticsDashboardPage } from '../../features/analytics/pages/AnalyticsDashboardPage';
 import { PlatformAnalyticsPage } from '../../features/analytics/pages/PlatformAnalyticsPage';
 
@@ -82,6 +85,18 @@ function AppRoutes() {
       <Route path="/admin/relationships" element={
         isAuthenticated ? <RelationshipGovernancePage /> : <Navigate to="/login" replace />
       } />
+      <Route path="/integrations" element={
+        isAuthenticated ? <IntegrationsDashboardPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/integrations/imports" element={
+        isAuthenticated ? <ImportReviewAndSyncPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/integrations/exports" element={
+        isAuthenticated ? <ExportsAndIiifPage /> : <Navigate to="/login" replace />
+      } />
+      <Route path="/integrations/iiif" element={
+        isAuthenticated ? <ExportsAndIiifPage /> : <Navigate to="/login" replace />
+      } />
       <Route path="/analytics" element={
         isAuthenticated ? <AnalyticsDashboardPage /> : <Navigate to="/login" replace />
       } />
@@ -144,6 +159,9 @@ function DashboardLayout() {
               </Link>
               <Link to="/discover" className="text-purple-700 hover:text-purple-900 px-3 py-2 rounded-md text-sm font-semibold">
                 AI Discover
+              </Link>
+              <Link to="/integrations" className="text-teal-700 hover:text-teal-900 px-3 py-2 rounded-md text-sm font-semibold">
+                Integrations
               </Link>
               <Link to="/discovery" className="text-amber-700 hover:text-amber-900 px-3 py-2 rounded-md text-sm font-semibold">
                 Map & Timeline

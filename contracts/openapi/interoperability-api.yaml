@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive Institutional Interoperability & External Integrations API
+  version: 1.0.0
+  description: >
+    Standards-based institutional repository interoperability using OAI-PMH, IIIF Presentation/Image,
+    Dublin Core XML, JSON, JSON-LD, SSRF-validated connections, encrypted credentials, review-gated imports,
+    conflict-safe incremental sync, external references, and scoped partner API keys.
+paths:
+  /api/v1/interoperability/institutions:
+    post:
+      summary: Register an institutional profile anchored to an EchoArchive organization
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Institution registered
+    get:
+      summary: List public or member-accessible institutions
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Authorized institution list
+  /api/v1/interoperability/integrations:
+    post:
+      summary: Register an external repository connection with SSRF URL validation and AES-GCM encrypted secret
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Connection registered
+        "422":
+          description: Blocked by SSRF security policy
+    get:
+      summary: List organization integration connections (credentials masked)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Connections retrieved
+  /api/v1/interoperability/integrations/{id}/test:
+    post:
+      summary: Execute SSRF-validated connectivity and protocol handshake test
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Health check result
+  /api/v1/interoperability/integrations/{id}/capabilities:
+    get:
+      summary: Discover remote repository metadata formats, sets, and deleted record policies
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Discovered repository capabilities
+  /api/v1/interoperability/integrations/{connectionId}/harvest:
+    post:
+      summary: Execute resumable OAI-PMH or REST/JSON-LD metadata harvest with checkpoint persistence
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Harvest job completed or checkpointed
+  /api/v1/interoperability/imports/preview/{externalRecordId}:
+    get:
+      summary: Preview mapped metadata, warnings, and duplicate detection prior to review
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Structured import preview
+  /api/v1/interoperability/imports/{importId}/review:
+    post:
+      summary: Approve (into DRAFT archive record) or reject a queued external import
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Review applied
+  /api/v1/interoperability/integrations/{connectionId}/synchronize:
+    post:
+      summary: Run incremental sync detecting conflicts against internally authored EchoArchive fields
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Sync summary and pending conflicts
+  /api/v1/interoperability/iiif/manifests/validate:
+    post:
+      summary: Validate and parse external IIIF Presentation v2/v3 manifest without auto-downloading media
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Parsed canvases and attribution stored
+  /api/v1/interoperability/external-references:
+    post:
+      summary: Attach attributed external record reference without transferring ownership
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: External reference created
+  /api/v1/interoperability/exports:
+    post:
+      summary: Create authorized metadata export in DUBLIN_CORE_XML, CSV, JSON, or JSON_LD
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Expiring export generated
+  /api/v1/interoperability/exports/{exportId}/download:
+    get:
+      summary: Download generated export prior to expiration
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Serialized export payload
+        "403":
+          description: Expired or unauthorized
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

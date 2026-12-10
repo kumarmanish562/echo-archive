@@ -87,3 +87,23 @@ discovery-intelligence:
     period: 0.10
     category: 0.08
     geographic: 0.07
+
+interoperability:
+  enabled: true
+  oai-pmh-enabled: true
+  iiif-enabled: true
+  dublin-core-enabled: true
+  json-ld-enabled: true
+  require-https-default: true
+  allow-local-mock-repositories: true
+  connection-timeout-ms: 3000
+  read-timeout-ms: 5000
+  max-response-bytes: 5242880
+  max-redirects: 3
+  harvest-page-size: 50
+  harvest-max-records: 5000
+  import-require-review: true
+  export-max-records: 5000
+  export-retention-days: 7
+  credential-master-key: test-suite-local-master-key-value
+  kafka-enabled: false
