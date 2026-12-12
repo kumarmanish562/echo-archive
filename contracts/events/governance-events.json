@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EchoArchive Governance, Privacy & Reliability Events",
+  "type": "object",
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "echoarchive.governance.rights-updated.v1",
+        "echoarchive.governance.consent-revoked.v1",
+        "echoarchive.governance.restriction-approved.v1",
+        "echoarchive.governance.deletion-anonymized.v1",
+        "echoarchive.reliability.job-dead-lettered.v1",
+        "echoarchive.reliability.backup-verified.v1"
+      ]
+    },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "organizationId": { "type": ["string", "null"], "format": "uuid" },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": ["eventId", "topic", "occurredAt", "payload"]
+}

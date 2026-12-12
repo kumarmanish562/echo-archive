@@ -1,44 +1,72 @@
 package com.echoarchive.shared.config;
 
-import com.nimbusds.jwt.JWT;
-import com.nimbusds.jwt.JWTClaimsSet;
-import com.nimbusds.jwt.SignedJWT;
-import com.nimbusds.jwt.util.DateUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.OAuth2ErrorCodes;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
-import org.springframework.security.oauth2.jwt.*;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 
-import java.net.URL;
-import java.text.ParseException;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 /**
- * JWT decoder and validator for EchoArchive API
+ * Hardened JWT claim and algorithm validator for EchoArchive API.
+ * Verifies issuer, audience, required subject/expiration, not-before, and allowed asymmetric algorithms.
  */
 @Component
 public class JwtDecoder implements OAuth2TokenValidator<Jwt> {
 
-    private static final String ISSUER = "http://localhost:8081/realms/echoarchive";
-    private static final String AUDIENCE = "echoarchive-api";
+    private static final String DEFAULT_ISSUER = "http://localhost:8081/realms/echoarchive";
+    private static final String DEFAULT_AUDIENCE = "echoarchive-api";
+    private static final Set<String> ALLOWED_ALGORITHMS = Set.of("RS256", "RS384", "RS512", "ES256", "ES384", "ES512", "PS256");
 
-    private final JwtDecoderDelegate delegate;
+    private final String expectedIssuer;
+    private final String expectedAudience;
 
     public JwtDecoder() {
-        this.delegate = new JwtDecoderDelegate();
+        this.expectedIssuer = DEFAULT_ISSUER;
+        this.expectedAudience = DEFAULT_AUDIENCE;
+    }
+
+    @Autowired(required = false)
+    public JwtDecoder(KeycloakProperties keycloakProperties) {
+        this.expectedIssuer = keycloakProperties != null && keycloakProperties.getIssuer() != null && !keycloakProperties.getIssuer().isBlank()
+            ? keycloakProperties.getIssuer().trim()
+            : DEFAULT_ISSUER;
+        this.expectedAudience = keycloakProperties != null && keycloakProperties.getAudience() != null && !keycloakProperties.getAudience().isBlank()
+            ? keycloakProperties.getAudience().trim()
+            : DEFAULT_AUDIENCE;
     }
 
     @Override
     public OAuth2TokenValidatorResult validate(Jwt token) {
-        List<OAuth2Error> errors = new java.util.ArrayList<>();
+        if (token == null) {
+            return failure("Token is null", "null_token");
+        }
+        List<OAuth2Error> errors = new ArrayList<>();
 
-        // Validate issuer
-        if (token.getIssuer() == null || !token.getIssuer().equals(ISSUER)) {
+        Object algHeader = token.getHeaders() != null ? token.getHeaders().get("alg") : null;
+        if (algHeader != null && !ALLOWED_ALGORITHMS.contains(String.valueOf(algHeader).toUpperCase())) {
+            errors.add(new OAuth2Error(
+                OAuth2ErrorCodes.INVALID_TOKEN,
+                "Disallowed or insecure JWT signing algorithm: " + algHeader,
+                "algorithm_validation"
+            ));
+        }
+
+        if (token.getSubject() == null || token.getSubject().isBlank()) {
+            errors.add(new OAuth2Error(
+                OAuth2ErrorCodes.INVALID_TOKEN,
+                "Missing required subject claim",
+                "subject_validation"
+            ));
+        }
+
+        if (token.getIssuer() == null || !token.getIssuer().toString().equals(expectedIssuer)) {
             errors.add(new OAuth2Error(
                 OAuth2ErrorCodes.INVALID_TOKEN,
                 "Invalid issuer",
@@ -46,8 +74,7 @@ public class JwtDecoder implements OAuth2TokenValidator<Jwt> {
             ));
         }
 
-        // Validate audience
-        if (token.getAudience() == null || !token.getAudience().contains(AUDIENCE)) {
+        if (token.getAudience() == null || !token.getAudience().contains(expectedAudience)) {
             errors.add(new OAuth2Error(
                 OAuth2ErrorCodes.INVALID_TOKEN,
                 "Invalid audience",
@@ -55,16 +82,14 @@ public class JwtDecoder implements OAuth2TokenValidator<Jwt> {
             ));
         }
 
-        // Validate expiration
-        if (token.getExpiresAt() != null && Instant.now().isAfter(token.getExpiresAt())) {
+        if (token.getExpiresAt() == null || Instant.now().isAfter(token.getExpiresAt())) {
             errors.add(new OAuth2Error(
                 OAuth2ErrorCodes.INVALID_TOKEN,
-                "Token has expired",
+                "Missing or expired token expiration claim",
                 "expiration_validation"
             ));
         }
 
-        // Validate not-before
         if (token.getNotBefore() != null && Instant.now().isBefore(token.getNotBefore())) {
             errors.add(new OAuth2Error(
                 OAuth2ErrorCodes.INVALID_TOKEN,
@@ -73,16 +98,12 @@ public class JwtDecoder implements OAuth2TokenValidator<Jwt> {
             ));
         }
 
-        return errors.isEmpty() 
-            ? OAuth2TokenValidatorResult.success() 
+        return errors.isEmpty()
+            ? OAuth2TokenValidatorResult.success()
             : OAuth2TokenValidatorResult.failure(errors.get(0));
     }
 
-    static class JwtDecoderDelegate implements OAuth2TokenValidator<Jwt> {
-        @Override
-        public OAuth2TokenValidatorResult validate(Jwt token) {
-            // Base validation is done in main JwtDecoder class
-            return OAuth2TokenValidatorResult.success();
-        }
+    private OAuth2TokenValidatorResult failure(String description, String uri) {
+        return OAuth2TokenValidatorResult.failure(new OAuth2Error(OAuth2ErrorCodes.INVALID_TOKEN, description, uri));
     }
 }

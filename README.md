@@ -103,6 +103,13 @@ EchoArchive is a platform for preserving and discovering digital cultural herita
 - Expiring authorized exports (`DUBLIN_CORE_XML`, formula-safe `CSV`, `JSON`, `JSON_LD`), attributed `external_references`, scoped hashed API keys, Web (`/integrations/**`), and Mobile (`InteroperabilityHome`, `IiifViewer`) UIs
 - See [Institutional Interoperability Docs](docs/institutional-interoperability/README.md), [OpenAPI Interoperability Contract](contracts/openapi/interoperability-api.yaml), and [Interoperability Events Schema](contracts/events/interoperability-events.json)
 
+### Production Security, Performance, Reliability & Governance ✅
+- Hardened `JwtDecoder` (asymmetric algorithm allowlist, required `sub`/`exp`/`iss`/`aud`/`nbf`), strict HTTP security headers (CSP, `X-Frame-Options: DENY`, HSTS, private `Cache-Control: no-store`), and trusted CORS origins (`SecurityConfig`)
+- Category-scoped `RateLimitAndRequestValidationFilter` (RFC 9457 `429 Retry-After`, pagination ceilings, correlation ID MDC, Micrometer request/security metrics), `SensitiveLogRedactor`, and ZIP-bomb/path-traversal upload validation (`UploadSecurityValidator`)
+- Centralized `ResourceAuthorizationService` decoupling visibility from media download, AI indexing, translation, precise location, and export rights + traceable `ConsentRecord` revocation & human-governed `CulturalRestrictionRequest` workflows (`V36`–`V38`)
+- Personal `UserDataExport` & preservation-safe `DeletionRequest` lifecycle, composite hot-path DB indexes (`V37`), least-privilege RLS/role scripts & isolated backup restore verifier (`scripts/db/`), `k6` load script (`scripts/validation/k6-load-test.js`), Web (`/governance/privacy`), and Mobile (`PrivacyGovernance`) views
+- See [Production Hardening Docs](docs/production-hardening/README.md), [Threat Model](docs/production-hardening/threat-model.md), [OpenAPI Governance Contract](contracts/openapi/governance-api.yaml), and [Governance Events Schema](contracts/events/governance-events.json)
+
 ## Local Development
 
 ### Prerequisites

@@ -22,6 +22,7 @@ import { RelationshipGovernancePage } from '../../features/discovery-intelligenc
 import { IntegrationsDashboardPage } from '../../features/interoperability/pages/IntegrationsDashboardPage';
 import { ImportReviewAndSyncPage } from '../../features/interoperability/pages/ImportReviewAndSyncPage';
 import { ExportsAndIiifPage } from '../../features/interoperability/pages/ExportsAndIiifPage';
+import { PrivacyAndGovernancePage } from '../../features/governance/pages/PrivacyAndGovernancePage';
 import { AnalyticsDashboardPage } from '../../features/analytics/pages/AnalyticsDashboardPage';
 import { PlatformAnalyticsPage } from '../../features/analytics/pages/PlatformAnalyticsPage';
 
@@ -97,6 +98,9 @@ function AppRoutes() {
       <Route path="/integrations/iiif" element={
         isAuthenticated ? <ExportsAndIiifPage /> : <Navigate to="/login" replace />
       } />
+      <Route path="/governance/privacy" element={
+        isAuthenticated ? <PrivacyAndGovernancePage /> : <Navigate to="/login" replace />
+      } />
       <Route path="/analytics" element={
         isAuthenticated ? <AnalyticsDashboardPage /> : <Navigate to="/login" replace />
       } />
@@ -162,6 +166,9 @@ function DashboardLayout() {
               </Link>
               <Link to="/integrations" className="text-teal-700 hover:text-teal-900 px-3 py-2 rounded-md text-sm font-semibold">
                 Integrations
+              </Link>
+              <Link to="/governance/privacy" className="text-slate-700 hover:text-slate-900 px-3 py-2 rounded-md text-sm font-semibold">
+                Privacy & Rights
               </Link>
               <Link to="/discovery" className="text-amber-700 hover:text-amber-900 px-3 py-2 rounded-md text-sm font-semibold">
                 Map & Timeline

@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: EchoArchive Governance, Cultural Privacy & Lifecycle Hardening API
+  version: 1.0.0
+  description: >
+    Centralized resource rights management, traceable consent recording and revocation,
+    human-governed cultural restriction workflows, user personal data exports,
+    preservation-safe account deletion lifecycle, worker dead-letter recovery, and backup verification.
+paths:
+  /api/v1/governance/rights:
+    put:
+      summary: Configure independent record rights (visibility, media download, translate, AI indexing, precise location, export, commercial)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Updated rights policy }
+  /api/v1/governance/consents:
+    post:
+      summary: Record traceable cultural or oral-history consent
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Consent persisted }
+  /api/v1/governance/consents/{id}/revoke:
+    post:
+      summary: Revoke consent and immediately halt AI/export processing
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Consent revoked and downstream policies updated }
+  /api/v1/governance/restrictions:
+    post:
+      summary: Submit community cultural restriction request
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Restriction concern queued for human review }
+  /api/v1/governance/restrictions/{id}/review:
+    post:
+      summary: Human governance review updating visibility, AI indexing, and geographic policies
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Decision recorded with audit trail }
+  /api/v1/governance/privacy/exports:
+    post:
+      summary: Generate personal data export bundle for the requesting user
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Expiring personal export generated }
+  /api/v1/governance/privacy/deletions:
+    post:
+      summary: Submit user deletion request (institutionally preserved archives remain protected)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Deletion request queued for lifecycle review }
+  /api/v1/governance/reliability/dead-letters:
+    get:
+      summary: Inspect unresolved background job dead letters
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Dead-letter list }
+  /api/v1/governance/backups/verifications:
+    post:
+      summary: Record isolated backup restoration verification metrics (RPO/RTO/checksum)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Verification recorded }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -92,6 +92,12 @@ export function DashboardScreen({ navigation }: { navigation?: any }) {
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.actionButton}
+              onPress={() => navigation?.navigate?.('PrivacyGovernance')}
+            >
+              <Text style={styles.actionButtonText}>Privacy & Cultural Rights</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.actionButton}
               onPress={() => navigation?.navigate?.('AnalyticsOverview')}
             >
               <Text style={styles.actionButtonText}>Analytics & Impact</Text>

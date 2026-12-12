@@ -1,0 +1,26 @@
+hardening:
+  security-headers-enabled: ${ECHO_SECURITY_HEADERS_ENABLED:true}
+  rate-limit:
+    enabled: ${ECHO_SECURITY_RATE_LIMIT_ENABLED:true}
+    auth-per-minute: ${ECHO_RATE_LIMIT_AUTH_PER_MIN:10}
+    search-per-minute: ${ECHO_RATE_LIMIT_SEARCH_PER_MIN:60}
+    read-per-minute: ${ECHO_RATE_LIMIT_READ_PER_MIN:120}
+    write-per-minute: ${ECHO_RATE_LIMIT_WRITE_PER_MIN:30}
+    export-per-hour: ${ECHO_RATE_LIMIT_EXPORT_PER_HOUR:5}
+    ai-per-minute: ${ECHO_RATE_LIMIT_AI_PER_MIN:20}
+    upload-per-minute: ${ECHO_RATE_LIMIT_UPLOAD_PER_MIN:10}
+  request-validation:
+    max-page-size: ${ECHO_API_MAX_PAGE_SIZE:100}
+    max-zip-uncompressed-bytes: ${ECHO_UPLOAD_MAX_ZIP_BYTES:52428800}
+    max-zip-entries: ${ECHO_UPLOAD_MAX_ZIP_ENTRIES:500}
+    max-zip-compression-ratio: ${ECHO_UPLOAD_MAX_ZIP_RATIO:100}
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://localhost:19006
+  reliability:
+    job-max-attempts: ${ECHO_JOB_RETRY_MAX_ATTEMPTS:5}
+    heartbeat-timeout-seconds: ${ECHO_JOB_HEARTBEAT_TIMEOUT_SECONDS:120}
+  observability:
+    structured-logging-enabled: ${ECHO_STRUCTURED_LOGGING_ENABLED:true}
+    redact-sensitive-fields: true

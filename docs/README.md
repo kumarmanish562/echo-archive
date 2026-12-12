@@ -16,6 +16,8 @@
 - [Analytics, Insights & Impact Measurement](analytics-insights/README.md)
 - [Advanced AI Intelligence & Personalized Cultural Discovery](advanced-ai-discovery/README.md)
 - [Institutional Collaboration, Interoperability & External Integrations](institutional-interoperability/README.md)
+- [Production Security, Performance, Reliability & Governance](production-hardening/README.md)
+- [STRIDE Security Threat Model](production-hardening/threat-model.md)
 
 ### Development Environment
 

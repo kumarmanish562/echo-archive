@@ -16,6 +16,7 @@ import DiscoverHomeScreen from './features/discovery-intelligence/screens/Discov
 import ResearchPathwayScreen from './features/discovery-intelligence/screens/ResearchPathwayScreen';
 import InteroperabilityHomeScreen from './features/interoperability/screens/InteroperabilityHomeScreen';
 import IiifViewerScreen from './features/interoperability/screens/IiifViewerScreen';
+import PrivacyGovernanceScreen from './features/governance/screens/PrivacyGovernanceScreen';
 import AnalyticsOverviewScreen from './features/analytics/screens/AnalyticsOverviewScreen';
 
 const Stack = createNativeStackNavigator();
@@ -40,6 +41,7 @@ function AppRoutes() {
           <Stack.Screen name="ResearchPathway" component={ResearchPathwayScreen} options={{ title: 'Research Pathways' }} />
           <Stack.Screen name="InteroperabilityHome" component={InteroperabilityHomeScreen} options={{ title: 'Integrations' }} />
           <Stack.Screen name="IiifViewer" component={IiifViewerScreen} options={{ title: 'IIIF Viewer' }} />
+          <Stack.Screen name="PrivacyGovernance" component={PrivacyGovernanceScreen} options={{ title: 'Privacy & Rights' }} />
           <Stack.Screen name="AnalyticsOverview" component={AnalyticsOverviewScreen} options={{ title: 'Analytics & Impact' }} />
         </>
       ) : (
